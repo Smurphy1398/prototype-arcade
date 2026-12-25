@@ -7,3 +7,8 @@ services/astro-racing/** -text
 
 # Zombie Survivors After Hours: every file is fingerprinted in FILES.json; keep the bytes.
 games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/** -text
+
+# All later After Hours versions, their list and the Latest page: keep the bytes too.
+games/zombie-survivors/candidates/*-unified.16.*/** -text
+games/zombie-survivors/after-hours/** -text
+games/zombie-survivors-after-hours-latest.html -text

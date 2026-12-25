@@ -1,0 +1,35 @@
+{
+ "about": "After Hours line. Change \"latest\" to move the pointer; arcade/point.mjs does it with all checks.",
+ "latest": "16.ah.9",
+ "versions": [
+  {
+   "version": "16.ah.9",
+   "name": "v3.2.149-unified.16.ah.9",
+   "build": "unified-74b8a18c5211",
+   "source": "fd094854cf25d7aea72718657904a4582814fc73",
+   "date": "2026-12-25",
+   "status": "preview, not accepted yet",
+   "sizeMB": 282,
+   "folder": "./zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/",
+   "page": "./zombie-survivors-after-hours.html",
+   "files_sha256": "e893dcad751a663de5c62f97884316310d666b9c8f66dca80e01828f6849dd68",
+   "new": [
+    "Finale: the last boss no longer gets stuck in the garage, and the radio opens at the latest 3 minutes after he appears.",
+    "Icy Brook: 10 minutes of day, 10 of night, and infected that follow you up the stairs in the chapel, the cottage and the farm.",
+    "A small house with all doors shut can give you up to 45 seconds of quiet, if nobody sees you and you stand still.",
+    "More ammunition, most of all on Icy Brook.",
+    "Knife slashes and aimed jabs, wide katana cuts, strikes through a hole in a door.",
+    "A quieter screen with loot pictures and a result card."
+   ],
+   "known": [
+    "Late waves are slow: about 21 to 30 pictures a second on the owner's PC in waves 10 to 14.",
+    "Knife and katana: the blade is often out of view at the moment of the hit.",
+    "District: about a third of a late wave arrives very late, some infected perhaps never.",
+    "No real pause between waves yet.",
+    "Chrome showed standstills of many seconds in our tests; Microsoft Edge did not.",
+    "Co-op, the shared run archive and the jukebox music need the game's own server and do not work here.",
+    "Nobody has played a whole normal match on this build yet."
+   ]
+  }
+ ]
+}
