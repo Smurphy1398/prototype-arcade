@@ -13,6 +13,7 @@
    "folder": "./zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/",
    "page": "./zombie-survivors-after-hours.html",
    "files_sha256": "e893dcad751a663de5c62f97884316310d666b9c8f66dca80e01828f6849dd68",
+   "candidate_sha256": "26c2a91148c50157ef76c14720477fed8267b4354eca0e2717e894ca81d73552",
    "new": [
     "Finale: the last boss no longer gets stuck in the garage, and the radio opens at the latest 3 minutes after he appears.",
     "Icy Brook: 10 minutes of day, 10 of night, and infected that follow you up the stairs in the chapel, the cottage and the farm.",
