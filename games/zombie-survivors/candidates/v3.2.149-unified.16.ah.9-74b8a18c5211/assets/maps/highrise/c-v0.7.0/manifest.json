@@ -1,0 +1,176 @@
+[
+  {
+    "file": "models/crown-conference-table.glb",
+    "triangles": 2380,
+    "primitives": 2,
+    "bounds": [
+      [
+        -1.54,
+        0.0,
+        -0.765
+      ],
+      [
+        1.54,
+        0.775,
+        0.765
+      ]
+    ],
+    "bytes": 152824,
+    "id": "crown-conference-table",
+    "destinations": [
+      "High-Rise executive meeting room and penthouse study",
+      "Prison administration"
+    ],
+    "mount": "floor; 3.08 m long axis along X",
+    "proxyWidthDepthHeight": [
+      3.08,
+      1.53,
+      0.765
+    ],
+    "sha256": "b13fa37d5cf8e57363347dc725c75f8262820f4edf8a389913bdb08673b2e05b",
+    "placement": {
+      "solids": [
+        {
+          "id": "body",
+          "min": [
+            -1.54,
+            0,
+            -0.765
+          ],
+          "max": [
+            1.54,
+            0.765,
+            0.765
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        }
+      ],
+      "sockets": [
+        {
+          "id": "tabletop",
+          "position": [
+            0,
+            0.765,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "models/carousel-projector.glb",
+    "triangles": 3146,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.223,
+        0.0,
+        -0.186
+      ],
+      [
+        0.223,
+        0.231,
+        0.252
+      ]
+    ],
+    "bytes": 170732,
+    "id": "carousel-projector",
+    "destinations": [
+      "High-Rise conference AV",
+      "District school and office",
+      "Mall electronics display"
+    ],
+    "mount": "table centre; lens faces +Z",
+    "proxyWidthDepthHeight": null,
+    "sha256": "011302a4fcd7d12afd622a13c293875739fc92e03f4b0e3a0b4edd9826545fb6",
+    "placement": {
+      "solids": [],
+      "sockets": [
+        {
+          "id": "lens",
+          "position": [
+            0.119,
+            0.111,
+            0.251
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "models/alder-task-chair.glb",
+    "triangles": 2864,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.3,
+        0.0,
+        -0.3284
+      ],
+      [
+        0.3199,
+        0.9555,
+        0.3189
+      ]
+    ],
+    "bytes": 176568,
+    "id": "alder-task-chair",
+    "destinations": [
+      "High-Rise finance office and conference floor",
+      "District back office",
+      "Prison intake"
+    ],
+    "mount": "floor; seat faces +Z",
+    "proxyWidthDepthHeight": [
+      0.59,
+      0.59,
+      0.956
+    ],
+    "sha256": "273d8d2500ce05e7ded6b2838fcaca317ecad8084e8e6b629b80142ec97b70e5",
+    "placement": {
+      "solids": [
+        {
+          "id": "body",
+          "min": [
+            -0.295,
+            0,
+            -0.295
+          ],
+          "max": [
+            0.295,
+            0.956,
+            0.295
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        }
+      ],
+      "sockets": [
+        {
+          "id": "seat",
+          "position": [
+            0,
+            0.504,
+            0.017
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  }
+]

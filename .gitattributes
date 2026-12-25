@@ -4,3 +4,6 @@
 # Astro rc.1 release bytes are fingerprinted; preserve them exactly.
 games/astro-racing/** -text
 services/astro-racing/** -text
+
+# Zombie Survivors After Hours: every file is fingerprinted in FILES.json; keep the bytes.
+games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/** -text

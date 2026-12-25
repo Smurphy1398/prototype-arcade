@@ -1,0 +1,297 @@
+[
+  {
+    "file": "models/tremont-combo.glb",
+    "triangles": 1570,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.333,
+        0.0,
+        -0.166
+      ],
+      [
+        0.333,
+        0.658,
+        0.191
+      ]
+    ],
+    "bytes": 92424,
+    "id": "tremont-combo",
+    "destinations": [
+      "Mall music-store display",
+      "District radio repair bench",
+      "Icy Brook refuge"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      0.65,
+      0.32,
+      0.6
+    ],
+    "sha256": "c6e20d773fe69314f6cba1a59ab6837843e7e020111bc7d343e4adf363dba23a"
+  },
+  {
+    "file": "models/doublecut-guitar.glb",
+    "triangles": 2964,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.1947,
+        -0.0033,
+        -0.2283
+      ],
+      [
+        0.1947,
+        1.1062,
+        0.1921
+      ]
+    ],
+    "bytes": 155336,
+    "id": "doublecut-guitar",
+    "destinations": [
+      "Mall music-store display",
+      "Icy Brook jukebox corner"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      0.38,
+      0.42,
+      1.12
+    ],
+    "sha256": "328728b7e23fdfaad7b95210d08501014e78cfa9c7a5a7e5406f118c9f57eede"
+  },
+  {
+    "file": "models/district-estate.glb",
+    "triangles": 6906,
+    "primitives": 2,
+    "bounds": [
+      [
+        -1.086,
+        0.006,
+        -2.394
+      ],
+      [
+        1.086,
+        1.655,
+        2.34
+      ]
+    ],
+    "bytes": 360104,
+    "id": "district-estate",
+    "destinations": [
+      "District residential street",
+      "Mall parking bays"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      1.88,
+      4.67,
+      1.64
+    ],
+    "sha256": "1c95d96b832b9f07813378618124104e9d2de8e65cd16597788054221f36c3d6"
+  },
+  {
+    "file": "models/reeded-credenza.glb",
+    "triangles": 1396,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.97,
+        0.0091,
+        -0.305
+      ],
+      [
+        0.97,
+        0.8245,
+        0.331
+      ]
+    ],
+    "bytes": 73688,
+    "id": "reeded-credenza",
+    "destinations": [
+      "High-Rise penthouse and lobby",
+      "District sitting room"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      1.94,
+      0.61,
+      0.82
+    ],
+    "sha256": "516762d979fb9812eae137752eb76ce469840c4f8f75c00ddcda2f2b3db3628e"
+  },
+  {
+    "file": "models/linen-lamp.glb",
+    "triangles": 1020,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.2439,
+        0.0,
+        -0.2439
+      ],
+      [
+        0.2439,
+        0.831,
+        0.2439
+      ]
+    ],
+    "bytes": 62288,
+    "id": "linen-lamp",
+    "destinations": [
+      "High-Rise suite and penthouse",
+      "Icy Brook refuge"
+    ],
+    "mount": "table or console top",
+    "proxyWidthDepthHeight": null,
+    "sha256": "d902ce2684b3e5a64841b158f3f8b4d10300ca0c54fb5c6689da8c0e6df73152"
+  },
+  {
+    "file": "models/alder-bell-cart.glb",
+    "triangles": 2864,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.435,
+        0.01,
+        -0.635
+      ],
+      [
+        0.435,
+        1.694,
+        0.635
+      ]
+    ],
+    "bytes": 151212,
+    "id": "alder-bell-cart",
+    "destinations": [
+      "High-Rise lobby and hotel lift landing"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      0.87,
+      1.27,
+      1.7
+    ],
+    "sha256": "426f1fee43931e52dc03e7bcf20dba43ad4868c55d418e01a7615aab93be5ef9"
+  },
+  {
+    "file": "models/channel-suite-bed.glb",
+    "triangles": 3000,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.91,
+        0.0,
+        -1.1175
+      ],
+      [
+        0.91,
+        1.38,
+        1.065
+      ]
+    ],
+    "bytes": 173464,
+    "id": "channel-suite-bed",
+    "destinations": [
+      "High-Rise hotel and penthouse",
+      "District apartment"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      1.82,
+      2.19,
+      1.38
+    ],
+    "sha256": "24112f873a45d0abdb8b27ade9c87a71481d94256fa65e686458f1172fe457f4"
+  },
+  {
+    "file": "models/dispatch-desk.glb",
+    "triangles": 956,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.73,
+        0.0075,
+        -0.38
+      ],
+      [
+        0.73,
+        0.8915,
+        0.38
+      ]
+    ],
+    "bytes": 53684,
+    "id": "dispatch-desk",
+    "destinations": [
+      "High-Rise office",
+      "Prison intake",
+      "District repair shop"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      1.46,
+      0.76,
+      0.78
+    ],
+    "sha256": "1143ed32563ac019f6115ce9df5e0870c703958e7b3e5301db73451211c1256f"
+  },
+  {
+    "file": "models/service-crt.glb",
+    "triangles": 670,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.218,
+        0.0,
+        -0.252
+      ],
+      [
+        0.2195,
+        0.507,
+        0.188
+      ]
+    ],
+    "bytes": 41060,
+    "id": "service-crt",
+    "destinations": [
+      "District repair shop",
+      "Prison intake",
+      "High-Rise office"
+    ],
+    "mount": "desk or counter top",
+    "proxyWidthDepthHeight": null,
+    "sha256": "1eab902fc0a61009804974d0acb09495f13fc4595b23b927a1dd013f033500d7"
+  },
+  {
+    "file": "models/enamel-range.glb",
+    "triangles": 3456,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.375,
+        0.0,
+        -0.322
+      ],
+      [
+        0.375,
+        0.997,
+        0.409
+      ]
+    ],
+    "bytes": 181488,
+    "id": "enamel-range",
+    "destinations": [
+      "Icy Brook lodge kitchen",
+      "District home",
+      "Prison staff kitchen"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      0.75,
+      0.72,
+      1.0
+    ],
+    "sha256": "58a376d1a2262f859edb33bfce019f434e53c652cb85e640c76242af35d31369"
+  }
+]

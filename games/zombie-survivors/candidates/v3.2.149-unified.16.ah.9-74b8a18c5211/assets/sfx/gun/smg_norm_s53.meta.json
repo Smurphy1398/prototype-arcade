@@ -1,0 +1,92 @@
+{
+  "label": "OFFLINE_ASSET_ANALYSIS_NOT_LISTENING",
+  "lane": "S53 W10d",
+  "generator": "gun/smg_norm_s53.gen.mjs",
+  "sampleRate": 44100,
+  "rule": "same length and onset position as the source (AR_FIRE_PCM_AUDIT onset rows carry over); originals untouched; routed behind AR_SMG_NORM_S53 in src/audio-runtime.js",
+  "targetPeakDbFS": -1,
+  "humanListen": "NOT DONE - acceptance requires a human listen",
+  "assets": [
+    {
+      "path": "gun/fire_smg_mp5_s53.wav",
+      "leaf": "mp_carbine",
+      "note": "PPSh master per MANIFEST.json (owner-owned recording); hard-truncated clip, shot in last ~31 ms",
+      "derivedFrom": {
+        "path": "gun/fire_smg_mp5_burst.wav",
+        "sha256": "795ac6aaeb219792be70af732e0e9105af99dfdd7f1f5751cf2ebf6e09ab5fed",
+        "peakDbFS": -7.23,
+        "rms400DbFS": -20.13,
+        "onsetS": 0.9688
+      },
+      "limiter": {
+        "limitDb": 3,
+        "lookaheadMs": 1.5,
+        "releaseMs": 35
+      },
+      "makeupDb": 9.23,
+      "endFadeMs": 5,
+      "sha256": "7a92e85ee1ebd2ff73aa13afb19e9b543ab142ecffbdf008b443b2ec603dea57",
+      "bytes": 88244,
+      "durationS": 1,
+      "peakDbFS": -1,
+      "rmsDbFS": -28.73,
+      "centroidHz": 1662,
+      "rms400DbFS": -13.68,
+      "onsetMs": 968.84
+    },
+    {
+      "path": "gun/fire_smg_mac_s53.wav",
+      "leaf": "mac_smg",
+      "note": "Carl Gustav M45 master per MANIFEST.json (owner-owned recording)",
+      "derivedFrom": {
+        "path": "gun/fire_smg_mac_burst.wav",
+        "sha256": "e002b954116e45ecfd060b401ddcdb55f3386bff453b50621f9101c84163c4b7",
+        "peakDbFS": -4.54,
+        "rms400DbFS": -29.44,
+        "onsetS": 0.3103
+      },
+      "limiter": {
+        "limitDb": 3,
+        "lookaheadMs": 1.5,
+        "releaseMs": 35
+      },
+      "makeupDb": 6.54,
+      "endFadeMs": 0,
+      "sha256": "f2e121be853a917723a83107d8da5f413750136ef7f4e2e6c2c70ede13d1a725",
+      "bytes": 88244,
+      "durationS": 1,
+      "peakDbFS": -1,
+      "rmsDbFS": -29.16,
+      "centroidHz": 1469,
+      "rms400DbFS": -25.18,
+      "onsetMs": 310.29
+    },
+    {
+      "path": "gun/fire_smg_nailgun_s53.wav",
+      "leaf": "nailgun",
+      "note": "Free Firearm Sound Library (CC0-1.0) fire_smg_01, see ATTRIBUTION.txt",
+      "derivedFrom": {
+        "path": "gun/fire_smg_01.wav",
+        "sha256": "390078e62cff593bef22e16bbd6b5fa830d2f22075a473c1ffc57fbd6ae7168d",
+        "peakDbFS": -3.22,
+        "rms400DbFS": -28.33,
+        "onsetS": 0.0164
+      },
+      "limiter": {
+        "limitDb": 3,
+        "lookaheadMs": 1.5,
+        "releaseMs": 35
+      },
+      "makeupDb": 5.22,
+      "endFadeMs": 0,
+      "sha256": "66a45cb8c63e8558b76caa181a13e9fdc1ead1c3fb029b3aeb75c605fe6a33c8",
+      "bytes": 88244,
+      "durationS": 1,
+      "peakDbFS": -1,
+      "rmsDbFS": -29.36,
+      "centroidHz": 1582,
+      "rms400DbFS": -25.39,
+      "onsetMs": 16.42
+    }
+  ]
+}

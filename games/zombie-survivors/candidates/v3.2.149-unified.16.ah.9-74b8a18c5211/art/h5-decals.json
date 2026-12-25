@@ -1,0 +1,277 @@
+{
+  "sourceSha256": "b99958cbaff472a5927b5a866f38a292326f832c26a1c0284cb1cc88d720d026",
+  "palettes": {
+    "g2": {
+      "hole": [
+        12,
+        0,
+        0
+      ],
+      "rim": [
+        28,
+        6,
+        8
+      ],
+      "deep": [
+        90,
+        20,
+        24
+      ],
+      "mid": [
+        91,
+        28,
+        23
+      ],
+      "wet": [
+        98,
+        20,
+        18
+      ],
+      "tissue": [
+        78,
+        58,
+        49
+      ],
+      "shine": [
+        119,
+        90,
+        76
+      ]
+    },
+    "z5": {
+      "hole": [
+        18,
+        4,
+        2
+      ],
+      "rim": [
+        33,
+        9,
+        6
+      ],
+      "deep": [
+        106,
+        16,
+        16
+      ],
+      "mid": [
+        154,
+        28,
+        28
+      ],
+      "wet": [
+        204,
+        40,
+        40
+      ],
+      "tissue": [
+        81,
+        55,
+        43
+      ],
+      "shine": [
+        158,
+        53,
+        38
+      ],
+      "smearMid": [
+        57,
+        25,
+        17
+      ],
+      "smearWet": [
+        52,
+        14,
+        6
+      ],
+      "concHole": [
+        22,
+        16,
+        12
+      ],
+      "concMid": [
+        58,
+        63,
+        69
+      ],
+      "concChip": [
+        92,
+        78,
+        62
+      ],
+      "metalHole": [
+        8,
+        8,
+        10
+      ],
+      "metalMid": [
+        26,
+        26,
+        28
+      ],
+      "metalChip": [
+        138,
+        142,
+        148
+      ],
+      "woodHole": [
+        18,
+        10,
+        6
+      ],
+      "woodMid": [
+        74,
+        48,
+        32
+      ],
+      "woodChip": [
+        92,
+        62,
+        36
+      ],
+      "glassCore": [
+        232,
+        244,
+        255
+      ],
+      "glassMid": [
+        140,
+        180,
+        200
+      ],
+      "glassRim": [
+        80,
+        130,
+        160
+      ]
+    }
+  },
+  "entries": {
+    "g2/pool/0/512": [
+      0,
+      "617a3baf81cda75f2e5f91a8cb04510411bc95a728f46aa20d14c6b8fe1446c9"
+    ],
+    "g2/pool/1/512": [
+      1048576,
+      "34870b38e62fd977487151d31b26307a532bde215047ead4bb2a9665536fe31c"
+    ],
+    "g2/pool/2/512": [
+      2097152,
+      "cf2b87fab976b0c529d3d3f86a2bad24004bda29a7e65338456876ec4d63e856"
+    ],
+    "g2/spatter/0/256": [
+      3145728,
+      "68c21374673c5d5e139ff731e2cd6999f2fb3f2997b6e66835b7d1705f84a23e"
+    ],
+    "g2/spatter/1/256": [
+      3407872,
+      "1420ffa307b68e64f8f216d139f91b1d757d7ef1590691c98aa0a003a9aa4e31"
+    ],
+    "g2/spatter/2/256": [
+      3670016,
+      "f6404857d9d86bfa0b062cfea209071f6d03d0a6269ba147a25e0eac865558db"
+    ],
+    "g2/chest/0/512": [
+      3932160,
+      "197f43c82c21d1e330c91b38514fa7138286996d8d18a17a049f14e394af046f"
+    ],
+    "g2/gut/0/512": [
+      4980736,
+      "576147c0d412be3e63ec19f63997bb64466cbb9d0c5549c466cf76d5a734d304"
+    ],
+    "g2/soak/0/512": [
+      6029312,
+      "6c24c4840d29f0d75b580496228f396c04280fed648d8daac48a71d3b661aa44"
+    ],
+    "g2/headBurst/0/512": [
+      7077888,
+      "ee93bedda03d89fdcb15605ba5ff413a7d8d2d2b4f735cbba733cfa032e72ec4"
+    ],
+    "g2/headBlunt/0/256": [
+      8126464,
+      "13c0e368af9575815f812581f3fc3bfda1643882f5f66f9183421632b593f8cf"
+    ],
+    "g2/bib/0/256": [
+      8388608,
+      "5bb5da6bce3db2d84ef8bd49a439a7020dc98d44ada644b293c78794ebe80004"
+    ],
+    "g2/stump/0/512": [
+      8650752,
+      "54d78d98165ac2846c597813970c6177e5bf140fd6de0d6d0ca12b657c40b997"
+    ],
+    "g2/leg/0/256": [
+      9699328,
+      "153743ded2b60783fb2c727fd8f58d0136d28f81797f15aa0262dad70f56682e"
+    ],
+    "g2/head/0/256": [
+      9961472,
+      "511e40ddf0e5f966eab8b800f62457fb4beb7a4041bbf85403b0936c79ef1b5a"
+    ],
+    "g2/arms/0/256": [
+      10223616,
+      "511e40ddf0e5f966eab8b800f62457fb4beb7a4041bbf85403b0936c79ef1b5a"
+    ],
+    "g2/legs/0/256": [
+      10485760,
+      "511e40ddf0e5f966eab8b800f62457fb4beb7a4041bbf85403b0936c79ef1b5a"
+    ],
+    "z5/fleshChest/0/256": [
+      10747904,
+      "a93f5848b49473cd97a7c2a02f98f0ff51a537a3c82011c8b775b105a0745e38"
+    ],
+    "z5/fleshChest/1/256": [
+      11010048,
+      "d78dcb54c683c4821a34a8cffb3ad0d5c4f24a6243281b4e6a5489e8a7fa64d3"
+    ],
+    "z5/fleshShoulder/0/256": [
+      11272192,
+      "57444c0ca496f6ed22260cf9f353ac2283efce5c10680c453c9cb48065784bab"
+    ],
+    "z5/fleshShoulder/1/256": [
+      11534336,
+      "d749ff0a94899d243bf288cc32dc60385aedb6e5411e83d32c510b73e5192267"
+    ],
+    "z5/fleshLimb/0/128": [
+      11796480,
+      "17bab923dfb947a665b4aab7ea48a69a2d4722ac86394f36caa5d0a45e58efcf"
+    ],
+    "z5/fleshLimb/1/128": [
+      11862016,
+      "2461665588c1de3b8f0ddd18bc52d093ee710380a577b330033f1c70729488ad"
+    ],
+    "z5/fleshGut/0/128": [
+      11927552,
+      "c9d2f0248d8a4c8c3845c5e86ceadf92629309bbe6de5aa2e64bb85978e63396"
+    ],
+    "z5/fleshHead/0/256": [
+      11993088,
+      "051fe1092ca1ed397cd025c9da8bc7430f87cc80d4b821eb22acfe9e1b8a43bb"
+    ],
+    "z5/fleshSmear/0/256": [
+      12255232,
+      "b6f4f48adc8dd192d0a72cf7f61b8e0330a57963e3aadc3b1f6a7263532f51ac"
+    ],
+    "z5/wallConcrete/0/256": [
+      12517376,
+      "812cff7a1b8cff9d03c9e7285c2e3be5a7f9e48289d46a904228dd0a08b9efdb"
+    ],
+    "z5/wallConcrete/1/256": [
+      12779520,
+      "53e93c19b604aa0da449b1773fa100c596ff528ac1f766c26960a86a9cc3692e"
+    ],
+    "z5/wallMetal/0/256": [
+      13041664,
+      "7702fa700e1393466e51ae7ab5c89f7ef89304defbc17ad9c6b9424d658f61e7"
+    ],
+    "z5/wallWood/0/256": [
+      13303808,
+      "31c2ea3e587369e3937f5593ee6b55c24b16a5a144a1213792a9667071b85b1e"
+    ],
+    "z5/glassNick/0/256": [
+      13565952,
+      "db2e8bce0eccb80983206cb69d0e0c75792577de6b1f46481394c7ed168e9c52"
+    ]
+  },
+  "bytes": 13828096,
+  "sha256": "4154a781f81112038a09a6794f9e49318ca175ca51454cd9565d1311d0862f9d"
+}

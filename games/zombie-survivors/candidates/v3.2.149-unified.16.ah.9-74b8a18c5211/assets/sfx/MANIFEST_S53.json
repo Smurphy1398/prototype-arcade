@@ -1,0 +1,181 @@
+{
+  "label": "S53 NEW-FILES MANIFEST (additive; MANIFEST.json and ATTRIBUTION.txt are untouched)",
+  "lane": "S53 W10 audio",
+  "basePath": "assets/sfx/",
+  "license": "Every file below is a derivation (cut / filter / resample / gain) of Kenney RPG Audio OGGs already shipped in this repo (pack kenney-rpg, CC0-1.0, https://kenney.nl/assets/rpg-audio; see MANIFEST.json rows for gun/reload_01.ogg, gun/reload_02.ogg, melee/swing_01.ogg, melee/swing_02.ogg). No external audio was added by S53 W10. W10d additions (gun/fire_smg_{mp5,mac,nailgun}_s53.wav) are level-normalised derivatives (limiter + gain) of EXISTING project fire files, not Kenney: the MP5 and MAC bodies derive from the owner-owned wn3-aud18 library recordings listed in MANIFEST.json (pack wn3-aud18-owner-recordings, license owner-owned), the nailgun body from gun/fire_smg_01.wav (Free Firearm Sound Library, CC0-1.0, ATTRIBUTION.txt item 2). No external audio was added.",
+  "humanListen": "NOT DONE - offline analysis only; audio acceptance requires a human listen",
+  "assets": [
+    {
+      "path": "melee/whoosh_crowbar_s53.wav",
+      "lane": "S53 W10b",
+      "generator": "melee/whoosh_crowbar_s53.gen.mjs",
+      "meta": "melee/whoosh_crowbar_s53.meta.json",
+      "derivedFrom": [
+        {
+          "path": "melee/swing_02.ogg",
+          "sha256": "0df4a948762f2d7fc0371dc73f3bef27562c03129174c4d93b63d96e32a44582",
+          "cutSamples": [
+            3740,
+            11237
+          ],
+          "role": "body (weight 1.0)"
+        },
+        {
+          "path": "melee/swing_01.ogg",
+          "sha256": "a07059cde7e97c29967b519fd67152ad0c5467226a1102d9c9227b1ad31ad690",
+          "cutSamples": [
+            4620,
+            12117
+          ],
+          "role": "air layer (weight 0.55)"
+        }
+      ],
+      "bytes": 15038,
+      "sha256": "eec9bfe7e7d826c22e2b89928bd270cc8f00fe93068955bb72c59adcdbecabee",
+      "durationSec": 0.17,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/mech_s53_auto_bolt.wav",
+      "lane": "S53 W10b",
+      "generator": "gun/mech_s53.gen.mjs",
+      "meta": "gun/mech_s53.meta.json",
+      "derivedFrom": "gun/reload_01.ogg and/or gun/reload_02.ogg tails (see meta)",
+      "bytes": 28268,
+      "sha256": "57d905f9e744935a109f6f357a21aa400df92a8aa66bd3cdb3201b1c88c3948d",
+      "durationSec": 0.32,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/mech_s53_lmg_charge.wav",
+      "lane": "S53 W10b",
+      "generator": "gun/mech_s53.gen.mjs",
+      "meta": "gun/mech_s53.meta.json",
+      "derivedFrom": "gun/reload_01.ogg and/or gun/reload_02.ogg tails (see meta)",
+      "bytes": 42380,
+      "sha256": "e261e62f57eaee57dc4707e47a5493d57e5e2be02fddcb6685fb902bb3c821d1",
+      "durationSec": 0.48,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/mech_s53_m14_bolt.wav",
+      "lane": "S53 W10b",
+      "generator": "gun/mech_s53.gen.mjs",
+      "meta": "gun/mech_s53.meta.json",
+      "derivedFrom": "gun/reload_01.ogg and/or gun/reload_02.ogg tails (see meta)",
+      "bytes": 35324,
+      "sha256": "ef7eeec9bd83341aec22395f49f3f3be75da3891fcfc1975e1aedf3d2c45956f",
+      "durationSec": 0.4,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/mech_s53_m16_handle.wav",
+      "lane": "S53 W10b",
+      "generator": "gun/mech_s53.gen.mjs",
+      "meta": "gun/mech_s53.meta.json",
+      "derivedFrom": "gun/reload_01.ogg and/or gun/reload_02.ogg tails (see meta)",
+      "bytes": 30032,
+      "sha256": "2d9aefe86e90c02e7c78049ce8057cecb8a6ceb0f3515a2dd4bb83710f0f4bc7",
+      "durationSec": 0.34,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/mech_s53_m4_handle.wav",
+      "lane": "S53 W10b",
+      "generator": "gun/mech_s53.gen.mjs",
+      "meta": "gun/mech_s53.meta.json",
+      "derivedFrom": "gun/reload_01.ogg and/or gun/reload_02.ogg tails (see meta)",
+      "bytes": 23858,
+      "sha256": "322cf4ee78313e38dd283eb78de3fb84a5c93921be5f93e7a4cbb0ff62580d78",
+      "durationSec": 0.27,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/mech_s53_mp5_handle.wav",
+      "lane": "S53 W10b",
+      "generator": "gun/mech_s53.gen.mjs",
+      "meta": "gun/mech_s53.meta.json",
+      "derivedFrom": "gun/reload_01.ogg and/or gun/reload_02.ogg tails (see meta)",
+      "bytes": 23858,
+      "sha256": "916a2e3484b3373c1a1ae12b8bb61db174c4bcb0def25c6ec4f106a75409a8ca",
+      "durationSec": 0.27,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/mech_s53_sidearm_rack.wav",
+      "lane": "S53 W10b",
+      "generator": "gun/mech_s53.gen.mjs",
+      "meta": "gun/mech_s53.meta.json",
+      "derivedFrom": "gun/reload_01.ogg and/or gun/reload_02.ogg tails (see meta)",
+      "bytes": 25180,
+      "sha256": "5f3d3762c0cfe7f141ca2105886d441a04dc030b9b0d59ff23f198cd4e2561de",
+      "durationSec": 0.285,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/fire_smg_mp5_s53.wav",
+      "lane": "S53 W10d",
+      "generator": "gun/smg_norm_s53.gen.mjs",
+      "meta": "gun/smg_norm_s53.meta.json",
+      "derivedFrom": [
+        {
+          "path": "gun/fire_smg_mp5_burst.wav",
+          "sha256": "795ac6aaeb219792be70af732e0e9105af99dfdd7f1f5751cf2ebf6e09ab5fed",
+          "role": "fire body (limiter <= 3 dB, makeup 9.23 dB to peak -1 dBFS)"
+        }
+      ],
+      "bytes": 88244,
+      "sha256": "7a92e85ee1ebd2ff73aa13afb19e9b543ab142ecffbdf008b443b2ec603dea57",
+      "durationSec": 1,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/fire_smg_mac_s53.wav",
+      "lane": "S53 W10d",
+      "generator": "gun/smg_norm_s53.gen.mjs",
+      "meta": "gun/smg_norm_s53.meta.json",
+      "derivedFrom": [
+        {
+          "path": "gun/fire_smg_mac_burst.wav",
+          "sha256": "e002b954116e45ecfd060b401ddcdb55f3386bff453b50621f9101c84163c4b7",
+          "role": "fire body (limiter <= 3 dB, makeup 6.54 dB to peak -1 dBFS)"
+        }
+      ],
+      "bytes": 88244,
+      "sha256": "f2e121be853a917723a83107d8da5f413750136ef7f4e2e6c2c70ede13d1a725",
+      "durationSec": 1,
+      "sampleRate": 44100
+    },
+    {
+      "path": "gun/fire_smg_nailgun_s53.wav",
+      "lane": "S53 W10d",
+      "generator": "gun/smg_norm_s53.gen.mjs",
+      "meta": "gun/smg_norm_s53.meta.json",
+      "derivedFrom": [
+        {
+          "path": "gun/fire_smg_01.wav",
+          "sha256": "390078e62cff593bef22e16bbd6b5fa830d2f22075a473c1ffc57fbd6ae7168d",
+          "role": "fire body (limiter <= 3 dB, makeup 5.22 dB to peak -1 dBFS)"
+        }
+      ],
+      "bytes": 88244,
+      "sha256": "66a45cb8c63e8558b76caa181a13e9fdc1ead1c3fb029b3aeb75c605fe6a33c8",
+      "durationSec": 1,
+      "sampleRate": 44100
+    }
+  ],
+  "reusedExistingFilesNoNewAudio": {
+    "note": "W10c adds NO audio files. These existing files are reused with new playback parameters.",
+    "glockAlternates": [
+      "gun/fire_pistol_02.wav (default, CC0 free-firearm)",
+      "gun/fire_pistol_01.wav (CC0 free-firearm)",
+      "gun/hl2_pistol_fire2.wav (Valve HL2 PLACEHOLDER; ships with credits per ATTRIBUTION.txt; never call it cleared)"
+    ],
+    "specialInfectedCues": [
+      "melee/swing_01.ogg",
+      "impact/generic_01.ogg",
+      "zombie/voice_02.ogg",
+      "zombie/death_02.ogg"
+    ]
+  }
+}

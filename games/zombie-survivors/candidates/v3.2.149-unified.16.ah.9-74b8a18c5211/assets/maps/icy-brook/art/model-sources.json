@@ -1,0 +1,308 @@
+[
+  {
+    "release": "v0.1.0",
+    "id": "brook-spruce",
+    "sha256": "2b3d4bbee08d004c0eb4fe4cf8b7dbb3bd9c7cc1eaedba0b467f614102094e36",
+    "triangles": 4104,
+    "bounds": [
+      [
+        -2.2606,
+        0.0,
+        -2.2375
+      ],
+      [
+        2.253,
+        5.9,
+        2.3289
+      ]
+    ]
+  },
+  {
+    "release": "v0.1.0",
+    "id": "brook-spruce-far",
+    "sha256": "34f817eda5c795d350192719575257d06fadcfaf98b8480988f7187c1002248a",
+    "triangles": 1248,
+    "bounds": [
+      [
+        -1.8731,
+        0.0,
+        -2.1153
+      ],
+      [
+        2.1577,
+        5.9,
+        1.885
+      ]
+    ]
+  },
+  {
+    "release": "v0.1.0",
+    "id": "snow-eave",
+    "sha256": "f4748d29df0b4a64e33e1b22cc71e4988d9a071624e2c7981d53cd3d21b1fb94",
+    "triangles": 320,
+    "bounds": [
+      [
+        -1.2,
+        -0.1401,
+        -0.62
+      ],
+      [
+        1.2,
+        0.1986,
+        0.1145
+      ]
+    ]
+  },
+  {
+    "release": "v0.1.0",
+    "id": "cedar-wreath",
+    "sha256": "8158383f232daa4b3a2aa52a6b14c30c48426deb44c2873f8c544c5df74d89e5",
+    "triangles": 1342,
+    "bounds": [
+      [
+        -0.4058,
+        0.015,
+        0.055
+      ],
+      [
+        0.3762,
+        0.8258,
+        0.1975
+      ]
+    ]
+  },
+  {
+    "release": "v0.1.0",
+    "id": "brook-fingerpost",
+    "sha256": "2f5ea41b1c3cfdbb6111eaab7c9aa4c56629ad0927a0e9b9154445668895930b",
+    "triangles": 370,
+    "bounds": [
+      [
+        -0.2675,
+        0.0,
+        -0.08
+      ],
+      [
+        0.5875,
+        1.7125,
+        0.108
+      ]
+    ]
+  },
+  {
+    "release": "v0.2.0",
+    "id": "creek-birch",
+    "sha256": "e404cca8b8f6120cebcc3ba9b9ea55c2dffb9a1b27ec90349b67e15f0ebb0613",
+    "triangles": 2916,
+    "bounds": [
+      [
+        -0.9658,
+        -0.0074,
+        -0.7648
+      ],
+      [
+        1.0768,
+        4.3705,
+        0.837
+      ]
+    ]
+  },
+  {
+    "release": "v0.2.0",
+    "id": "porch-lights",
+    "sha256": "5e7ff14f94c3641794addb4bbcb714bcb837c0f892e5917b264a724e22063b0f",
+    "triangles": 768,
+    "bounds": [
+      [
+        -1.2016,
+        -0.107,
+        -0.022
+      ],
+      [
+        1.2016,
+        0.1847,
+        0.022
+      ]
+    ]
+  },
+  {
+    "release": "v0.3.0",
+    "id": "doublecut-guitar",
+    "sha256": "d61745bffe894f5ff5bd2684b0470174868d1ee33ebf52ce85e1d90ab13863b1",
+    "triangles": 2908,
+    "bounds": [
+      [
+        -0.1947,
+        -0.0033,
+        -0.2283
+      ],
+      [
+        0.1947,
+        1.1062,
+        0.1921
+      ]
+    ]
+  },
+  {
+    "release": "v0.3.0",
+    "id": "brook-estate",
+    "sha256": "75c778435e1829aae9f950fe912dafc6ab07bb46fa7fbb9dec48d8b7d2f08631",
+    "triangles": 7818,
+    "bounds": [
+      [
+        -1.086,
+        -0.007,
+        -2.394
+      ],
+      [
+        1.086,
+        1.655,
+        2.34
+      ]
+    ]
+  },
+  {
+    "release": "v0.3.0",
+    "id": "creek-sedge",
+    "sha256": "048ed57e87d05c992185d2ec1c868490d6374db8192701f912e496707a65e7c4",
+    "triangles": 2960,
+    "bounds": [
+      [
+        -0.6683,
+        -0.018,
+        -0.6397
+      ],
+      [
+        0.8553,
+        1.0419,
+        0.561
+      ]
+    ]
+  },
+  {
+    "release": "v0.3.0",
+    "id": "redtwig-dogwood",
+    "sha256": "c8a26e53424e46a1f4722a5df1b78b7c95eab957a734785e42f41b06953e2cef",
+    "triangles": 2160,
+    "bounds": [
+      [
+        -0.7225,
+        -0.0101,
+        -0.6847
+      ],
+      [
+        0.6986,
+        1.4154,
+        0.6221
+      ]
+    ]
+  },
+  {
+    "release": "v0.3.0",
+    "id": "enamel-range",
+    "sha256": "dd1c51d17ae8997fa978023b61451053170b1c7926dca3fc101c586cf52c69b0",
+    "triangles": 2432,
+    "bounds": [
+      [
+        -0.375,
+        0.0,
+        -0.322
+      ],
+      [
+        0.375,
+        0.997,
+        0.409
+      ]
+    ]
+  },
+  {
+    "release": "v0.5.0",
+    "id": "porch-lantern",
+    "sha256": "4d68167fccfae856a49bbf0ebbc1762580c081e42530bb6bba755e830adf5580",
+    "triangles": 832,
+    "bounds": [
+      [
+        -0.1301,
+        0.145,
+        -0.0005
+      ],
+      [
+        0.1301,
+        0.5978,
+        0.3751
+      ]
+    ]
+  },
+  {
+    "release": "v0.6.0",
+    "id": "borough-gondola",
+    "sha256": "a264337fc2b21af08b085c7616d1cca00961a42eb8e70f5a59546a1a10eeede6",
+    "triangles": 1188,
+    "bounds": [
+      [
+        -0.609,
+        0.005,
+        -0.4765
+      ],
+      [
+        0.609,
+        1.714,
+        0.4765
+      ]
+    ]
+  },
+  {
+    "release": "v0.6.0",
+    "id": "pantry-stock",
+    "sha256": "824493719875a5d5a03d507f57e1d64ca020205e6374beadc20f79487c30f9d6",
+    "triangles": 1190,
+    "bounds": [
+      [
+        -0.2745,
+        0.0,
+        -0.119
+      ],
+      [
+        0.2745,
+        0.2495,
+        0.122
+      ]
+    ]
+  },
+  {
+    "release": "v0.6.0",
+    "id": "open-dairy-case",
+    "sha256": "459cf3c07fd2e548e4365f4272f06fe2fbdbac8f22112657e80235e92ae7c022",
+    "triangles": 1178,
+    "bounds": [
+      [
+        -0.8675,
+        0.0,
+        -0.46
+      ],
+      [
+        0.8675,
+        1.89,
+        0.5079
+      ]
+    ]
+  },
+  {
+    "release": "v0.6.0",
+    "id": "creamery-crate",
+    "sha256": "6217d0e12405935b78d2395507247412adfc32eeaa36f2b884932419d178a3f3",
+    "triangles": 2326,
+    "bounds": [
+      [
+        -0.193,
+        0.0,
+        -0.138
+      ],
+      [
+        0.193,
+        0.292,
+        0.139
+      ]
+    ]
+  }
+]

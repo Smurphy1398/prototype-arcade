@@ -1,0 +1,296 @@
+{
+  "label": "OFFLINE_ASSET_ANALYSIS_NOT_LISTENING_OR_RENDERED_GAMEPLAY",
+  "sampleRate": 44100,
+  "generator": "generate-mechanical.py",
+  "provenance": [
+    {
+      "key": "rack",
+      "path": "gun/fire_pistol_01.ogg",
+      "sha256": "72980369811dabbe3790986935d861218a25ae0d86b1e66fdb83976b39aa1a7f",
+      "license": "CC0-1.0",
+      "source": "free-firearm",
+      "sourceUrl": "https://github.com/buddingmonkey/FreeFirearmsSFXLibrary",
+      "frames": 19717
+    },
+    {
+      "key": "cock",
+      "path": "gun/reload_02.ogg",
+      "sha256": "bc7db9a95d03cd401d958e622c789dfc3b9efd484f12d47050698122d090f2f5",
+      "license": "CC0-1.0",
+      "source": "kenney-rpg",
+      "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+      "frames": 19534
+    },
+    {
+      "key": "bolt",
+      "path": "gun/reload_01.ogg",
+      "sha256": "d905bf252f54231c217a49914e729d26ede4a804a83e83e014cc78fd24c158ee",
+      "license": "CC0-1.0",
+      "source": "kenney-rpg",
+      "sourceUrl": "https://kenney.nl/assets/rpg-audio",
+      "frames": 11397
+    }
+  ],
+  "assets": [
+    {
+      "path": "gun/mech_s52_mp5_handle.wav",
+      "sha256": "934beb5779aae276f184f6f2bca65e21b35058ee26faeb836db234850d15fee6",
+      "bytes": 25622,
+      "durationSec": 0.29,
+      "peakDbFS": -7.0,
+      "rmsDbFS": -30.1403924480489,
+      "description": "light latch, short pull, sharp forward release",
+      "dur": 0.29,
+      "events": [
+        [
+          "bolt",
+          0.005,
+          0.068,
+          1.18,
+          0.0,
+          0.48,
+          230,
+          9000
+        ],
+        [
+          "cock",
+          0.035,
+          0.16,
+          1.14,
+          0.045,
+          0.6,
+          260,
+          8800
+        ],
+        [
+          "rack",
+          0.265,
+          0.395,
+          1.22,
+          0.164,
+          0.94,
+          230,
+          10000
+        ]
+      ]
+    },
+    {
+      "path": "gun/mech_s52_m16_handle.wav",
+      "sha256": "1ec70c6a57d91b0dacae930433c5a3be84d186144584499c2e7a32cf4a202d7d",
+      "bytes": 30032,
+      "durationSec": 0.34,
+      "peakDbFS": -7.0,
+      "rmsDbFS": -32.4671148321544,
+      "description": "rear pull and compact spring-driven closing clack",
+      "dur": 0.34,
+      "events": [
+        [
+          "rack",
+          0.14,
+          0.29,
+          1.04,
+          0.0,
+          0.65,
+          170,
+          7600
+        ],
+        [
+          "cock",
+          0.25,
+          0.43,
+          1.1,
+          0.162,
+          0.92,
+          190,
+          8200
+        ]
+      ]
+    },
+    {
+      "path": "gun/mech_s52_m4_handle.wav",
+      "sha256": "5c15fbdd15bec5d270670a238c83877bd1cffd8b11983135765b6d8423420a80",
+      "bytes": 24300,
+      "durationSec": 0.2750113378684807,
+      "peakDbFS": -7.0,
+      "rmsDbFS": -30.949834037268214,
+      "description": "shorter bright pull, small latch, forward bolt release",
+      "dur": 0.275,
+      "events": [
+        [
+          "cock",
+          0.025,
+          0.135,
+          1.24,
+          0.0,
+          0.67,
+          250,
+          9500
+        ],
+        [
+          "bolt",
+          0.03,
+          0.11,
+          1.26,
+          0.099,
+          0.4,
+          300,
+          8800
+        ],
+        [
+          "rack",
+          0.28,
+          0.405,
+          1.26,
+          0.166,
+          0.92,
+          210,
+          9400
+        ]
+      ]
+    },
+    {
+      "path": "gun/mech_s52_m14_bolt.wav",
+      "sha256": "5f529b1d33903d772626f1caebccea0b940b4c984a9e3c5271ff5e59bcdc62fd",
+      "bytes": 34442,
+      "durationSec": 0.39,
+      "peakDbFS": -7.0,
+      "rmsDbFS": -31.98843630838931,
+      "description": "heavier exposed bolt pull followed by a lower closing clack",
+      "dur": 0.39,
+      "events": [
+        [
+          "cock",
+          0.055,
+          0.185,
+          0.86,
+          0.0,
+          0.72,
+          110,
+          6400
+        ],
+        [
+          "rack",
+          0.265,
+          0.41,
+          0.88,
+          0.211,
+          0.95,
+          100,
+          6100
+        ]
+      ]
+    },
+    {
+      "path": "gun/mech_s52_auto_bolt.wav",
+      "sha256": "c02c00b2049aff0060f079cbaa3bc8fb07ae57aba6527487bc87f8e3273e8865",
+      "bytes": 27828,
+      "durationSec": 0.31501133786848073,
+      "peakDbFS": -7.0,
+      "rmsDbFS": -29.66017320267129,
+      "description": "compact breech latch followed by heavy forward spring return",
+      "dur": 0.315,
+      "events": [
+        [
+          "bolt",
+          0.003,
+          0.12,
+          0.92,
+          0.0,
+          0.64,
+          130,
+          5800
+        ],
+        [
+          "cock",
+          0.245,
+          0.43,
+          0.96,
+          0.119,
+          0.95,
+          110,
+          6500
+        ]
+      ]
+    },
+    {
+      "path": "gun/mech_s52_lmg_charge.wav",
+      "sha256": "9789b9ebd25cdfa2a767c61a9cf1746061973f64bfbe05de3d85d085b4a83fd3",
+      "bytes": 42380,
+      "durationSec": 0.48,
+      "peakDbFS": -6.999999999999998,
+      "rmsDbFS": -31.09536997052343,
+      "description": "large handle latch, long charging pull and heavy return",
+      "dur": 0.48,
+      "events": [
+        [
+          "bolt",
+          0.002,
+          0.09,
+          0.78,
+          0.0,
+          0.65,
+          95,
+          5200
+        ],
+        [
+          "rack",
+          0.02,
+          0.19,
+          0.82,
+          0.096,
+          0.7,
+          100,
+          5600
+        ],
+        [
+          "cock",
+          0.265,
+          0.438,
+          0.84,
+          0.268,
+          1.0,
+          90,
+          6000
+        ]
+      ]
+    }
+  ],
+  "before": [
+    {
+      "path": "door/creak_01.ogg",
+      "durationSec": 0.6835374149659864,
+      "peakDbFS": -1.5554332713932233,
+      "rmsDbFS": -19.445540503743974
+    },
+    {
+      "path": "door/open_02.ogg",
+      "durationSec": 1.4133106575963719,
+      "peakDbFS": 1.2430460087661817,
+      "rmsDbFS": -23.08143519853795
+    },
+    {
+      "path": "door/open_01.ogg",
+      "durationSec": 0.9160544217687074,
+      "peakDbFS": 0.8960627000962328,
+      "rmsDbFS": -20.29957594754346
+    },
+    {
+      "path": "door/close_02.ogg",
+      "durationSec": 0.6095918367346939,
+      "peakDbFS": 0.3646078316377926,
+      "rmsDbFS": -16.838896177596318
+    },
+    {
+      "path": "door/break_02.ogg",
+      "durationSec": 0.7760997732426304,
+      "peakDbFS": 1.9942623225270326,
+      "rmsDbFS": -20.68830004206911
+    },
+    {
+      "path": "door/break_01.ogg",
+      "durationSec": 0.3101360544217687,
+      "peakDbFS": 1.9960258790026693,
+      "rmsDbFS": -16.764808758634526
+    }
+  ]
+}

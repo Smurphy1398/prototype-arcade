@@ -1,0 +1,121 @@
+{
+ "schema": 1,
+ "builder": "tools/s96-audio-build.cjs",
+ "status": "FIXTURE / UNLISTENED: built and measured by node only; the authoring model cannot hear audio",
+ "rate": 44100,
+ "files": {
+  "revolver.wav": {
+   "sha256": "26d71d3df60184ca8f2879daf20308675975e6e0965d6f5092b7c5feb360caa1",
+   "durationMs": 620,
+   "onsetMs": 1.56,
+   "peakDbFS": -2.5,
+   "rmsDbFS": -18.64,
+   "basis": "assets/sfx/s93/revolver.wav (pitched 0.78, crack kept) + procedural sub/boom/ring layers",
+   "license": "project asset derivative + original procedural"
+  },
+  "m9.wav": {
+   "sha256": "0c0338ab0d78ef52356ba9c40129ea241a05ba102b1b281c899b99a558674a99",
+   "durationMs": 250,
+   "onsetMs": 0.29,
+   "peakDbFS": -3.2,
+   "rmsDbFS": -16.55,
+   "basis": "assets/sfx/s93/m9.wav highpassed 150 Hz x2 + crack emphasis + slap-back",
+   "license": "project asset derivative (Public Domain source per s93 PROVENANCE)"
+  },
+  "autoshotgun.wav": {
+   "sha256": "0053e37b3eeeb1dff6de1c02674ce1d26dfe4567264e058fe37258b32803731a",
+   "durationMs": 360,
+   "onsetMs": 0,
+   "peakDbFS": -2.8,
+   "rmsDbFS": -13.68,
+   "basis": "L4D auto_shotgun_fire_1.wav (owner reference bank, placeholder-class) highpassed 85 Hz x2, trimmed 360 ms",
+   "source": "l4d/sound/weapons/auto_shotgun/gunfire/auto_shotgun_fire_1.wav",
+   "sourceSha256": "07c98bd7ea3f695a6e12bf3ec0b11ce395d0b40e00839b47c1bdd40cd04f5dab",
+   "license": "THIRD_PARTY_PLACEHOLDER (Valve), owner-ruled prototype placeholder"
+  },
+  "m1911.wav": {
+   "sha256": "54c6edeb5fd86225a39f4326e6c6992c15017c3049ef26f333414d2698172e83",
+   "durationMs": 430,
+   "onsetMs": 1.13,
+   "peakDbFS": -3,
+   "rmsDbFS": -19.95,
+   "basis": "assets/sfx/s93/m1911.wav (CC0 fire_pistol_02; crack kept, 0.82 pitched body) + procedural thump/boom/ring layers",
+   "license": "project asset derivative (CC0) + original procedural"
+  },
+  "mp5.wav": {
+   "sha256": "5bccef9b252777379884ef465b83eca7515ef975cb08586627bf9e488ceaadde",
+   "durationMs": 200,
+   "onsetMs": 0,
+   "peakDbFS": -3,
+   "rmsDbFS": -14.22,
+   "basis": "L4D2 smg/gunfire/smg_fire_1.wav (44.1 kHz, owner reference bank, placeholder-class) highpassed 110 Hz x3, trimmed 200 ms, + body/clack layers",
+   "source": "l4d2/sound/weapons/smg/gunfire/smg_fire_1.wav",
+   "sourceSha256": "45bac5e725f990249ced494e64a5aa441b97a01bd92eb3b9d47e981393a9443f",
+   "license": "THIRD_PARTY_PLACEHOLDER (Valve), owner-ruled prototype placeholder"
+  },
+  "tommy.wav": {
+   "sha256": "3f19abd9cf33752289281d4f87b2151821f9857b3e2fd1712f41ac3166de4e41",
+   "durationMs": 270,
+   "onsetMs": 0.02,
+   "peakDbFS": -3,
+   "rmsDbFS": -16.79,
+   "basis": "L4D2 mp5-1 resampled x0.70 (placeholder-class) + s93 m1911 crack + procedural thump/boom",
+   "source": "l4d2/sound/weapons/mp5navy/gunfire/mp5-1.wav",
+   "license": "THIRD_PARTY_PLACEHOLDER (Valve) + project asset derivative (CC0)"
+  },
+  "suppressed_pistol.wav": {
+   "sha256": "f27524d405d4707d4a2433a17a5cbdb6746bb17808a5d15fb683d37b17f23886",
+   "durationMs": 230,
+   "onsetMs": 0.23,
+   "peakDbFS": -6,
+   "rmsDbFS": -26.77,
+   "basis": "original procedural: bandpassed gas thup + low phut + slide clacks + hiss",
+   "license": "original (project-generated, CC0)"
+  },
+  "suppressed_smg.wav": {
+   "sha256": "6a3a350b28c3b2a09bf748ccb4d3929e9e81413465bf922f04f6241b8db43fbd",
+   "durationMs": 190,
+   "onsetMs": 0.11,
+   "peakDbFS": -5.5,
+   "rmsDbFS": -23.37,
+   "basis": "original procedural: bandpassed gas thup + low phut + slide clacks + hiss",
+   "license": "original (project-generated, CC0)"
+  },
+  "boomer_burst_a.wav": {
+   "sha256": "3590fa8afa8251da79aaf66150aefe660b741142a3df0b257e646d844c1c9878",
+   "durationMs": 760,
+   "onsetMs": 0.02,
+   "peakDbFS": -3,
+   "rmsDbFS": -18.18,
+   "basis": "original procedural wet pop (variant a, seed 5000)",
+   "license": "original (project-generated, CC0)"
+  },
+  "boomer_burst_b.wav": {
+   "sha256": "dccbabbb72c29c8c2574a9e0a46dc30b04b1ddda5a9d64e02f0f38a436a67b23",
+   "durationMs": 760,
+   "onsetMs": 0.02,
+   "peakDbFS": -3,
+   "rmsDbFS": -18.47,
+   "basis": "original procedural wet pop (variant b, seed 5097)",
+   "license": "original (project-generated, CC0)"
+  },
+  "boomer_burst_c.wav": {
+   "sha256": "37f2e2e2b29a10128a3be1822a873c199e90f6ee4ba4a8f9ddee683202dd04cf",
+   "durationMs": 760,
+   "onsetMs": 0.02,
+   "peakDbFS": -3,
+   "rmsDbFS": -18.59,
+   "basis": "original procedural wet pop (variant c, seed 5194)",
+   "license": "original (project-generated, CC0)"
+  },
+  "m4a1.wav": {
+   "sha256": "6e88fa0573552b2785d8b4c31de220257c51bcad1ee92dfa6902e80de7d06a7b",
+   "durationMs": 300,
+   "onsetMs": 2.36,
+   "peakDbFS": -4.7,
+   "rmsDbFS": -17.17,
+   "basis": "assets/sfx/s93/m4a1.wav kept whole + procedural low thump / boom body (identity-table fix: rifle lighter than pistols)",
+   "license": "project asset derivative + original procedural"
+  }
+ }
+}

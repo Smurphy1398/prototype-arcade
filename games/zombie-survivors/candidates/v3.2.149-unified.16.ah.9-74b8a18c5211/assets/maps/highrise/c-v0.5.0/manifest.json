@@ -1,0 +1,290 @@
+[
+  {
+    "file": "models/northline-stepvan.glb",
+    "triangles": 7400,
+    "primitives": 2,
+    "bounds": [
+      [
+        -1.312,
+        0.008,
+        -3.24
+      ],
+      [
+        1.312,
+        2.847,
+        2.537
+      ]
+    ],
+    "bytes": 436128,
+    "id": "northline-stepvan",
+    "destinations": [
+      "Mall loading court",
+      "High-Rise service and loading level",
+      "Prison receiving yard",
+      "Icy Brook town shops"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      2.1,
+      5.35,
+      2.84
+    ],
+    "sha256": "a27e72fbf77a3365053d738cb1e6c6050d2c9fe64e0979245298d8a7fa8184f0",
+    "placement": {
+      "solids": [
+        {
+          "id": "cab",
+          "min": [
+            -1.035,
+            0.1,
+            0.74
+          ],
+          "max": [
+            1.035,
+            2.73,
+            2.54
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        },
+        {
+          "id": "cargo-floor",
+          "min": [
+            -0.99,
+            0.6,
+            -2.625
+          ],
+          "max": [
+            0.99,
+            0.809,
+            0.8
+          ],
+          "walkableTop": true,
+          "ad6Kind": "floor"
+        },
+        {
+          "id": "lower-step",
+          "min": [
+            -0.735,
+            0.15,
+            -3.24
+          ],
+          "max": [
+            0.735,
+            0.241,
+            -2.9
+          ],
+          "walkableTop": true,
+          "ad6Kind": "stairTop"
+        },
+        {
+          "id": "upper-step",
+          "min": [
+            -0.82,
+            0.365,
+            -3.0
+          ],
+          "max": [
+            0.82,
+            0.514,
+            -2.62
+          ],
+          "walkableTop": true,
+          "ad6Kind": "stairTop"
+        },
+        {
+          "id": "port-skin",
+          "min": [
+            -1.06,
+            0.27,
+            -2.69
+          ],
+          "max": [
+            -0.946,
+            2.805,
+            0.81
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        },
+        {
+          "id": "starboard-skin",
+          "min": [
+            0.946,
+            0.27,
+            -2.69
+          ],
+          "max": [
+            1.06,
+            2.805,
+            0.81
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        },
+        {
+          "id": "roof",
+          "min": [
+            -1.075,
+            2.707,
+            -2.7
+          ],
+          "max": [
+            1.075,
+            2.83,
+            0.81
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        },
+        {
+          "id": "open-shutter",
+          "min": [
+            -0.95,
+            2.629,
+            -2.71
+          ],
+          "max": [
+            0.95,
+            2.78,
+            -2.59
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        },
+        {
+          "id": "cargo-cartons",
+          "min": [
+            -0.855,
+            0.809,
+            -2.19
+          ],
+          "max": [
+            -0.205,
+            1.53,
+            -1.63
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        }
+      ],
+      "sockets": [
+        {
+          "id": "rear approach",
+          "position": [
+            0,
+            0,
+            -3.67
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "id": "cargo aisle",
+          "position": [
+            0.29,
+            0.809,
+            -1.56
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "models/evac-chair.glb",
+    "triangles": 1586,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.3,
+        0.171,
+        0.0025
+      ],
+      [
+        0.3,
+        1.799,
+        0.3318
+      ]
+    ],
+    "bytes": 98840,
+    "id": "evac-chair",
+    "destinations": [
+      "High-Rise conference shelter landing",
+      "Prison infirmary receiving wall"
+    ],
+    "mount": "wall; nominal floor-level mount",
+    "proxyWidthDepthHeight": null,
+    "sha256": "1286ced590c7bffc95baa59f6c9e81bc3a5c64fb92be836f2de546bfcc6fc397",
+    "placement": {
+      "solids": [
+        {
+          "id": "mounted chair",
+          "min": [
+            -0.236,
+            0.17,
+            0.078
+          ],
+          "max": [
+            0.236,
+            1.49,
+            0.333
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        }
+      ],
+      "sockets": []
+    }
+  },
+  {
+    "file": "models/alder-fanlight.glb",
+    "triangles": 2275,
+    "primitives": 1,
+    "bounds": [
+      [
+        -1.05,
+        0.0,
+        -0.08
+      ],
+      [
+        1.05,
+        1.0981,
+        0.14
+      ]
+    ],
+    "bytes": 165276,
+    "id": "alder-fanlight",
+    "destinations": [
+      "High-Rise lobby elevator heads and penthouse transoms"
+    ],
+    "mount": "lintel top; centreline points along +Z",
+    "proxyWidthDepthHeight": null,
+    "sha256": "127c8daabc1b9988ff91c2474c2b7d9725bd1cc9844a2f176e150b3a74774f2d",
+    "placement": {
+      "solids": [],
+      "sockets": [
+        {
+          "id": "lintel centre",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ]
+    }
+  }
+]

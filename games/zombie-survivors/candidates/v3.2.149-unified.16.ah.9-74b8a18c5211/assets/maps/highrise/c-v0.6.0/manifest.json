@@ -1,0 +1,353 @@
+[
+  {
+    "file": "models/borough-gondola.glb",
+    "triangles": 1188,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.609,
+        0.005,
+        -0.4765
+      ],
+      [
+        0.609,
+        1.714,
+        0.4765
+      ]
+    ],
+    "bytes": 69644,
+    "id": "borough-gondola",
+    "destinations": [
+      "Icy Brook general store",
+      "District corner grocer",
+      "Mall pharmacy",
+      "Prison commissary"
+    ],
+    "mount": "floor; repeat along local X at 1.220 m",
+    "proxyWidthDepthHeight": [
+      1.218,
+      0.948,
+      1.714
+    ],
+    "sha256": "a264337fc2b21af08b085c7616d1cca00961a42eb8e70f5a59546a1a10eeede6",
+    "placement": {
+      "solids": [
+        {
+          "id": "body",
+          "min": [
+            -0.609,
+            0,
+            -0.474
+          ],
+          "max": [
+            0.609,
+            1.714,
+            0.474
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        }
+      ],
+      "sockets": [
+        {
+          "id": "repeat left",
+          "position": [
+            -0.61,
+            0,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "repeat right",
+          "position": [
+            0.61,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "shelf 1 front",
+          "position": [
+            0,
+            0.238,
+            0.24
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "shelf 1 back",
+          "position": [
+            0,
+            0.238,
+            -0.24
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "shelf 2 front",
+          "position": [
+            0,
+            0.668,
+            0.195
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "shelf 2 back",
+          "position": [
+            0,
+            0.668,
+            -0.195
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "shelf 3 front",
+          "position": [
+            0,
+            1.088,
+            0.18
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "shelf 3 back",
+          "position": [
+            0,
+            1.088,
+            -0.18
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "shelf 4 front",
+          "position": [
+            0,
+            1.498,
+            0.163
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "shelf 4 back",
+          "position": [
+            0,
+            1.498,
+            -0.163
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "models/pantry-stock.glb",
+    "triangles": 1190,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.2745,
+        0.0,
+        -0.119
+      ],
+      [
+        0.2745,
+        0.2495,
+        0.122
+      ]
+    ],
+    "bytes": 79796,
+    "id": "pantry-stock",
+    "destinations": [
+      "Icy Brook general store",
+      "District grocer",
+      "Mall pharmacy and Prison commissary shelves"
+    ],
+    "mount": "shelf surface; label faces +Z",
+    "proxyWidthDepthHeight": null,
+    "sha256": "824493719875a5d5a03d507f57e1d64ca020205e6374beadc20f79487c30f9d6",
+    "placement": {
+      "solids": [],
+      "sockets": []
+    }
+  },
+  {
+    "file": "models/open-dairy-case.glb",
+    "triangles": 1178,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.8675,
+        0.0,
+        -0.46
+      ],
+      [
+        0.8675,
+        1.89,
+        0.5079
+      ]
+    ],
+    "bytes": 75856,
+    "id": "open-dairy-case",
+    "destinations": [
+      "Icy Brook dairy aisle",
+      "District grocer",
+      "Mall food hall",
+      "Prison commissary cold storage"
+    ],
+    "mount": "floor; back towards -Z",
+    "proxyWidthDepthHeight": [
+      1.735,
+      0.974,
+      1.89
+    ],
+    "sha256": "459cf3c07fd2e548e4365f4272f06fe2fbdbac8f22112657e80235e92ae7c022",
+    "placement": {
+      "solids": [
+        {
+          "id": "body",
+          "min": [
+            -0.8675,
+            0,
+            -0.487
+          ],
+          "max": [
+            0.8675,
+            1.89,
+            0.487
+          ],
+          "walkableTop": false,
+          "ad6Kind": "prop"
+        }
+      ],
+      "sockets": [
+        {
+          "id": "deck 1",
+          "position": [
+            0,
+            0.402,
+            0.05
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "deck 2",
+          "position": [
+            0,
+            0.775,
+            -0.02
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "deck 3",
+          "position": [
+            0,
+            1.114,
+            -0.06
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "deck 4",
+          "position": [
+            0,
+            1.444,
+            -0.08
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "models/creamery-crate.glb",
+    "triangles": 2326,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.193,
+        0.0,
+        -0.138
+      ],
+      [
+        0.193,
+        0.292,
+        0.139
+      ]
+    ],
+    "bytes": 132716,
+    "id": "creamery-crate",
+    "destinations": [
+      "Icy Brook grocer and diner",
+      "District corner store",
+      "Mall receiving",
+      "Prison commissary"
+    ],
+    "mount": "floor or shelf surface; open crate with return bottles",
+    "proxyWidthDepthHeight": null,
+    "sha256": "6217d0e12405935b78d2395507247412adfc32eeaa36f2b884932419d178a3f3",
+    "placement": {
+      "solids": [],
+      "sockets": []
+    }
+  }
+]

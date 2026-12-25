@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "notes": "PCM16 mono. Source paths are relative to assets/sfx. File hashes describe the shipped bytes. Project originals were generated offline. Source and derivative licensing apply as listed.",
+  "files": {
+    "m4a1.wav": {
+      "source": "gun/s92/s92_m4a1_ar15_bushmaster_sb1631.wav",
+      "sourceSha256": "674d87e0ddd74e9dc094ca7aee4a49d38e9f02bd909dc11b24cbccfc613ef5b4",
+      "author": "Mike Koenig",
+      "license": "CC-BY-3.0",
+      "sourceUrl": "https://soundbible.com/1631-AR-15-Gunfire.html",
+      "edit": {
+        "startMs": 0,
+        "durationMs": 285,
+        "fadeMs": 90,
+        "highpassHz": 75,
+        "diffusion": 0,
+        "rate": 1,
+        "peakTarget": 0.58,
+        "additionalTailFadeStartMs": 115
+      },
+      "sha256": "0bb187402c1c2bcba504378773b988687dd6b2a3ddcea2ccff0c21d59147f4cc",
+      "onsetMs": 2.18,
+      "peakDbFS": -4.73,
+      "durationMs": 285.01,
+      "rms400DbFS": -18.79
+    },
+    "glock.wav": {
+      "source": "gun/s92/s92_glock17_soundbible1382.wav",
+      "sourceSha256": "73ef5dfa765edf7d00302d95306594b8481bfa426ca4feab942d204bd89e83e4",
+      "author": "JKirsch",
+      "license": "CC-BY-3.0",
+      "sourceUrl": "https://soundbible.com/1382-9mm-Glock-17.html",
+      "edit": {
+        "startMs": 0,
+        "durationMs": 275,
+        "fadeMs": 90,
+        "highpassHz": 210,
+        "diffusion": 0,
+        "rate": 1,
+        "peakTarget": 0.48
+      },
+      "sha256": "08d24d6774c8158e5e858b38d582ad067f91ad02d38867023f2bddbd025ab966",
+      "onsetMs": 0.61,
+      "peakDbFS": -6.38,
+      "durationMs": 275.01,
+      "rms400DbFS": -21.52
+    },
+    "m9.wav": {
+      "source": "gun/s92/s92_beretta_m9_soundbible1906.wav",
+      "sourceSha256": "6810cc58ce89551df559bef7d74c92e0d4e7e3ce2c9d31de20a7a34fffa22c84",
+      "sourceUrl": "https://soundbible.com/1906-Barreta-M9.html",
+      "author": "Dion Stapper",
+      "license": "Public Domain",
+      "edit": "First 230 ms of the Beretta M9 shot. Downmix, low-mid shaping, soft peak compression and 68 ms tail fade.",
+      "onsetMs": 1.07,
+      "peakDbFS": -4.29,
+      "durationMs": 230,
+      "rms400DbFS": -13.73,
+      "sha256": "a2495a8645266dc42f044107488ca63e466aed7dc42d23d2b1e48c28147381a1"
+    },
+    "m1911.wav": {
+      "source": "gun/fire_pistol_02.wav",
+      "sourceSha256": "377e5f29306e57b213f4d060119f2bf1d6109336e017ec9736b8b34fda5cb777",
+      "author": "Still North Media",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://github.com/buddingmonkey/FreeFirearmsSFXLibrary",
+      "edit": {
+        "startMs": 4,
+        "durationMs": 195,
+        "fadeMs": 55,
+        "highpassHz": 70,
+        "diffusion": 0.31,
+        "rate": 1,
+        "peakTarget": 0.69,
+        "finish": {
+          "softSaturation": 2.3,
+          "peakTarget": 0.71
+        }
+      },
+      "sha256": "67af7b0d2ee5feffc2d112d6d262f3e284c02739bafbd109cb20c1bf0486b15a",
+      "onsetMs": 1.16,
+      "peakDbFS": -2.97,
+      "durationMs": 195.01,
+      "rms400DbFS": -22.51
+    },
+    "revolver.wav": {
+      "source": "gun/fire_revolver_body.wav",
+      "sourceSha256": "9322302db5ea9e22041f1f18ff2e47f85467cbe0098ce114ca4ddbf3baf7be22",
+      "author": "Still North Media",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://github.com/buddingmonkey/FreeFirearmsSFXLibrary",
+      "edit": {
+        "startMs": 4,
+        "durationMs": 335,
+        "fadeMs": 125,
+        "highpassHz": 65,
+        "diffusion": 0.04,
+        "rate": 1,
+        "peakTarget": 0.69
+      },
+      "sha256": "4e777e805e5442415d860f9a407017030c33283531cf4e64ceac1e9cc6ec94f2",
+      "onsetMs": 1.61,
+      "peakDbFS": -3.22,
+      "durationMs": 335.01,
+      "rms400DbFS": -23.98,
+      "sourceNote": "Local revolver body is a low-pass/pitch derivative of the library 1911 .45 recording, per assets/sfx/MANIFEST.json."
+    },
+    "boomstick.wav": {
+      "source": "gun/s92/s92_aa12_atchisson_sb2021.wav",
+      "sourceSha256": "1a6844e256fdad180c6b3e896b608c8a20e8d3f7ddffce4c62120f0b29fde009",
+      "author": "Soundeffects",
+      "license": "CC-BY-3.0",
+      "sourceUrl": "https://soundbible.com/2021-Atchisson-Assault-Shotgun.html",
+      "edit": {
+        "startMs": 0,
+        "durationMs": 330,
+        "fadeMs": 100,
+        "highpassHz": 55,
+        "diffusion": 0,
+        "rate": 0.91,
+        "peakTarget": 0.66
+      },
+      "sha256": "21a0c9ab2098dbf5709698c14497624ddc8eec3d75b69c4f2d305ad88eaebf8f",
+      "onsetMs": 1.9,
+      "peakDbFS": -3.61,
+      "durationMs": 330,
+      "rms400DbFS": -15.49
+    },
+    "pump.wav": {
+      "source": "gun/s92/s92_pump_mossberg500_sb2095.wav",
+      "sourceSha256": "f7f86ee9b2522ee17ec13c98af74cfe966e91bcd42d31561558766beef4c11d9",
+      "author": "RA The Sun God",
+      "license": "CC-BY-3.0",
+      "sourceUrl": "https://soundbible.com/2095-Mossberg-500-Pump-Shotgun.html",
+      "edit": {
+        "startMs": 0,
+        "durationMs": 330,
+        "fadeMs": 90,
+        "highpassHz": 120,
+        "diffusion": 0,
+        "rate": 1,
+        "peakTarget": 0.64
+      },
+      "sha256": "b455b3af59e775fe41207c53d4c16d8c985f38bda5807179c2122ec7c697bee8",
+      "onsetMs": 0.25,
+      "peakDbFS": -3.88,
+      "durationMs": 330,
+      "rms400DbFS": -16.89
+    },
+    "autoshotgun.wav": {
+      "source": "astra-e/fire_auto_shotgun_1.wav",
+      "sourceSha256": "d11d095f734b44538082b840c97c9751f4ba8f2e25b714d6b99b5292a25a0702",
+      "author": "ZSS Astra E bank",
+      "license": "Project-original",
+      "sourceUrl": "repo:assets/sfx/astra-e/fire_auto_shotgun_1.wav",
+      "edit": {
+        "startMs": 0,
+        "durationMs": 245,
+        "fadeMs": 65,
+        "highpassHz": 145,
+        "diffusion": 0,
+        "rate": 1,
+        "peakTarget": 0.62,
+        "finish": {
+          "softSaturation": 3.6,
+          "peakTarget": 0.76
+        }
+      },
+      "sha256": "90518d81b92cc6890328d3870b1bc9500a541d4236d6aecc4321e1d2afaa7bb3",
+      "onsetMs": 0.22,
+      "peakDbFS": -2.38,
+      "durationMs": 245,
+      "rms400DbFS": -20.45
+    },
+    "mp5.wav": {
+      "source": "gun/s92/s92_mp5_sb1451.wav",
+      "sourceSha256": "27cb8b8ffae4597d6cde35691c81802092eb5126d39b4eacf117212722b334e2",
+      "author": "ruin",
+      "license": "CC-BY-3.0",
+      "sourceUrl": "https://soundbible.com/1451-MP5-Firing.html",
+      "edit": {
+        "startMs": 0,
+        "durationMs": 193,
+        "fadeMs": 35,
+        "highpassHz": 85,
+        "diffusion": 0.16,
+        "rate": 1,
+        "peakTarget": 0.72,
+        "finish": {
+          "softSaturation": 2,
+          "peakTarget": 0.73
+        }
+      },
+      "sha256": "1107f3181e9f7906009822a7da7413287b24d806d334c21f8685d52248b93a09",
+      "onsetMs": 0.39,
+      "peakDbFS": -2.73,
+      "durationMs": 192.99,
+      "rms400DbFS": -21.29
+    },
+    "vector.wav": {
+      "source": "gun/fire_smg_mac_s53.wav",
+      "sourceSha256": "f2e121be853a917723a83107d8da5f413750136ef7f4e2e6c2c70ede13d1a725",
+      "author": "ZSS owner, Carl Gustav M45 master",
+      "license": "Project-owned",
+      "sourceUrl": "repo:assets/sfx/ATTRIBUTION_S53.txt",
+      "edit": {
+        "startMs": 308,
+        "durationMs": 155,
+        "fadeMs": 40,
+        "highpassHz": 115,
+        "diffusion": 0.24,
+        "rate": 1,
+        "peakTarget": 0.65,
+        "finish": {
+          "softSaturation": 3.5,
+          "peakTarget": 0.73
+        }
+      },
+      "sha256": "0bf59c80d702f422261c686522169ab5bee2ab16d16a97ef3fcd380e20c23582",
+      "onsetMs": 2.24,
+      "peakDbFS": -2.73,
+      "durationMs": 155.01,
+      "rms400DbFS": -21.57
+    },
+    "tommy.wav": {
+      "source": "gun/fire_smg_mp5_s53.wav",
+      "sourceSha256": "7a92e85ee1ebd2ff73aa13afb19e9b543ab142ecffbdf008b443b2ec603dea57",
+      "author": "ZSS owner, PPSh master",
+      "license": "Project-owned",
+      "sourceUrl": "repo:assets/sfx/ATTRIBUTION_S53.txt",
+      "edit": {
+        "startMs": 967,
+        "durationMs": 160,
+        "fadeMs": 50,
+        "highpassHz": 55,
+        "diffusion": 0.34,
+        "rate": 0.93,
+        "peakTarget": 0.72,
+        "finish": {
+          "softSaturation": 3,
+          "peakTarget": 0.73
+        }
+      },
+      "sha256": "bb85d5b9d8523f166d355807ca6226fcf835de3f546eb058b00ef495f489640e",
+      "onsetMs": 0.48,
+      "peakDbFS": -2.73,
+      "durationMs": 160,
+      "rms400DbFS": -21.12
+    },
+    "hunting.wav": {
+      "source": "gun/s92/s92_hunting_winchester1873_sb2071.wav",
+      "sourceSha256": "42bb8aba693c969c44df27839937818009effade8986f0e4eb6889818fbd8174",
+      "author": "Grant Evans",
+      "license": "CC-BY-3.0",
+      "sourceUrl": "https://soundbible.com/2071-Winchester-1873-Single-Shots.html",
+      "edit": {
+        "startMs": 0,
+        "durationMs": 435,
+        "fadeMs": 145,
+        "highpassHz": 85,
+        "diffusion": 0,
+        "rate": 1,
+        "peakTarget": 0.64
+      },
+      "sha256": "a8f42f7de53204a8082894946e7f32bbcf77c3eee6471d21bdca4434ac06d864",
+      "onsetMs": 1.61,
+      "peakDbFS": -3.88,
+      "durationMs": 435.01,
+      "rms400DbFS": -16.29
+    },
+    "barrett.wav": {
+      "source": "gun/s92/s92_barrett_m107_sb1652.wav",
+      "sourceSha256": "d26c441a7250d497117e984de7b1a9afc986146a74fe3c1960dc7cbfc0076c01",
+      "author": "AmMoe",
+      "license": "CC-BY-3.0",
+      "sourceUrl": "https://soundbible.com/1652-Barrett-M107-Sniper-Rifle.html",
+      "edit": {
+        "startMs": 0,
+        "durationMs": 685,
+        "fadeMs": 220,
+        "highpassHz": 65,
+        "diffusion": 0,
+        "rate": 1,
+        "peakTarget": 0.71
+      },
+      "sha256": "174453d4a284670d0adb6fdca15ef1317ed9fbaea3aa40e63a5771a2df7eeaa5",
+      "onsetMs": 0.5,
+      "peakDbFS": -2.97,
+      "durationMs": 685.01,
+      "rms400DbFS": -17.08
+    },
+    "ignite.wav": {
+      "sourceUrl": null,
+      "author": "ZSS",
+      "license": "Project-original",
+      "edit": "Seeded, band-limited noise with a short attack and faded decay.",
+      "sha256": "2a389119d4a8838b37fc628ce3d84b286617e28f33925d1a94c421e021957cd2",
+      "onsetMs": 0.28,
+      "peakDbFS": -3.74,
+      "durationMs": 360,
+      "rms400DbFS": -19.72
+    },
+    "burn.wav": {
+      "sourceUrl": null,
+      "author": "ZSS",
+      "license": "Project-original",
+      "edit": "Seeded colored-noise crackles with circular gust modulation and 45 ms seam blend.",
+      "sha256": "95eef33d95970c70020cd03448a4f6529faf9d03ee717644ddbf407478c6bd43",
+      "onsetMs": 0.03,
+      "peakDbFS": -7.74,
+      "durationMs": 3155,
+      "rms400DbFS": -21.12
+    },
+    "extinguish.wav": {
+      "sourceUrl": null,
+      "author": "ZSS",
+      "license": "Project-original",
+      "edit": "Seeded, band-limited noise with a short attack and faded decay.",
+      "sha256": "74ce99ae49496971c4cb19ee8504789b221b8e3da1f1d77b3ddf5adb989a6d19",
+      "onsetMs": 1.06,
+      "peakDbFS": -7.13,
+      "durationMs": 420,
+      "rms400DbFS": -22.71
+    }
+  },
+  "reused": {
+    "astra-e/fire_rpg_1.wav": {
+      "author": "ZSS Astra E bank",
+      "license": "Project-original",
+      "sourceUrl": "repo:assets/sfx/astra-e/fire_rpg_1.wav",
+      "sha256": "61d94f95f3fe3db305c4ab2e4103e0a40170d0ad074cf8d25e1b5003c0c26eed",
+      "onsetMs": 0.03,
+      "peakDbFS": -2.05,
+      "durationMs": 520,
+      "rms400DbFS": -12.93
+    },
+    "astra-e/explosion_detonation_1.wav": {
+      "author": "ZSS Astra E bank",
+      "license": "Project-original",
+      "sourceUrl": "repo:assets/sfx/astra-e/explosion_detonation_1.wav",
+      "sha256": "2a56ed120787e3faf607bf0b2ac40be46bed1374437d8138522d7905ddb5bc65",
+      "onsetMs": 0.03,
+      "peakDbFS": -1.01,
+      "durationMs": 1650,
+      "rms400DbFS": -8.26
+    }
+  }
+}

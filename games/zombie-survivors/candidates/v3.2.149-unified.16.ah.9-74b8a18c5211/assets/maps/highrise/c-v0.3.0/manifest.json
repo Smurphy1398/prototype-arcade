@@ -1,0 +1,118 @@
+[
+  {
+    "file": "models/district-estate.glb",
+    "triangles": 7146,
+    "primitives": 2,
+    "bounds": [
+      [
+        -1.086,
+        -0.007,
+        -2.394
+      ],
+      [
+        1.086,
+        1.655,
+        2.34
+      ]
+    ],
+    "bytes": 407388,
+    "id": "district-estate",
+    "destinations": [
+      "District residential street",
+      "Mall parking bays"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      1.88,
+      4.67,
+      1.64
+    ],
+    "sha256": "d8723dbe1608658785a5d210e03ade3ad611db61c7daad18b417692819edda8d"
+  },
+  {
+    "file": "models/brass-reception.glb",
+    "triangles": 1400,
+    "primitives": 2,
+    "bounds": [
+      [
+        -1.465,
+        0.0,
+        -0.5355
+      ],
+      [
+        1.465,
+        1.127,
+        0.5125
+      ]
+    ],
+    "bytes": 91584,
+    "id": "brass-reception",
+    "destinations": [
+      "High-Rise grand lobby and executive reception"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      2.93,
+      1.02,
+      1.0
+    ],
+    "sha256": "f1b50ca645b8246acbb56b8a6fc2450b5ad9765e84f6928ed70f3dc6f582161f"
+  },
+  {
+    "file": "models/hotel-key-case.glb",
+    "triangles": 1306,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.54,
+        0.005,
+        -0.09
+      ],
+      [
+        0.54,
+        1.055,
+        0.1955
+      ]
+    ],
+    "bytes": 78116,
+    "id": "hotel-key-case",
+    "destinations": [
+      "High-Rise reception wall",
+      "Icy Brook lodge desk"
+    ],
+    "mount": "wall; case lower edge",
+    "proxyWidthDepthHeight": null,
+    "sha256": "565b6df1ad59fc672491191793bba58a7e87b231b4b612957ed376a60bf1817d"
+  },
+  {
+    "file": "models/circulation-pump.glb",
+    "triangles": 1902,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.51,
+        0.0,
+        -0.76
+      ],
+      [
+        0.51,
+        0.996,
+        0.799
+      ]
+    ],
+    "bytes": 98964,
+    "id": "circulation-pump",
+    "destinations": [
+      "High-Rise mechanical floor",
+      "Prison pump gallery",
+      "Mall loading plant"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      1.02,
+      1.57,
+      1.0
+    ],
+    "sha256": "90e4bd5f1424ddd4243ddc8f56b62fa5c3149b901afad5990a96d4e452ebd32d"
+  }
+]

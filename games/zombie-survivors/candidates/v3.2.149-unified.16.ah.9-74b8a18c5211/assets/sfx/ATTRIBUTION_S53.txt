@@ -1,0 +1,28 @@
+ZSS SFX Library - S53 additions (additive companion to ATTRIBUTION.txt and MANIFEST.json, which are NOT edited)
+
+New files (all offline derivations of project OGGs; generators and cut points are recorded beside them):
+  melee/whoosh_crowbar_s53.wav   cut from melee/swing_02.ogg + melee/swing_01.ogg
+                                 generator melee/whoosh_crowbar_s53.gen.mjs, meta melee/whoosh_crowbar_s53.meta.json
+  gun/mech_s53_sidearm_rack.wav, mech_s53_mp5_handle.wav, mech_s53_m16_handle.wav, mech_s53_m4_handle.wav,
+  gun/mech_s53_m14_bolt.wav, mech_s53_auto_bolt.wav, mech_s53_lmg_charge.wav
+                                 cut ONLY from the tails of gun/reload_01.ogg and gun/reload_02.ogg
+                                 generator gun/mech_s53.gen.mjs, meta gun/mech_s53.meta.json
+  gun/fire_smg_mp5_s53.wav, fire_smg_mac_s53.wav, fire_smg_nailgun_s53.wav   (W10d)
+                                 level-normalised derivatives (lookahead limiter <= 3 dB + makeup to peak -1 dBFS) of the existing fire bodies
+                                 gun/fire_smg_mp5_burst.wav (PPSh master) and gun/fire_smg_mac_burst.wav (Carl Gustav M45 master), both from the
+                                 owner-owned wn3-aud18 library recordings per MANIFEST.json, and gun/fire_smg_01.wav (Free Firearm Sound Library, CC0-1.0).
+                                 generator gun/smg_norm_s53.gen.mjs, meta gun/smg_norm_s53.meta.json; originals are untouched.
+                                 Licence follows the source: MP5/MAC derivatives are owner-owned; the nailgun derivative is CC0-1.0.
+                                 The Kenney/CC0 sentence below covers the melee/mech files only.
+Source pack: Kenney "RPG Audio" (https://kenney.nl/assets/rpg-audio), CC0-1.0 (public domain dedication), exactly as
+listed for those four OGGs in MANIFEST.json. Derived works are released under the same CC0-1.0 dedication.
+No external audio was added by S53 W10.
+
+Existing files reused with new parameters (no new audio):
+  gun/hl2_pistol_fire2.wav  - Valve Half-Life 2 pistol fire. VALVE PLACEHOLDER audio: ships with credits (see ATTRIBUTION.txt),
+                              only reachable through the AR_GLOCK_BODY_ALT A/B constant (default off). Never described as cleared.
+  gun/fire_pistol_01.wav, gun/fire_pistol_02.wav - Free Firearm Sound Library (CC0-1.0), see ATTRIBUTION.txt item 2.
+  melee/swing_01.ogg, impact/generic_01.ogg, zombie/voice_02.ogg, zombie/death_02.ogg - special-infected cue layers (spitter hiss/splat,
+                              boomer gurgle/belch), see ATTRIBUTION.txt packs 1 and 3.
+
+Status: NOTHING above has been heard by a human. Audio acceptance requires a human listen.

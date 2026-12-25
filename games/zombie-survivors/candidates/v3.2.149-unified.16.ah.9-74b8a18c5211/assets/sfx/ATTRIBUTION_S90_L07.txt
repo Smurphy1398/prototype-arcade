@@ -1,0 +1,24 @@
+ZSS SFX Library - S90 l07-sol1-audio additions (additive companion to ATTRIBUTION.txt / ATTRIBUTION_S53.txt; nothing existing was edited or overwritten)
+
+Valve (Half-Life 2) THIRD-PARTY PLACEHOLDER files, copied byte-for-byte from
+  SIMONS FILES/3rd party reference sounds/SOUNDS-SOURCE/hl2/sound/weapons/<same sub-path>
+Not CC0. No Valve permission or affiliation claimed. Owner-authorised for this noncommercial prototype with credit (2026-08-23; RAW-20260915-008).
+NOT cleared for public/commercial distribution: the owner decides before any release.
+
+  hl2/sound/weapons/rpg/rocketfire1.wav          rpg classic fire body
+  hl2/sound/weapons/crossbow/fire1.wav           crossbow classic fire body
+  hl2/sound/weapons/357/357_fire3.wav            revolver alt take
+  hl2/sound/weapons/shotgun/shotgun_fire6.wav    pump_shotgun alt take
+Already present from earlier lanes and now also used by the s90 classic gun set: pistol/pistol_fire2.wav, pistol_fire3.wav, 357/357_fire2.wav, shotgun/shotgun_fire7.wav, shotgun/shotgun_dbl_fire7.wav.
+Switches: ?s90gunset=astra restores the Astra E bodies; ?s90gun=0 restores the S89QR path exactly.
+
+Material bullet-impact set (hl2/sound/physics/{concrete,metal,wood,flesh}/*_impact_bullet*.wav, same Valve placeholder terms as above), copied byte-for-byte from SOUNDS-SOURCE/hl2/sound/physics/.
+Reload / mechanical parts (l4d2/sound/weapons/**/gunother|grenadeother/*.wav, l4d2/sound/weapons/clipempty_*.wav, hl2/sound/weapons/{357,shotgun,crossbow}/*.wav) copied byte-for-byte from SOUNDS-SOURCE; same terms.
+Derived additive files (ffmpeg trim + 3-15 ms fade, no other processing): l4d2/sound/weapons/shotgun/gunother/shotgun_pump_1_{back,fwd}_s90.wav (cut at 0.30 s), hl2/sound/weapons/shotgun/shotgun_cock_{back,fwd}_s90.wav (cut at 0.36 s).
+Infected voice additions: additional clips copied byte-for-byte from SOUNDS-SOURCE/l4d2/sound/npc/infected into assets/sfx/zombie-prototype-l4d2/<type>/ (see lanes-out l07 zbank_additions.json); same terms as that folder's README_PROTOTYPE_ONLY.md.
+Explosion set (l4d2/sound/weapons/hegrenade/explode3-5.wav, l4d2/sound/weapons/grenade_launcher/grenadefire/grenade_launcher_explode_1-2.wav, hl2/sound/ambient/explosions/{exp1-4,explode_1-5}.wav, l4d2/sound/weapons/debris1-2.wav, hl2/sound/weapons/debris1-3.wav) copied byte-for-byte from SOUNDS-SOURCE; same Valve placeholder terms.
+Ambience (l4d2/sound/ambient/weather/thunderstorm/{thunder_1-3,thunder_far_away_1-2,lightning_strike_1-4}.wav, l4d2/sound/ambient/wind/{crucial_wind_outdoors_1,windgust,windgust_strong,wind_snippet1-3}.wav) copied byte-for-byte from SOUNDS-SOURCE; same Valve placeholder terms.
+Doors (l4d2/sound/doors/hit_kickmetaldoor1-2.wav, hl2/sound/physics/wood/{wood_crate_break1,wood_plank_break1}.wav) copied byte-for-byte from SOUNDS-SOURCE; same Valve placeholder terms.
+Pickup/store (opt-in ?s90pickup=1): l4d2/sound/items/itempickup.wav, hl2/sound/items/ammocrate_close.wav, hl2/sound/items/ammocrate_open.wav copied byte-for-byte from SOUNDS-SOURCE; same Valve placeholder terms.
+Footsteps (l07d; ?s90foot=0 off): l4d2/sound/player/footsteps/{survivor/walk,survivor/run,infected/walk,infected/run}/{concrete,wood,metal,metalgrate,grass,dirt,gravel,sand}1-4.wav, l4d2/sound/player/footsteps/boomer/walk/<same materials>1-4.wav (copied, currently unused), l4d2/sound/player/footsteps/tank/walk/tank_walk01-06.wav, hl2/sound/player/footsteps/{concrete,wood,woodpanel,metal,metalgrate,grass,dirt,gravel,sand}1-4.wav, hl2/sound/npc/zombie/foot_slide1-3.wav, all copied byte-for-byte from SOUNDS-SOURCE; same Valve placeholder terms as above (prototype only, not cleared for distribution).
+Prison / High-Rise beds + rain alternation (l07g; ?s90beds=0 / ?s90rain=0 off): hl2/sound/ambient/{atmosphere/quiet_cellblock_amb,atmosphere/pipe1,machines/transformer_loop,water/distant_drip1-4,materials/{clang1,metal_stress1,metal_rattle1},wind/wind_rooftop1}.wav, l4d2/sound/ambient/{ambience/crucial_urb4b_shaftwind_loop,materials/{wood_creak1-4,wood_creak6,creaking,metal_stress2,metal_stress4,metal_stress5},weather/{crucial_rumble_rain,crucial_rumble_rain_nowind}}.wav copied byte-for-byte from SOUNDS-SOURCE; same Valve placeholder terms.

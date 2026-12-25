@@ -1,0 +1,36 @@
+S92 l11b (continuation of l11-opus1-audio): non-pistol fire bodies, added 2026-12-06. These are NEW files only; no existing asset was overwritten or deleted.
+Agents cannot listen. These files were chosen by identity, licence and measurement (gates G1-G6). Every preference is UNLISTENED until the owner hears it.
+Full provenance, measurements and rejects: S92_QUALITY_RECOVERY_20261206/lanes-out/l11-opus1-audio/PROVENANCE_B.md
+Licences are as published on each SoundBible page on 2026-12-06. SoundBible does not verify uploader authorship.
+Common edit: ffmpeg cut of one shot, -6 dB, 20 Hz high-pass, 2 ms fade-in, fade-out, resample to 44.1 kHz 16-bit stereo, and a level scale where noted.
+
+gun/s92/s92_pump_mossberg500_sb2095.wav   (Pump Shotgun + SPAS-12)
+  "Mossberg 500 Pump Shotgun" by RA The Sun God, soundbible.com, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+  https://soundbible.com/2095-Mossberg-500-Pump-Shotgun.html. The fire only (0-0.55 s), cut before the recorded pump action.
+  Source sha256 ad199b19ea78ae3871c037e1a3d5a8feb5bf6286a6a300b1e0993ba0ba15220b -> f7f86ee9b2522ee17ec13c98af74cfe966e91bcd42d31561558766beef4c11d9
+
+gun/s92/s92_aa12_atchisson_sb2021.wav   (AA-12 + Auto Shotgun)
+  "Atchisson Assault Shotgun" by Soundeffects, soundbible.com, CC BY 3.0. https://soundbible.com/2021-Atchisson-Assault-Shotgun.html. The last of 8 shots (6.532-7.40 s).
+  Source sha256 7ae9bbe13f12063f93ab2b146a30f9cd0b1f314b48f8c6dc976fd05c6e1e1526 -> 1a6844e256fdad180c6b3e896b608c8a20e8d3f7ddffce4c62120f0b29fde009
+
+gun/s92/s92_mp5_sb1451.wav   (MP5)
+  "MP5 Firing" by ruin, soundbible.com, CC BY 3.0. https://soundbible.com/1451-MP5-Firing.html. The last of 3 rounds (0.207-0.383 s), level x2.058.
+  Source sha256 0748d3d23d42b8c62df548b8f6c574d5d31ae88ef9d940fc716ac9d2243ff90b -> 27cb8b8ffae4597d6cde35691c81802092eb5126d39b4eacf117212722b334e2
+
+gun/s92/s92_m14_m1garand_sb1547.wav   (M14; the M1 Garand is its direct parent design)
+  "M1 Garand Single" by battlestar10, soundbible.com, CC BY 3.0. https://soundbible.com/1547-M1-Garand-Single.html. Cut 0.029-1.25 s, level x1.214.
+  Source sha256 e882e0ec954e52eda664cec3691045a4b2f8680a9c02aed1ed36feeb94fa2e02 -> 9431897c15bc3612e13de5441f0d1af56269d9cfc2334fcb29fe42d123fed639
+
+gun/s92/s92_hunting_winchester1873_sb2071.wav   (Hunting Rifle, lever gun)
+  "Winchester 1873 Single Shots" by Grant Evans, soundbible.com, CC BY 3.0. https://soundbible.com/2071-Winchester-1873-Single-Shots.html. Shot 15 of 19 (48.704-50.30 s).
+  Source sha256 74e895c8940c6a0496f0254d7dd20afbcda7c6cb34260945a5b70e360bb5acf2 -> 42bb8aba693c969c44df27839937818009effade8986f0e4eb6889818fbd8174
+
+gun/s92/s92_m4a1_ar15_bushmaster_sb1631.wav   (M4A1)
+  "AR-15 Gunfire" (Bushmaster AR-15, indoor range) by Mike Koenig, soundbible.com, CC BY 3.0. https://soundbible.com/1631-AR-15-Gunfire.html. Shot 3 (2.295-3.58 s).
+  Source sha256 737ff7ff5434ee905d13881360dc4a8a6a0b77263e3a208d638692fd82d31d6c -> 674d87e0ddd74e9dc094ca7aee4a49d38e9f02bd909dc11b24cbccfc613ef5b4
+
+gun/s92/s92_barrett_m107_sb1652.wav   (Barrett M82A1)
+  "Barrett M107 Sniper Rifle" by AmMoe, soundbible.com, CC BY 3.0. https://soundbible.com/1652-Barrett-M107-Sniper-Rifle.html. Whole take (0-2.66 s).
+  Source sha256 1bedaa818761329a4324b5e67c551f822da98d73dd49817eb6617cf3462cc130 -> d26c441a7250d497117e984de7b1a9afc986146a74fe3c1960dc7cbfc0076c01
+
+Unchanged and still Valve placeholders (NOT release-eligible; see ATTRIBUTION.txt item 6): AK-47, M16, M60, Tommy Gun (L4D2), .357 (HL2), Boomstick (HL2), RPG, crossbow.

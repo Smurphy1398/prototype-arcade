@@ -1,0 +1,2614 @@
+{
+  "units": "m",
+  "up": "Y",
+  "front": "+Z",
+  "rooms": [
+    {
+      "key": "district",
+      "parts": 1031,
+      "instances": 33,
+      "placements": 32,
+      "variant": 0,
+      "triangles": 55540,
+      "batches": 2
+    },
+    {
+      "key": "mall",
+      "parts": 1967,
+      "instances": 23,
+      "placements": 22,
+      "variant": 0,
+      "triangles": 58142,
+      "batches": 2
+    },
+    {
+      "key": "brook",
+      "parts": 781,
+      "instances": 22,
+      "placements": 22,
+      "variant": 0,
+      "triangles": 38580,
+      "batches": 2
+    },
+    {
+      "key": "tower",
+      "parts": 1146,
+      "instances": 35,
+      "placements": 35,
+      "variant": 0,
+      "triangles": 51092,
+      "batches": 2
+    },
+    {
+      "key": "prison",
+      "parts": 930,
+      "instances": 32,
+      "placements": 32,
+      "variant": 0,
+      "triangles": 42864,
+      "batches": 2
+    }
+  ],
+  "assets": [
+    {
+      "group": "Belongings",
+      "key": "pack",
+      "name": "Canvas rucksack",
+      "path": "models/belongings/pack.glb",
+      "bytes": 270176,
+      "sha256": "50b5ac23112511ddbf391e2ab6de0f50c9918653f718a585db7d6d2b43f2ad42",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.445,
+            0.5606,
+            0.4215
+          ],
+          "triangles": 1704,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.445,
+            0.5606,
+            0.4215
+          ],
+          "triangles": 1704,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.445,
+            0.5606,
+            0.4215
+          ],
+          "triangles": 1704,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Belongings",
+      "key": "mug",
+      "name": "Cold coffee",
+      "path": "models/belongings/mug.glb",
+      "bytes": 39816,
+      "sha256": "c54694a489ffbc2742ac9836fda7eff6855fb8b96b5afc9e1b825695fa20e231",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.158,
+            0.1229,
+            0.116
+          ],
+          "triangles": 864,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.158,
+            0.1229,
+            0.116
+          ],
+          "triangles": 864,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.158,
+            0.1229,
+            0.116
+          ],
+          "triangles": 864,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Belongings",
+      "key": "soda",
+      "name": "Discarded soda cans",
+      "path": "models/belongings/soda.glb",
+      "bytes": 113724,
+      "sha256": "05c3f91fde8f75e4184d4d6a7f310fed538be6695b54e37a92993c15d387dbf7",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.2361,
+            0.1529,
+            0.1632
+          ],
+          "triangles": 2532,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.2361,
+            0.1529,
+            0.1632
+          ],
+          "triangles": 2532,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.2361,
+            0.1529,
+            0.1632
+          ],
+          "triangles": 2532,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Belongings",
+      "key": "snapshot",
+      "name": "Family photograph",
+      "path": "models/belongings/snapshot.glb",
+      "bytes": 117080,
+      "sha256": "6384b2a7a9747d0a4da0e18903ee7772e343b22f6ae0d44246ceb33fa6baba4e",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.276,
+            0.2356,
+            0.1318
+          ],
+          "triangles": 122,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.276,
+            0.2356,
+            0.1318
+          ],
+          "triangles": 122,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.276,
+            0.2356,
+            0.1318
+          ],
+          "triangles": 122,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Belongings",
+      "key": "pizza",
+      "name": "Last slice",
+      "path": "models/belongings/pizza.glb",
+      "bytes": 418768,
+      "sha256": "626f3f3a3f51467b21557202ecd8f8b40ca1fdf06e9fa62a1d708ded996e21f6",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.485,
+            0.5206,
+            0.6257
+          ],
+          "triangles": 3472,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.485,
+            0.5206,
+            0.6257
+          ],
+          "triangles": 3472,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.485,
+            0.5206,
+            0.6257
+          ],
+          "triangles": 3472,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Belongings",
+      "key": "bear",
+      "name": "Mended teddy",
+      "path": "models/belongings/bear.glb",
+      "bytes": 213556,
+      "sha256": "df397d5bcd2072fa9bc74081ef9043d0b9e0bffc7c6132d9ef021c0faaa2400f",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.3781,
+            0.487,
+            0.287
+          ],
+          "triangles": 2984,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.3781,
+            0.487,
+            0.287
+          ],
+          "triangles": 2984,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.3781,
+            0.487,
+            0.287
+          ],
+          "triangles": 2984,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Belongings",
+      "key": "radio",
+      "name": "Shortwave receiver",
+      "path": "models/belongings/radio.glb",
+      "bytes": 175768,
+      "sha256": "2324c0b42f0b30b267b809812de902db14bec5d5c98f008ee0c35c358c259fea",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.5151,
+            0.6158,
+            0.1615
+          ],
+          "triangles": 1176,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.5151,
+            0.6158,
+            0.1615
+          ],
+          "triangles": 1176,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.5151,
+            0.6158,
+            0.1615
+          ],
+          "triangles": 1176,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Belongings",
+      "key": "case",
+      "name": "Travel suitcase",
+      "path": "models/belongings/case.glb",
+      "bytes": 225512,
+      "sha256": "d169ddd26e894102901c60307c319b23721e5c14d8a521f81bd18b73ac0f711c",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.893,
+            0.7698,
+            0.354
+          ],
+          "triangles": 2240,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.893,
+            0.7698,
+            0.354
+          ],
+          "triangles": 2240,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.893,
+            0.7698,
+            0.354
+          ],
+          "triangles": 2240,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Belongings",
+      "key": "books",
+      "name": "Worn paperbacks",
+      "path": "models/belongings/books.glb",
+      "bytes": 258008,
+      "sha256": "5071aab5bd83c9120794f845f5b1da11379f0cd37ed11460468df1699799220c",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.276,
+            0.1844,
+            0.2133
+          ],
+          "triangles": 722,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.2752,
+            0.1844,
+            0.212
+          ],
+          "triangles": 722,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.273,
+            0.1844,
+            0.2082
+          ],
+          "triangles": 722,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "snowshoes",
+      "name": "Ash snowshoes",
+      "path": "models/field-gear/snowshoes.glb",
+      "bytes": 328344,
+      "sha256": "576e1c41ea2433430bff36acaec93aa6d687a968d84f51801f4561666b91c1ec",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.8177,
+            1.1455,
+            0.1789
+          ],
+          "triangles": 4608,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.8177,
+            1.1455,
+            0.1789
+          ],
+          "triangles": 4608,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.8177,
+            1.1455,
+            0.1789
+          ],
+          "triangles": 4608,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "cot",
+      "name": "Camp cot & quilt",
+      "path": "models/field-gear/cot.glb",
+      "bytes": 428672,
+      "sha256": "004a0b6fcf97fd0dd7352a0d35fdb421e4a305f8e1b9e502d48ad9d96fc71b0d",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            2.11,
+            0.836,
+            0.972
+          ],
+          "triangles": 2156,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            2.11,
+            0.836,
+            0.972
+          ],
+          "triangles": 2156,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            2.11,
+            0.836,
+            0.972
+          ],
+          "triangles": 2156,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "stove",
+      "name": "Cast iron stove",
+      "path": "models/field-gear/stove.glb",
+      "bytes": 244896,
+      "sha256": "14f3c2fc8b600b9f732698796e80464adfd03e5fbf72323db41fe5964cb3bd94",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.932,
+            2.9245,
+            0.749
+          ],
+          "triangles": 1438,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.932,
+            2.9245,
+            0.749
+          ],
+          "triangles": 1438,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.932,
+            2.9245,
+            0.749
+          ],
+          "triangles": 1438,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "thermos",
+      "name": "Insulated flask",
+      "path": "models/field-gear/thermos.glb",
+      "bytes": 134892,
+      "sha256": "6ad2fe10d70da48574ffbf21340f96618b7a3110de374dc63637e8acafde59f6",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.2024,
+            0.4165,
+            0.154
+          ],
+          "triangles": 440,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.2024,
+            0.4165,
+            0.154
+          ],
+          "triangles": 440,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.2024,
+            0.4165,
+            0.154
+          ],
+          "triangles": 440,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "boots",
+      "name": "Laced trail boots",
+      "path": "models/field-gear/boots.glb",
+      "bytes": 234912,
+      "sha256": "109fc27319dc559f4c7fda2a6bb9d82ee008098e1c84f67f0408dda67875b679",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.4105,
+            0.313,
+            0.4278
+          ],
+          "triangles": 2160,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.4105,
+            0.313,
+            0.4278
+          ],
+          "triangles": 2160,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.4105,
+            0.313,
+            0.4278
+          ],
+          "triangles": 2160,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "logs",
+      "name": "Split log cradle",
+      "path": "models/field-gear/logs.glb",
+      "bytes": 482656,
+      "sha256": "2793e59881dbf3ebd6bebd0ca652100b49775c61b754d992a8d373990a9d9f2f",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.0735,
+            0.6736,
+            0.5276
+          ],
+          "triangles": 6456,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.0735,
+            0.6757,
+            0.5313
+          ],
+          "triangles": 6456,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.0735,
+            0.673,
+            0.524
+          ],
+          "triangles": 6456,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "lantern",
+      "name": "Storm lantern",
+      "path": "models/field-gear/lantern.glb",
+      "bytes": 66508,
+      "sha256": "4c54b1b109b9a5b573e77906aadabe3e2910b46ecb4d93585e51b5a5da64140d",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.3142,
+            0.554,
+            0.252
+          ],
+          "triangles": 1296,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.3142,
+            0.554,
+            0.252
+          ],
+          "triangles": 1296,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.3142,
+            0.554,
+            0.252
+          ],
+          "triangles": 1296,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "parka",
+      "name": "Trail parka on hook",
+      "path": "models/field-gear/parka.glb",
+      "bytes": 289544,
+      "sha256": "2450f89b7cf1ac50f2f8485c83913554cf424c7b69cfcbeddb59a14be77ab923",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.9379,
+            1.3093,
+            0.365
+          ],
+          "triangles": 2116,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.9379,
+            1.3093,
+            0.365
+          ],
+          "triangles": 2116,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.9379,
+            1.3093,
+            0.365
+          ],
+          "triangles": 2116,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Field gear",
+      "key": "rack",
+      "name": "Wall peg rail",
+      "path": "models/field-gear/rack.glb",
+      "bytes": 154048,
+      "sha256": "a5fd3348b3c2f8f7edb8862dea7c066f698f26a9bb49289d25087cac0a30aebd",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.205,
+            0.184,
+            0.236
+          ],
+          "triangles": 748,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.205,
+            0.184,
+            0.236
+          ],
+          "triangles": 748,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.205,
+            0.184,
+            0.236
+          ],
+          "triangles": 748,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Furniture",
+      "key": "sette",
+      "name": "Channel-back sofa",
+      "path": "models/furniture/sette.glb",
+      "bytes": 281612,
+      "sha256": "59b371fa5878b61b4ca2ba1eeb446d680e0d235e81bb091175b7f32c0c34e5ee",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            2.21,
+            1.0295,
+            0.926
+          ],
+          "triangles": 3280,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            2.21,
+            1.0295,
+            0.926
+          ],
+          "triangles": 3280,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            2.21,
+            1.0295,
+            0.926
+          ],
+          "triangles": 3280,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Furniture",
+      "key": "lamp",
+      "name": "Pleated standard lamp",
+      "path": "models/furniture/lamp.glb",
+      "bytes": 258740,
+      "sha256": "a15ac2bc60725c16d2be142df57ce20c24d633f3484c1e7d43ff396a81aebcac",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.622,
+            1.7788,
+            0.622
+          ],
+          "triangles": 2648,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.622,
+            1.7788,
+            0.622
+          ],
+          "triangles": 2648,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.622,
+            1.7788,
+            0.622
+          ],
+          "triangles": 2648,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Furniture",
+      "key": "shelf",
+      "name": "Record cabinet",
+      "path": "models/furniture/shelf.glb",
+      "bytes": 392600,
+      "sha256": "3fd1bf973832d41b85d7482441593c29605040a99c340aa50f3a36bb9c34d8f6",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.55,
+            0.777,
+            0.5525
+          ],
+          "triangles": 1448,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.55,
+            0.777,
+            0.5525
+          ],
+          "triangles": 1448,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.55,
+            0.777,
+            0.5525
+          ],
+          "triangles": 1448,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Furniture",
+      "key": "chest",
+      "name": "Reinforced steamer trunk",
+      "path": "models/furniture/chest.glb",
+      "bytes": 267008,
+      "sha256": "9da11b52321a7ede9f4de147b028aa13c19a9ae7adf816cd1e58e0ae50d029a2",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.0586,
+            0.51,
+            0.609
+          ],
+          "triangles": 2762,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.0586,
+            0.51,
+            0.609
+          ],
+          "triangles": 2762,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.0586,
+            0.51,
+            0.609
+          ],
+          "triangles": 2762,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Furniture",
+      "key": "fern",
+      "name": "Rubber tree",
+      "path": "models/furniture/fern.glb",
+      "bytes": 499404,
+      "sha256": "258c850c78008d22aa621d05148e03b3b9b095e86de79d680809f8185127bbfb",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.9699,
+            1.4852,
+            0.9468
+          ],
+          "triangles": 5920,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.9908,
+            1.441,
+            0.9888
+          ],
+          "triangles": 5920,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.8475,
+            1.4649,
+            0.9803
+          ],
+          "triangles": 5920,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Furniture",
+      "key": "table",
+      "name": "Slatted coffee table",
+      "path": "models/furniture/table.glb",
+      "bytes": 229624,
+      "sha256": "1f2115f974db886de14127e656add7b0a39c843e05926df9b065864783bbccc8",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.32,
+            0.4784,
+            0.673
+          ],
+          "triangles": 436,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.32,
+            0.4784,
+            0.673
+          ],
+          "triangles": 436,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.32,
+            0.4784,
+            0.673
+          ],
+          "triangles": 436,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Furniture",
+      "key": "pillow",
+      "name": "Tartan cushions",
+      "path": "models/furniture/pillow.glb",
+      "bytes": 273580,
+      "sha256": "597c7ca4a26d39df998f0aa3abc7cc30ca48f9cdafacdc2441c8b3689a8cc5cf",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.78,
+            0.4727,
+            0.367
+          ],
+          "triangles": 1096,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.78,
+            0.4727,
+            0.367
+          ],
+          "triangles": 1096,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.78,
+            0.4727,
+            0.367
+          ],
+          "triangles": 1096,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Furniture",
+      "key": "television",
+      "name": "Woodgrain television",
+      "path": "models/furniture/television.glb",
+      "bytes": 317900,
+      "sha256": "accea8a78477196da4fb8870b45fd5755f48c41a42736e49d2ea696acc878d45",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.764,
+            0.9685,
+            0.6391
+          ],
+          "triangles": 1590,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.764,
+            0.9685,
+            0.6391
+          ],
+          "triangles": 1590,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.764,
+            0.9685,
+            0.6391
+          ],
+          "triangles": 1590,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "hamper",
+      "name": "Canvas laundry cart",
+      "path": "models/industrial/hamper.glb",
+      "bytes": 337556,
+      "sha256": "ec094db856e33dbb578230eda88c4049a573e5eea1e5e866959cb2a56590dd89",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.1371,
+            0.875,
+            0.718
+          ],
+          "triangles": 2588,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.1371,
+            0.875,
+            0.718
+          ],
+          "triangles": 2588,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.1371,
+            0.875,
+            0.718
+          ],
+          "triangles": 2588,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "drums",
+      "name": "Detergent jugs",
+      "path": "models/industrial/drums.glb",
+      "bytes": 162168,
+      "sha256": "7387c87b1c6384938a6118d62113ca08690c2fa62a42a3dedde24732af4cabb1",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.5613,
+            0.4441,
+            0.2069
+          ],
+          "triangles": 588,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.5613,
+            0.4441,
+            0.2069
+          ],
+          "triangles": 588,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.5613,
+            0.4441,
+            0.2069
+          ],
+          "triangles": 588,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "reel",
+      "name": "Extension cable drum",
+      "path": "models/industrial/reel.glb",
+      "bytes": 275904,
+      "sha256": "d05bd99e691a0e31c1de40f385016d8470db383ae4b79c564c618118155d4e3d",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.6587,
+            0.5561,
+            0.5256
+          ],
+          "triangles": 4068,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.6587,
+            0.5561,
+            0.5256
+          ],
+          "triangles": 4068,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.6587,
+            0.5561,
+            0.5256
+          ],
+          "triangles": 4068,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "washer",
+      "name": "Extraction washer",
+      "path": "models/industrial/washer.glb",
+      "bytes": 373760,
+      "sha256": "6bf6e79a1e3a43edf2bb1a9fcd1a730a0b036938816beb8c424802d4f81dac85",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.169,
+            1.3615,
+            1.2285
+          ],
+          "triangles": 3092,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.169,
+            1.3615,
+            1.2285
+          ],
+          "triangles": 3092,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.169,
+            1.3615,
+            1.2285
+          ],
+          "triangles": 2252,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "linen",
+      "name": "Folded uniforms",
+      "path": "models/industrial/linen.glb",
+      "bytes": 127708,
+      "sha256": "3c96cda461aa354231f5e4c845391f236164fe93f28fba499c53adcf9787d346",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.4128,
+            0.344,
+            0.3501
+          ],
+          "triangles": 528,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.4136,
+            0.344,
+            0.3529
+          ],
+          "triangles": 528,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.413,
+            0.344,
+            0.3522
+          ],
+          "triangles": 528,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "warning",
+      "name": "Folding caution sign",
+      "path": "models/industrial/warning.glb",
+      "bytes": 160820,
+      "sha256": "93d06ec8fd566c91774b2eac748f80da3a72f6cb8717aaf5d24a70e36017ccad",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.388,
+            0.6756,
+            0.3888
+          ],
+          "triangles": 872,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.388,
+            0.6756,
+            0.3888
+          ],
+          "triangles": 872,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.388,
+            0.6756,
+            0.3888
+          ],
+          "triangles": 872,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "valves",
+      "name": "Service manifold",
+      "path": "models/industrial/valves.glb",
+      "bytes": 293612,
+      "sha256": "de39ae0dfa1715ba7984d74adb5910c3c453775e0b410f1c0256bf4041f44ca9",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.998,
+            2.672,
+            0.3725
+          ],
+          "triangles": 2630,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.998,
+            2.672,
+            0.3725
+          ],
+          "triangles": 2630,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.998,
+            2.672,
+            0.3725
+          ],
+          "triangles": 2630,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "bench",
+      "name": "Slatted change bench",
+      "path": "models/industrial/bench.glb",
+      "bytes": 259184,
+      "sha256": "3055b27c05434bb24489a1b6c8483ced5a3d7a30f76d383c35a44c1cf0e69915",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            2.018,
+            0.5005,
+            0.481
+          ],
+          "triangles": 984,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            2.018,
+            0.5005,
+            0.481
+          ],
+          "triangles": 984,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            2.018,
+            0.5005,
+            0.481
+          ],
+          "triangles": 984,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "locker",
+      "name": "Vented locker",
+      "path": "models/industrial/locker.glb",
+      "bytes": 165744,
+      "sha256": "4ee1c7293183222967e07a68cdc9ef60bf244ea7ed77bc404c374e810d711bff",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.638,
+            2.089,
+            0.693
+          ],
+          "triangles": 842,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.638,
+            2.089,
+            0.693
+          ],
+          "triangles": 842,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.638,
+            2.089,
+            0.693
+          ],
+          "triangles": 842,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Industrial",
+      "key": "mop",
+      "name": "Wringer & mop",
+      "path": "models/industrial/mop.glb",
+      "bytes": 294240,
+      "sha256": "b2b905b87285db3033b4e594601bc3e9b615a0cd1da6fb6fd1f87d0be1a1e273",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.657,
+            1.7276,
+            0.5195
+          ],
+          "triangles": 2610,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.657,
+            1.7276,
+            0.5195
+          ],
+          "triangles": 2610,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.657,
+            1.7276,
+            0.5195
+          ],
+          "triangles": 2610,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "key": "dishes",
+      "name": "Breakfast stack",
+      "path": "models/kitchen/dishes.glb",
+      "bytes": 117844,
+      "sha256": "3130703b4af22aec01d6591a698843c98fa90dc3686f424934414b420a8e67b8",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.318,
+            0.2624,
+            0.318
+          ],
+          "triangles": 2864,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.318,
+            0.2624,
+            0.318
+          ],
+          "triangles": 2864,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.318,
+            0.2624,
+            0.318
+          ],
+          "triangles": 2864,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "key": "fridge",
+      "name": "Enamel refrigerator",
+      "path": "models/kitchen/fridge.glb",
+      "bytes": 207408,
+      "sha256": "ef12612b3de51a96bd82ab6ab3a870a596fbd87033779f5993b28fb0b8049404",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.912,
+            1.825,
+            0.9766
+          ],
+          "triangles": 1720,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.912,
+            1.825,
+            0.9766
+          ],
+          "triangles": 1720,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.912,
+            1.825,
+            0.9766
+          ],
+          "triangles": 1720,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "key": "sink",
+      "name": "Farmhouse sink",
+      "path": "models/kitchen/sink.glb",
+      "bytes": 372024,
+      "sha256": "5ecb0fc04c7f4c959d54f5c840e6d9cc01ab081f15213c3512aeed99cd8c5caf",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.273,
+            1.2697,
+            0.8005
+          ],
+          "triangles": 1252,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.273,
+            1.2697,
+            0.8005
+          ],
+          "triangles": 1252,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.273,
+            1.2697,
+            0.8005
+          ],
+          "triangles": 1252,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "key": "range",
+      "name": "Four-ring range",
+      "path": "models/kitchen/range.glb",
+      "bytes": 377588,
+      "sha256": "617f845746be1646845412b7d4f6624b82625d004ac213dee1c25d0b52a75e50",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.823,
+            1.088,
+            0.8695
+          ],
+          "triangles": 6710,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.823,
+            1.088,
+            0.8695
+          ],
+          "triangles": 6710,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.823,
+            1.088,
+            0.8695
+          ],
+          "triangles": 6710,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "key": "kettle",
+      "name": "Stovetop kettle",
+      "path": "models/kitchen/kettle.glb",
+      "bytes": 51840,
+      "sha256": "ad7875fe95e536a3485cf9b1f0cc13bc149ccafa2280003d5847b100317ce789",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.3918,
+            0.359,
+            0.298
+          ],
+          "triangles": 1104,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.3918,
+            0.359,
+            0.298
+          ],
+          "triangles": 1104,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.3918,
+            0.359,
+            0.298
+          ],
+          "triangles": 1104,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "cooler",
+      "name": "Breakroom cooler",
+      "path": "models/office/cooler.glb",
+      "bytes": 236504,
+      "sha256": "a3deb4bb42c448d65ba8098436637c933b8e0ad34e23b78970d83f2e6d72c5e8",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.456,
+            1.5605,
+            0.5055
+          ],
+          "triangles": 2542,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.456,
+            1.5605,
+            0.5055
+          ],
+          "triangles": 2542,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.456,
+            1.5605,
+            0.5055
+          ],
+          "triangles": 2542,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "phone",
+      "name": "Corded desk phone",
+      "path": "models/office/phone.glb",
+      "bytes": 391684,
+      "sha256": "4277705d492645c6811ee8c5d5d83f56ddd60c76a9c9d065a746e118dc69280b",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.3794,
+            0.1647,
+            0.2397
+          ],
+          "triangles": 4426,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.3794,
+            0.1647,
+            0.2397
+          ],
+          "triangles": 4426,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.3794,
+            0.1647,
+            0.2397
+          ],
+          "triangles": 4426,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "screen",
+      "name": "Dispatch console",
+      "path": "models/office/screen.glb",
+      "bytes": 140604,
+      "sha256": "a956f8fceb2527ade8a383bf6988574e3bce3557a70b93fb51ff1b94efcc82cc",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.709,
+            0.6229,
+            0.3195
+          ],
+          "triangles": 606,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.709,
+            0.6229,
+            0.3195
+          ],
+          "triangles": 606,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.709,
+            0.6229,
+            0.3195
+          ],
+          "triangles": 606,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "chair",
+      "name": "Five-star task chair",
+      "path": "models/office/chair.glb",
+      "bytes": 221664,
+      "sha256": "985942dfff51abeb4e7234d81dc3eac83545a98aa59dece4491fc5108a468a8c",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.729,
+            1.1199,
+            0.7839
+          ],
+          "triangles": 1880,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.729,
+            1.1199,
+            0.7839
+          ],
+          "triangles": 1880,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.729,
+            1.1199,
+            0.7839
+          ],
+          "triangles": 1880,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "copier",
+      "name": "Floor photocopier",
+      "path": "models/office/copier.glb",
+      "bytes": 265476,
+      "sha256": "976917313880793d16c16588d8194584161455f2bb9ec42f757d91746a597bb1",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.781,
+            1.153,
+            0.8687
+          ],
+          "triangles": 962,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.781,
+            1.153,
+            0.8687
+          ],
+          "triangles": 962,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.781,
+            1.153,
+            0.8687
+          ],
+          "triangles": 962,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "keys",
+      "name": "Keyboard & mouse",
+      "path": "models/office/keys.glb",
+      "bytes": 103244,
+      "sha256": "f3ae4c7f78d8e6b8e13e3e24ce601436c94ce50c248d2871238276c493fdfade",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.628,
+            0.052,
+            0.3235
+          ],
+          "triangles": 1384,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.628,
+            0.052,
+            0.3235
+          ],
+          "triangles": 1384,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.628,
+            0.052,
+            0.3235
+          ],
+          "triangles": 1384,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "papers",
+      "name": "Loose memos",
+      "path": "models/office/papers.glb",
+      "bytes": 13476,
+      "sha256": "e2a8332c7fb719f5d159d07161f9c13ac9cfe3cc7c4c457225257622fe411824",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.3166,
+            0.006,
+            0.3268
+          ],
+          "triangles": 42,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.3491,
+            0.006,
+            0.3472
+          ],
+          "triangles": 42,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.3137,
+            0.006,
+            0.3464
+          ],
+          "triangles": 42,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "headset",
+      "name": "Operator headset",
+      "path": "models/office/headset.glb",
+      "bytes": 83860,
+      "sha256": "3089e4cb83be29933c2e286e042d82bc6d2742bc1fdaa1bfd873330755bea616",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.4223,
+            0.128,
+            0.39
+          ],
+          "triangles": 2120,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.4223,
+            0.128,
+            0.39
+          ],
+          "triangles": 2120,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.4223,
+            0.128,
+            0.39
+          ],
+          "triangles": 2120,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "desk",
+      "name": "Pedestal desk",
+      "path": "models/office/desk.glb",
+      "bytes": 234660,
+      "sha256": "f3d0012b7ad15103c17dc684020593e203de1a61460b623ccc0bfe6301d5f922",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.934,
+            0.8095,
+            0.874
+          ],
+          "triangles": 576,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.934,
+            0.8095,
+            0.874
+          ],
+          "triangles": 576,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.934,
+            0.8095,
+            0.874
+          ],
+          "triangles": 576,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Office",
+      "key": "files",
+      "name": "Records box",
+      "path": "models/office/files.glb",
+      "bytes": 341492,
+      "sha256": "9b37e1337e676468b25e6f50b4476c0fcad23f496bba3770a0b7dea64ce7113a",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.543,
+            0.4171,
+            0.4085
+          ],
+          "triangles": 398,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.543,
+            0.4002,
+            0.4085
+          ],
+          "triangles": 398,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.543,
+            0.41,
+            0.4085
+          ],
+          "triangles": 398,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Retail",
+      "key": "chiller",
+      "name": "Bottled drinks chiller",
+      "path": "models/retail/chiller.glb",
+      "bytes": 632476,
+      "sha256": "4cc5051c472b9ce6d912e4050a5458f2b420b1de33840e5eff550291119a0cde",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.393,
+            2.219,
+            1.0155
+          ],
+          "triangles": 6530,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.393,
+            2.219,
+            1.0155
+          ],
+          "triangles": 6530,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.393,
+            2.219,
+            1.0155
+          ],
+          "triangles": 6530,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Retail",
+      "key": "counter",
+      "name": "Checkout island",
+      "path": "models/retail/counter.glb",
+      "bytes": 357948,
+      "sha256": "eadbecdfe451c22e68bd7c41a8f2ae1924a934fec973a1d42d32fb2beb0a0af3",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.813,
+            1.499,
+            0.839
+          ],
+          "triangles": 1560,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.813,
+            1.499,
+            0.839
+          ],
+          "triangles": 1560,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.813,
+            1.499,
+            0.839
+          ],
+          "triangles": 1560,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Retail",
+      "key": "till",
+      "name": "Checkout terminal",
+      "path": "models/retail/till.glb",
+      "bytes": 195656,
+      "sha256": "e1a0b578a35c841abc128f4ae84e59c9c527517392e78f75195ec8259a831815",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.518,
+            0.552,
+            0.483
+          ],
+          "triangles": 1114,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.518,
+            0.552,
+            0.483
+          ],
+          "triangles": 1114,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.518,
+            0.552,
+            0.483
+          ],
+          "triangles": 1114,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Retail",
+      "key": "market",
+      "name": "Grocery bay",
+      "path": "models/retail/market.glb",
+      "bytes": 510584,
+      "sha256": "1175fecb56a0781f5b4036f72ca370e097cf854be8c314bac925eaefd304014a",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.465,
+            2.221,
+            0.5555
+          ],
+          "triangles": 3460,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.465,
+            2.221,
+            0.5555
+          ],
+          "triangles": 3436,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.465,
+            2.221,
+            0.5555
+          ],
+          "triangles": 3484,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Retail",
+      "key": "crate",
+      "name": "Orchard crate",
+      "path": "models/retail/crate.glb",
+      "bytes": 381744,
+      "sha256": "51234d997ad461026a0ec66e4ba57e4c80c41babecba4a8da2293036c81aafcb",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.77,
+            0.3583,
+            0.53
+          ],
+          "triangles": 5772,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.77,
+            0.3559,
+            0.53
+          ],
+          "triangles": 5772,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.77,
+            0.3572,
+            0.53
+          ],
+          "triangles": 5772,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Retail",
+      "key": "sack",
+      "name": "Paper shopping bag",
+      "path": "models/retail/sack.glb",
+      "bytes": 231636,
+      "sha256": "dbfd2eda5528fae83c01ec78b70d4014aa30d1e3b67da824edeb18a6ac24285c",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.3675,
+            0.646,
+            0.22
+          ],
+          "triangles": 840,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.3675,
+            0.646,
+            0.22
+          ],
+          "triangles": 840,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.3675,
+            0.646,
+            0.22
+          ],
+          "triangles": 840,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Retail",
+      "key": "cart",
+      "name": "Wire shopping cart",
+      "path": "models/retail/cart.glb",
+      "bytes": 325848,
+      "sha256": "17229fcf5827cbb774faa394dd05043d1d74ecc7e2e58d1518033baee58063fe",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.602,
+            1.065,
+            1.05
+          ],
+          "triangles": 4180,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.602,
+            1.065,
+            1.05
+          ],
+          "triangles": 4180,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.602,
+            1.065,
+            1.05
+          ],
+          "triangles": 4180,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Wall & floor",
+      "key": "strip",
+      "name": "Caged strip lamp",
+      "path": "models/wall-floor/strip.glb",
+      "bytes": 118412,
+      "sha256": "eecf43d4f607ce3da9e5a7f78c3421971eaf0fd6fe50159a2f8e41d0283dd70a",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.536,
+            0.197,
+            0.167
+          ],
+          "triangles": 240,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.536,
+            0.197,
+            0.167
+          ],
+          "triangles": 240,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.536,
+            0.197,
+            0.167
+          ],
+          "triangles": 240,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Wall & floor",
+      "key": "print",
+      "name": "Framed travel print",
+      "path": "models/wall-floor/print.glb",
+      "bytes": 125880,
+      "sha256": "2c6e735a5e24526b28acc0e91e256b7c8dabf8a1905d4f045a41bb8cd027b835",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.914,
+            1.157,
+            0.077
+          ],
+          "triangles": 134,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.914,
+            1.157,
+            0.077
+          ],
+          "triangles": 134,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.914,
+            1.157,
+            0.077
+          ],
+          "triangles": 134,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Wall & floor",
+      "key": "notice",
+      "name": "Incident board",
+      "path": "models/wall-floor/notice.glb",
+      "bytes": 262240,
+      "sha256": "dcc45baa827eea5450de3881cdbd8d9bc1f40fac7633b99407801ed6a0c85ff8",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            1.798,
+            1.179,
+            0.153
+          ],
+          "triangles": 320,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            1.798,
+            1.179,
+            0.153
+          ],
+          "triangles": 320,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            1.798,
+            1.179,
+            0.153
+          ],
+          "triangles": 320,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Wall & floor",
+      "key": "clock",
+      "name": "Stopped wall clock",
+      "path": "models/wall-floor/clock.glb",
+      "bytes": 143312,
+      "sha256": "239daa31024f0eaac9bd99f01d032722345d1efdfe2f6ae4575d14f4b665aad2",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            0.52,
+            0.52,
+            0.1135
+          ],
+          "triangles": 520,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            0.52,
+            0.52,
+            0.1135
+          ],
+          "triangles": 520,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            0.52,
+            0.52,
+            0.1135
+          ],
+          "triangles": 520,
+          "batches": 1
+        }
+      ]
+    },
+    {
+      "group": "Wall & floor",
+      "key": "window",
+      "name": "Window & blind",
+      "path": "models/wall-floor/window.glb",
+      "bytes": 341676,
+      "sha256": "3c457eafac4c3ee74d98273cd0477d30254f7ef4b98a9c2a1404784f9edafa7a",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            2.174,
+            1.955,
+            0.2855
+          ],
+          "triangles": 510,
+          "batches": 2
+        },
+        {
+          "finish": 1,
+          "size": [
+            2.174,
+            1.872,
+            0.2855
+          ],
+          "triangles": 194,
+          "batches": 2
+        },
+        {
+          "finish": 2,
+          "size": [
+            2.174,
+            1.955,
+            0.2855
+          ],
+          "triangles": 558,
+          "batches": 2
+        }
+      ]
+    },
+    {
+      "group": "Wall & floor",
+      "key": "rug",
+      "name": "Woven kilim",
+      "path": "models/wall-floor/rug.glb",
+      "bytes": 364924,
+      "sha256": "8f9e5b9efa908b88de6fd4d2849f5edb98c157620a7c4fdcb226a5d70baa047f",
+      "styles": [
+        {
+          "finish": 0,
+          "size": [
+            3.488,
+            0.019,
+            2.175
+          ],
+          "triangles": 1382,
+          "batches": 1
+        },
+        {
+          "finish": 1,
+          "size": [
+            3.488,
+            0.019,
+            2.175
+          ],
+          "triangles": 1382,
+          "batches": 1
+        },
+        {
+          "finish": 2,
+          "size": [
+            3.488,
+            0.019,
+            2.175
+          ],
+          "triangles": 1382,
+          "batches": 1
+        }
+      ]
+    }
+  ]
+}

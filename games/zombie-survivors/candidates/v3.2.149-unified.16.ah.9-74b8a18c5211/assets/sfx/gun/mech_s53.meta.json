@@ -1,0 +1,288 @@
+{
+  "label": "OFFLINE_ASSET_ANALYSIS_NOT_LISTENING",
+  "lane": "S53 W10b",
+  "generator": "gun/mech_s53.gen.mjs",
+  "sampleRate": 44100,
+  "rule": "sources are ONLY gun/reload_01.ogg and gun/reload_02.ogg; no fire_pistol_* slices",
+  "sources": {
+    "bolt": {
+      "file": "gun/reload_01.ogg",
+      "sha256": "d905bf252f54231c217a49914e729d26ede4a804a83e83e014cc78fd24c158ee",
+      "frames": 11397
+    },
+    "cock": {
+      "file": "gun/reload_02.ogg",
+      "sha256": "bc7db9a95d03cd401d958e622c789dfc3b9efd484f12d47050698122d090f2f5",
+      "frames": 19534
+    }
+  },
+  "targetPeakDbFS": -7,
+  "humanListen": "NOT DONE - acceptance requires a human listen",
+  "assets": [
+    {
+      "path": "gun/mech_s53_sidearm_rack.wav",
+      "leaf": "sidearm",
+      "description": "slide rack: pull clack, slide-travel rustle, release clack (reload_02 whole 80-360 ms; onset within ~15 ms)",
+      "events": [
+        [
+          "cock",
+          0.08,
+          0.36,
+          1,
+          0,
+          1,
+          140,
+          9500
+        ]
+      ],
+      "sha256": "5f3d3762c0cfe7f141ca2105886d441a04dc030b9b0d59ff23f198cd4e2561de",
+      "bytes": 25180,
+      "durationS": 0.285,
+      "peakDbFS": -7,
+      "rmsDbFS": -30.5,
+      "centroidHz": 4174,
+      "onsetMs": 14.06,
+      "lt200Frac": 0
+    },
+    {
+      "path": "gun/mech_s53_mp5_handle.wav",
+      "leaf": "mp_carbine",
+      "description": "light latch, short pull, sharp forward release",
+      "events": [
+        [
+          "bolt",
+          0.04,
+          0.115,
+          1.18,
+          0,
+          0.48,
+          230,
+          9000
+        ],
+        [
+          "cock",
+          0.088,
+          0.165,
+          1.14,
+          0.045,
+          0.6,
+          260,
+          8800
+        ],
+        [
+          "cock",
+          0.268,
+          0.345,
+          1.22,
+          0.165,
+          0.94,
+          230,
+          10000
+        ]
+      ],
+      "sha256": "916a2e3484b3373c1a1ae12b8bb61db174c4bcb0def25c6ec4f106a75409a8ca",
+      "bytes": 23858,
+      "durationS": 0.27,
+      "peakDbFS": -7,
+      "rmsDbFS": -30.55,
+      "centroidHz": 4380,
+      "onsetMs": 7.05,
+      "lt200Frac": 0
+    },
+    {
+      "path": "gun/mech_s53_m16_handle.wav",
+      "leaf": "m16_rifle",
+      "description": "rear pull and compact closing clack",
+      "events": [
+        [
+          "cock",
+          0.088,
+          0.17,
+          1.04,
+          0,
+          0.65,
+          170,
+          7600
+        ],
+        [
+          "cock",
+          0.268,
+          0.345,
+          1.1,
+          0.172,
+          0.92,
+          190,
+          8200
+        ]
+      ],
+      "sha256": "2d9aefe86e90c02e7c78049ce8057cecb8a6ceb0f3515a2dd4bb83710f0f4bc7",
+      "bytes": 30032,
+      "durationS": 0.34,
+      "peakDbFS": -7,
+      "rmsDbFS": -32.07,
+      "centroidHz": 3905,
+      "onsetMs": 6.92,
+      "lt200Frac": 0
+    },
+    {
+      "path": "gun/mech_s53_m4_handle.wav",
+      "leaf": "m4a1_rifle",
+      "description": "shorter bright pull, small latch, forward release",
+      "events": [
+        [
+          "cock",
+          0.088,
+          0.16,
+          1.24,
+          0,
+          0.67,
+          250,
+          9500
+        ],
+        [
+          "bolt",
+          0.04,
+          0.115,
+          1.26,
+          0.095,
+          0.4,
+          300,
+          8800
+        ],
+        [
+          "cock",
+          0.268,
+          0.345,
+          1.26,
+          0.166,
+          0.92,
+          210,
+          9400
+        ]
+      ],
+      "sha256": "322cf4ee78313e38dd283eb78de3fb84a5c93921be5f93e7a4cbb0ff62580d78",
+      "bytes": 23858,
+      "durationS": 0.27,
+      "peakDbFS": -7,
+      "rmsDbFS": -30.79,
+      "centroidHz": 4909,
+      "onsetMs": 5.8,
+      "lt200Frac": 0.0003
+    },
+    {
+      "path": "gun/mech_s53_m14_bolt.wav",
+      "leaf": "m14_rifle",
+      "description": "heavier exposed bolt pull then lower closing clack",
+      "events": [
+        [
+          "cock",
+          0.088,
+          0.17,
+          0.86,
+          0,
+          0.72,
+          110,
+          6400
+        ],
+        [
+          "cock",
+          0.268,
+          0.345,
+          0.88,
+          0.215,
+          0.95,
+          100,
+          6100
+        ]
+      ],
+      "sha256": "ef7eeec9bd83341aec22395f49f3f3be75da3891fcfc1975e1aedf3d2c45956f",
+      "bytes": 35324,
+      "durationS": 0.4,
+      "peakDbFS": -7,
+      "rmsDbFS": -31.59,
+      "centroidHz": 3050,
+      "onsetMs": 7.07,
+      "lt200Frac": 0.0001
+    },
+    {
+      "path": "gun/mech_s53_auto_bolt.wav",
+      "leaf": "auto_shotgun",
+      "description": "compact breech latch then heavy forward spring return",
+      "events": [
+        [
+          "bolt",
+          0.04,
+          0.125,
+          0.92,
+          0,
+          0.64,
+          130,
+          5800
+        ],
+        [
+          "cock",
+          0.268,
+          0.345,
+          0.96,
+          0.12,
+          0.95,
+          110,
+          6500
+        ]
+      ],
+      "sha256": "57d905f9e744935a109f6f357a21aa400df92a8aa66bd3cdb3201b1c88c3948d",
+      "bytes": 28268,
+      "durationS": 0.32,
+      "peakDbFS": -7,
+      "rmsDbFS": -29.55,
+      "centroidHz": 3311,
+      "onsetMs": 8.64,
+      "lt200Frac": 0.0004
+    },
+    {
+      "path": "gun/mech_s53_lmg_charge.wav",
+      "leaf": "lmg",
+      "description": "large handle latch, long charging pull, heavy return",
+      "events": [
+        [
+          "bolt",
+          0.04,
+          0.125,
+          0.78,
+          0,
+          0.65,
+          95,
+          5200
+        ],
+        [
+          "cock",
+          0.088,
+          0.17,
+          0.82,
+          0.1,
+          0.7,
+          100,
+          5600
+        ],
+        [
+          "cock",
+          0.268,
+          0.345,
+          0.84,
+          0.27,
+          1,
+          90,
+          6000
+        ]
+      ],
+      "sha256": "e261e62f57eaee57dc4707e47a5493d57e5e2be02fddcb6685fb902bb3c821d1",
+      "bytes": 42380,
+      "durationS": 0.48,
+      "peakDbFS": -7,
+      "rmsDbFS": -30.33,
+      "centroidHz": 2889,
+      "onsetMs": 10.18,
+      "lt200Frac": 0.0009
+    }
+  ]
+}

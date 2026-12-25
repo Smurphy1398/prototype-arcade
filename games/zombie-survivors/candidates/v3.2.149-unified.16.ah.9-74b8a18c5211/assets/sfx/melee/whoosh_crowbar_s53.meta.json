@@ -1,0 +1,49 @@
+{
+  "file": "melee/whoosh_crowbar_s53.wav",
+  "generator": "melee/whoosh_crowbar_s53.gen.mjs",
+  "lane": "S53 W10b",
+  "purpose": "air-only crowbar swing whoosh; replaces dense/flat whoosh_crowbar_01.wav via AR_CROWBAR_WHOOSH_S53 (old file kept)",
+  "sources": [
+    {
+      "file": "melee/swing_02.ogg",
+      "sha256": "0df4a948762f2d7fc0371dc73f3bef27562c03129174c4d93b63d96e32a44582",
+      "cutSamples": [
+        3740,
+        11237
+      ],
+      "role": "body (weight 1.0)"
+    },
+    {
+      "file": "melee/swing_01.ogg",
+      "sha256": "a07059cde7e97c29967b519fd67152ad0c5467226a1102d9c9227b1ad31ad690",
+      "cutSamples": [
+        4620,
+        12117
+      ],
+      "role": "air layer (weight 0.55)"
+    }
+  ],
+  "excluded": [
+    "melee/swing_03.ogg (18% <200 Hz)"
+  ],
+  "chain": "cut 170 ms @ energy peak; zero-phase HP4 900 Hz * LP6 9 kHz; mix; env rise 15 ms / exp tau 45 ms; fades 3/6 ms; normalise peak -1.5 dBFS",
+  "measured": {
+    "durationS": 0.17,
+    "peakDbFS": -1.5,
+    "rmsDbFS": -19.4,
+    "crestDb": 17.9,
+    "centroidHz": 3660,
+    "onsetMs": 4.72,
+    "lt200Frac": 0,
+    "sha256": "eec9bfe7e7d826c22e2b89928bd270cc8f00fe93068955bb72c59adcdbecabee"
+  },
+  "reference_old": {
+    "file": "melee/whoosh_crowbar_01.wav",
+    "durationS": 0.24,
+    "peakDbFS": -1.41,
+    "rmsDbFS": -15.5,
+    "centroidHz": 3157
+  },
+  "humanListen": "NOT DONE - acceptance requires an owner/human A/B",
+  "license_note": "derived from existing project swing_* OGGs (see ATTRIBUTION.txt / ATTRIBUTION_S53.txt); placeholders ship with credits, never called cleared"
+}

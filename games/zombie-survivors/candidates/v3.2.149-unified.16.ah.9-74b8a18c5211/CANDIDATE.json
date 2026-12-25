@@ -1,0 +1,54 @@
+{
+  "schema": "arcade.candidate_snapshot.v1",
+  "game": "Zombie Survivors",
+  "candidate_version": "v3.2.149-unified.16.ah.9",
+  "lineage": "unified (Astra labs), a different line from the v3.1.x and v3.2.2 snapshots",
+  "predecessor_candidate": "none in this repository; earlier unified builds were never published here",
+  "channel": "Candidate",
+  "identity_line": "v3.2.149-unified.16.ah.9 · unified-74b8a18c5211",
+  "artifact": "index.html (menu) and match.html (game), 2013 files, 282 MB",
+  "source": {
+    "branch": "integration/ah (local, not pushed)",
+    "commit": "fd094854cf25d7aea72718657904a4582814fc73",
+    "build_id": "unified-74b8a18c5211"
+  },
+  "index_sha256": "3a6db4cd2a7506fa043923be2a07ba5ddce1c2fb446cc06d96059ee852ba66ad",
+  "match_sha256": "034296e2fa16f3047444898acc52e2ab962aa57379aecdb1197eadaa2c54eab9",
+  "engine_sha256": "ef7c926a713299282c3ec45c56ff7cb7f8441da552ab06a5469fb1f8c935d10a",
+  "file_hashes": "FILES.json",
+  "differences_from_the_protected_build": [
+    "108 text edits in 35 files: addresses that began at the root of the server now begin at this folder; folder names of the build PC were taken out of comments and notes. FILES.json lists the files.",
+    "The engine file keeps its name although 13 of these edits are inside, so the hash in its name is that of the original.",
+    "Two build tools that the game never loads were left out: assets/sfx/gun/mech_s52.gen.py, assets/sfx/s53_audio_lib.mjs",
+    "The sound credits file is CREDITS.txt instead of CREDITS.md.",
+    "Development pages that the game never loads were left out (studies, objectives, studio), with the two links to them on the menu and match pages."
+  ],
+  "not_included": [
+    "Jukebox music (482 MB): it would take the site over the size limit of the host.",
+    "Co-op relay and shared run archive (need the game's own server)."
+  ],
+  "third_party_audio": "About 617 of 1369 sound files are third-party placeholders from Valve games (Half-Life 2, Left 4 Dead, Left 4 Dead 2), used in a noncommercial experiment. Not CC0. No permission from or affiliation with Valve is claimed.",
+  "status": "CANDIDATE / PUBLISHED FOR OWNER PLAYTEST / NOT OWNER ACCEPTED",
+  "owner_accepted": false,
+  "published_at": "2026-12-25",
+  "stable_channel": "unchanged; the page zombie-survivors-latest.html and all older snapshots are untouched",
+  "immutability": "Never overwrite; a later candidate gets its own folder.",
+  "what_is_new": [
+    "Finale: the last boss no longer gets stuck in the garage, and the radio opens at the latest 3 minutes after he appears.",
+    "Icy Brook: 10 minutes of day, 10 of night, and infected that follow you up the stairs in the chapel, the cottage and the farm.",
+    "A small house with all doors shut can give you up to 45 seconds of quiet, if nobody sees you and you stand still.",
+    "More ammunition, most of all on Icy Brook.",
+    "Knife slashes and aimed jabs, wide katana cuts, strikes through a hole in a door.",
+    "A quieter screen with loot pictures and a result card."
+  ],
+  "known_residuals_disclosed": [
+    "Late waves are slow: about 21 to 30 pictures a second on the owner's PC in waves 10 to 14.",
+    "Knife and katana: the blade is often out of view at the moment of the hit.",
+    "District: about a third of a late wave arrives very late, some infected perhaps never.",
+    "No real pause between waves yet.",
+    "Chrome showed standstills of many seconds in our tests; Microsoft Edge did not.",
+    "Co-op, the shared run archive and the jukebox music need the game's own server and do not work here.",
+    "Nobody has played a whole normal match on this build yet."
+  ],
+  "deployment_semantics": "Deployment does not mean acceptance. The owner decides after playing."
+}

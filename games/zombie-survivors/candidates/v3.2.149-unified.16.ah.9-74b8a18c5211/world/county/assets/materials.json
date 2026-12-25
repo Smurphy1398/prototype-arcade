@@ -1,0 +1,58 @@
+{
+  "windpack": {
+    "tileMetres": [
+      4,
+      4
+    ],
+    "albedo": "windpack.png",
+    "normalXY_roughness": "windpack-nr.png"
+  },
+  "till": {
+    "tileMetres": [
+      2,
+      2
+    ],
+    "albedo": "till.png",
+    "normalXY_roughness": "till-nr.png"
+  },
+  "blackice": {
+    "tileMetres": [
+      5,
+      5
+    ],
+    "albedo": "blackice.png",
+    "normalXY_roughness": "blackice-nr.png"
+  },
+  "gneiss": {
+    "tileMetres": [
+      1.45,
+      1.45
+    ],
+    "albedo": "gneiss.png",
+    "normalXY_roughness": "gneiss-nr.png"
+  },
+  "cedar": {
+    "tileMetres": [
+      4.8,
+      2.4
+    ],
+    "albedo": "cedar.png",
+    "normalXY_roughness": "cedar-nr.png"
+  },
+  "oak": {
+    "tileMetres": [
+      4.8,
+      2.34
+    ],
+    "albedo": "oak.png",
+    "normalXY_roughness": "oak-nr.png"
+  },
+  "fir": {
+    "tileMetres": [
+      4.8,
+      1.08
+    ],
+    "albedo": "fir.png",
+    "normalXY_roughness": "fir-nr.png"
+  }
+}

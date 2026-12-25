@@ -1,0 +1,121 @@
+[
+  {
+    "file": "models/alder-directory.glb",
+    "triangles": 474,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.74,
+        0.0,
+        -0.31
+      ],
+      [
+        0.74,
+        2.271,
+        0.31
+      ]
+    ],
+    "bytes": 70792,
+    "id": "alder-directory",
+    "destinations": [
+      "High-Rise lobby north or east wall"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      1.48,
+      0.62,
+      2.272
+    ],
+    "sha256": "c82ce68a4331e73f7d7286022dfaa2b14478c0da77add5b2619abd59a78fc7d7"
+  },
+  {
+    "file": "models/ward-cot.glb",
+    "triangles": 2492,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.351,
+        0.0,
+        -1.0315
+      ],
+      [
+        0.351,
+        0.5725,
+        1.0315
+      ]
+    ],
+    "bytes": 138760,
+    "id": "ward-cot",
+    "destinations": [
+      "High-Rise conference-floor shelter",
+      "Prison infirmary"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      0.7,
+      1.99,
+      0.49
+    ],
+    "sha256": "4339de1cc7cc641c97d2959be0676012d44d5169c07ac708f079515c26d0b2a5"
+  },
+  {
+    "file": "models/feeder-switchgear.glb",
+    "triangles": 676,
+    "primitives": 2,
+    "bounds": [
+      [
+        -0.75,
+        0.0,
+        -0.285
+      ],
+      [
+        0.75,
+        2.1625,
+        0.4246
+      ]
+    ],
+    "bytes": 43140,
+    "id": "feeder-switchgear",
+    "destinations": [
+      "High-Rise mechanical floor",
+      "Prison utility passage"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      1.5,
+      0.68,
+      2.164
+    ],
+    "sha256": "519c6e9b359d5bccae85d50f81a2f0669641f6a6b2259cf64fb093898cc06fda"
+  },
+  {
+    "file": "models/club-armchair.glb",
+    "triangles": 1984,
+    "primitives": 1,
+    "bounds": [
+      [
+        -0.506,
+        0.006,
+        -0.45
+      ],
+      [
+        0.506,
+        1.075,
+        0.405
+      ]
+    ],
+    "bytes": 113216,
+    "id": "club-armchair",
+    "destinations": [
+      "High-Rise lobby, hotel suite and penthouse",
+      "District lounge"
+    ],
+    "mount": "floor",
+    "proxyWidthDepthHeight": [
+      0.99,
+      0.84,
+      1.08
+    ],
+    "sha256": "e624821240f8d010e63e6ecea0135db31ad12b4b1e145c79dc6af167aa45fe4f"
+  }
+]

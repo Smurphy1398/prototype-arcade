@@ -1,0 +1,27 @@
+S92 l11-opus1-audio — handgun fire bodies (added 2026-12-06). NEW files only; no existing asset was overwritten or deleted.
+Agents cannot listen: these files were chosen by provenance, identity and measurement. Every preference is UNLISTENED until the owner hears it.
+
+gun/s92/s92_glock17_soundbible1382.wav  (Glock 17 default fire body)
+  Source:   SoundBible "9mm Glock 17" — https://soundbible.com/1382-9mm-Glock-17.html
+            download https://soundbible.com/grab.php?id=1382&type=wav (fetched 2026-12-06)
+  Author:   JKirsch
+  License:  Creative Commons Attribution 3.0 (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/
+  Credit:   "9mm Glock 17" by JKirsch, soundbible.com, CC BY 3.0
+  Original: 44.1 kHz 16-bit stereo, 0.585 s, sha256 d6cc00dc400f06db78a8888bd2dadf299f32615ce973f1e2465227a6c80d991e
+  Edit:     ffmpeg atrim 0-0.585 s + 165 ms fade-out from 0.42 s (the source file ends abruptly at -29 dB) -> sha256 73ef5dfa765edf7d00302d95306594b8481bfa426ca4feab942d204bd89e83e4
+
+gun/s92/s92_beretta_m9_soundbible1906.wav  (Beretta M9 default fire body)
+  Source:   SoundBible "Barreta M9" (Beretta M9 gunshot with shell ejection) — https://soundbible.com/1906-Barreta-M9.html
+            download https://soundbible.com/grab.php?id=1906&type=wav (fetched 2026-12-06)
+  Author:   Dion Stapper
+  License:  Public Domain (as stated on the SoundBible page)
+  Credit:   "Barreta M9" by Dion Stapper, soundbible.com (public domain; credit given as courtesy)
+  Original: 44.1 kHz 16-bit stereo, 1.334 s, sha256 0a2eea1cdfc6524472ef7fa04a4c489e7a3ff7658e0511cad8491746a630139b
+  Edit:     80 ms fade-out from 1.25 s only -> sha256 6810cc58ce89551df559bef7d74c92e0d4e7e3ce2c9d31de20a7a34fffa22c84
+
+Existing files re-used (unchanged, provenance re-established by cross-correlation):
+  gun/fire_pistol_02.wav (M1911 default; incumbent SFX_EVENT_MAP pistol body) = Free Firearm Sound Library "1911, handgun, .45, gunshot, near distance"
+     Prepared SFX/1911/A_42P.wav (CC0 1.0, https://github.com/buddingmonkey/FreeFirearmsSFXLibrary), normalised x-corr 0.994. Owner rated this file 4/5
+     (ORIGINAL_SOUND_REVIEW_20260915 gun.fire.pistol:event:1); it was the Glock body S48-S89.
+  gun/fire_pistol_01.wav (A/B ?s92glock=ppq only) = Free Firearm "Walther PPQ, 9mm, near distance" Prepared SFX/Walther PPQ/X_39P.wav (CC0), x-corr 0.992.
+  hl2/sound/weapons/357/357_fire2.wav (.357 default, now the only revolver body) — Valve placeholder, see ATTRIBUTION.txt item 6. NOT release-eligible.
