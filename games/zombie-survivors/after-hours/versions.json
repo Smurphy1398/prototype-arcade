@@ -3,6 +3,35 @@
  "latest": "16.ah.9",
  "versions": [
   {
+   "version": "16.ds.2",
+   "name": "v3.2.149-unified.16.ds.2",
+   "build": "unified-aa69dccaa1b3",
+   "source": "d71eb7146b78a2c9ccc68ba7fe0cb5b5b60ea6c4",
+   "date": "2026-12-25",
+   "status": "preview, not accepted yet",
+   "sizeMB": 32,
+   "folder": "./zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/",
+   "files_sha256": "2735e340d2ea9a89cf138b0d40d613b9c65ca7e2bd88c21fb8264293a966c9e6",
+   "candidate_sha256": "491d106a74c4e82dffe800f2db2e99931b1008f16dfdc35e90381fc0eb15b408",
+   "new": [
+    "The jukebox plays: 12 records, fetched only when you put one on.",
+    "The death scene plays in full, even when the browser stood still before it.",
+    "The bag shows a painted picture of your character first instead of a white panel, on slow drivers too.",
+    "At the moment of the hit the knife blade is seen far more often, the katana blade a little more often.",
+    "The bag, storage places and the craft list open with fewer stops.",
+    "After healing, the picture gets its full colour back."
+   ],
+   "known": [
+    "The browser can still stand still for some seconds at the first death, most of all on a first visit. After a long standstill the end card comes some seconds later, because the scene plays in full.",
+    "Late waves are slow: about 15 to 21 pictures a second on the owner's laptop from wave 8 on.",
+    "On some graphics drivers the first storage place can still stop the game for several seconds.",
+    "District: about a third of a late wave arrives very late, some infected perhaps never.",
+    "Arms look long at a high field of view; charging infected can jerk when they grab and fall.",
+    "Co-op and the shared run archive need the game's own server and do not work here.",
+    "Nobody has played a whole normal match on this version yet."
+   ]
+  },
+  {
    "version": "16.ah.9",
    "name": "v3.2.149-unified.16.ah.9",
    "build": "unified-74b8a18c5211",
