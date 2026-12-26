@@ -1,0 +1,35 @@
+{
+ "schema": "arcade.candidate_snapshot.v1",
+ "game": "Zombie Survivors",
+ "candidate_version": "v3.2.149-unified.16.mat.7",
+ "lineage": "unified (Astra labs)",
+ "predecessor_candidate": "v3.2.149-unified.16.ah.9-74b8a18c5211",
+ "channel": "Candidate",
+ "identity_line": "v3.2.149-unified.16.mat.7 · unified-92d93f818881",
+ "source": {
+  "commit": "3684a4afcaee1d250e8586e235f8df6d1a48e7f0",
+  "build_id": "unified-92d93f818881"
+ },
+ "file_hashes": "FILES.json",
+ "artifact": "166 own files, 31 MB; 1756 equal files are read from v3.2.149-unified.16.ah.9-74b8a18c5211",
+ "receiver": "none: nothing is sent",
+ "not_included": [
+  "Records that were not released",
+  "Co-op relay and shared run archive (need the game's own server)"
+ ],
+ "third_party_audio": "Some sound files are third-party placeholders from Valve games (Half-Life 2, Left 4 Dead, Left 4 Dead 2), used in a noncommercial experiment. Not CC0. No permission from or affiliation with Valve is claimed.",
+ "status": "CANDIDATE / NOT OWNER ACCEPTED",
+ "owner_accepted": false,
+ "immutability": "Never overwrite; a later candidate gets its own folder. The folder v3.2.149-unified.16.ah.9-74b8a18c5211 must stay too: this version reads from it.",
+ "what_is_new": [
+  "Experimental Maturation build based on 16.ds.2. Latest stays on 16.ds.2. Title returns you to this version after a match.",
+  "G cycles grenades and Molotovs. Glowsticks and flares are still in your bag.",
+  "Repeated hits move a fallen infected from its resting pose. Unarmed survivors lower their guard at rest, and the Glock sleeves follow the forearms.",
+  "Infected can negotiate the Nite Owl roof landing and the Prison stairs more reliably. Static scenery and nearby bodies take less repeated work to check."
+ ],
+ "known_residuals_disclosed": [
+  "Late waves can still slow down. Loading and opening or closing the bag can stall on some machines.",
+  "This branch does not include the separate 16.ds.3 changes to refueling, death preparation and weapon pictures.",
+  "Experimental co-op and companions are unfinished. Some large infected can still get stuck."
+ ]
+}
