@@ -3,6 +3,29 @@
  "latest": "16.ds.2",
  "versions": [
   {
+   "version": "16.mat.7",
+   "name": "v3.2.149-unified.16.mat.7",
+   "build": "unified-92d93f818881",
+   "source": "3684a4afcaee1d250e8586e235f8df6d1a48e7f0",
+   "date": "2026-12-26",
+   "status": "preview, not accepted yet",
+   "sizeMB": 32,
+   "folder": "./zombie-survivors/candidates/v3.2.149-unified.16.mat.7-92d93f818881/",
+   "files_sha256": "e4adb39e070c1da5538b9a247c305623dca892f8e9128027d92202e43d098428",
+   "candidate_sha256": "d14614aa2deb7d01ea5d9c881502785c1b212e430dd65e936b23cc150f16ade7",
+   "new": [
+    "Experimental Maturation build based on 16.ds.2. Latest stays on 16.ds.2. Title returns you to this version after a match.",
+    "G cycles grenades and Molotovs. Glowsticks and flares are still in your bag.",
+    "Repeated hits move a fallen infected from its resting pose. Unarmed survivors lower their guard at rest, and the Glock sleeves follow the forearms.",
+    "Infected can negotiate the Nite Owl roof landing and the Prison stairs more reliably. Static scenery and nearby bodies take less repeated work to check."
+   ],
+   "known": [
+    "Late waves can still slow down. Loading and opening or closing the bag can stall on some machines.",
+    "This branch does not include the separate 16.ds.3 changes to refueling, death preparation and weapon pictures.",
+    "Experimental co-op and companions are unfinished. Some large infected can still get stuck."
+   ]
+  },
+  {
    "version": "16.ds.3",
    "name": "v3.2.149-unified.16.ds.3",
    "build": "unified-864037f272f0",
