@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="data:,"><script>window.ZSS_RUN_RECEIVER=""</script><meta name="build" content="unified-aa69dccaa1b3"><script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/ui/scale.js"></script><script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/ui/settings.js"></script><script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/ui/graphics.js"></script><link rel="stylesheet" href="entry.css">
+  <meta charset="UTF-8" /><link rel="preload" as="script" href="engine-7442e96707398fbfff6eb1c5a22c8dc117b6377aaacc71e70f123a6f4dedcc76.js">
+<script>
+(()=>{
+ const map=new URLSearchParams(location.search).get('map')
+ const targets={district:'homes',mall:'gallery','icy-brook':'county',highrise:'tower',prison:'prison'}
+ const life=window.__zssLoad53={schema:1,map,build:document.querySelector('meta[name=build]').content,
+   runs:[{at:0,label:'Building the world',events:[{name:'match',t:performance.now()}]}]}
+ try{
+   const k="zss.prepare55",q=JSON.parse(sessionStorage.getItem(k))
+   sessionStorage.removeItem(k)
+   const elapsed=performance.timeOrigin-q?.at
+   if(q?.build===life.build && q.map===map && elapsed>=0 && elapsed<120000)
+     life.runs[0].events.unshift({name:'prepare',t:-elapsed})
+ }catch{}
+ document.addEventListener('pointerlockchange',()=>{
+   const run=life.runs.at(-1)
+   if(document.pointerLockElement && run.started && !run.locked){
+     run.locked=true;run.events.push({name:'lock',t:performance.now()})
+   }
+ })
+ if(Object.hasOwn(targets,map)){
+   const deps=['/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/world/'+targets[map]+'/install.js','/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/world/air36/field.mjs']
+   deps.push('/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/world/air36/src/adapter.mjs','/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/world/air36/src/horizon.mjs')
+   const extra=map==='district'?
+     'homes/neighbors homes/src/surfaces homes/src/residences homes/reference/houses homes/src/weather evolution forecourt rooftops fittings shore boulevard collectors fleet stock streets grove signs plant sites road-batches atmosphere architecture rooms domestic diner36 loft':
+     map==='mall'?'gallery/fixtures gallery/meridian gallery/meridian-print '+('install glaze settle kit shops arrival sales props reading cinema palm fashion food passage galleries showcases north athletics garage service fronts park lots security roof staff print details brands posters'.split(' ').map(x=>'meridian/'+x).join(' ')):''
+   if(map==='district')deps.push('/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/library/light/bounce.js')
+   if(extra)for(const path of extra.split(' '))deps.push('/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/world/'+path+'.js')
+   if(map==='prison'||map==='icy-brook')deps.push('/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/world/stores36.js')
+   for(const path of deps){
+     const link=document.createElement('link')
+     link.rel='modulepreload';link.href=path;document.head.appendChild(link)
+   }
+ }
+})()
+</script>
+<script>
+window.__r43Source=(function(){
+  const map=new Map(),stats={ready:false,smears:0,images:0},t0=performance.now();
+  const opt=new URLSearchParams(location.search);
+  window.__r43Plates=stats;
+  let closed=false;
+  if(opt.get('r43paint')!=='0' && opt.get('s91root')!=='0' && opt.get('s91rootpaint')!=='0' &&
+     typeof DecompressionStream==='function'){
+    window.__paintReady53=fetch('/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/world/paint43.gz',{integrity:'sha256-mf6b1c5VWpXmnPTPaEdGUNR6CAynVphBDzuqPWawt1E='}).then(r=>{
+      if(!r.ok)throw Error('plate '+r.status);
+      return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    }).then(data=>{
+      if(closed)return;
+      const bytes=new Uint8Array(data);
+      let at=bytes.indexOf(10)+1;
+      const entries=JSON.parse(new TextDecoder().decode(bytes.subarray(0,at-1)));
+      for(const [key,w,h] of entries){
+        map.set(key,{w,h,data:new Uint8ClampedArray(data,at,4*w*h)});
+        at+=4*w*h;
+      }
+      stats.ready=true;stats.ms=Math.round(performance.now()-t0);
+    }).catch(()=>{map.clear();stats.failed=true;});
+  }
+  return {
+    take(key){const v=map.get(key);if(v){map.delete(key);stats.images++;}return v;},
+    cloth(ctx,n,kind,hex,blood,seed,wear){
+      const key=['early','zspPaintWornMap',kind,hex,blood,seed,wear===undefined?'':String(wear),n].join('|');
+      const v=map.get(key);
+      if(!v || v.w!==n || v.h!==n)return false;
+      try{ctx.putImageData(new ImageData(v.data,n,n),0,0);}
+      catch(e){return false;}
+      map.delete(key);stats.early=(stats.early||0)+1;return true;
+    },
+    mask(g,seed,w,h){
+      const key='stamp:'+seed,v=map.get(key);
+      if(!v||v.w!==w||v.h!==h)return false;
+      try{g.putImageData(new ImageData(v.data,w,h),0,0);}
+      catch(e){return false;}
+      map.delete(key);stats.smears++;return true;
+    },
+    release(){closed=true;stats.remaining=map.size;map.clear();stats.released=true;}
+  };
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zombie Survivors — v3.2.149-unified.16.ds.2 · unified-aa69dccaa1b3</title>
+  <script src="three-355432137c3a01e52df1af524ff574c270c142d34caa43d6f90e73a06724dadc.js"></script>
+<script>
+(()=>{
+ const life=window.__zssLoad53
+ if(life?.map!=='district'||typeof THREE==='undefined')return
+ const jobs=new Map(),loader=new THREE.TextureLoader()
+ const s=life.assets={queued:0,loaded:0,decoded:0,adopted:0,fallback:0,start:performance.now()}
+ function queue(url){
+   s.queued++
+   const p=loader.loadAsync(url).then(t=>{
+     s.loaded++;s.lastLoad=performance.now()
+     if(t.image?.decode)t.image.decode().then(()=>{s.decoded++;s.lastDecode=performance.now()},()=>{})
+     return t
+   },()=>null)
+   jobs.set(url,p)
+ }
+ window.__districtAssets53={
+   take(url){
+     const p=jobs.get(url)
+     if(!p)return
+     jobs.delete(url)
+     return p.then(tex=>{
+       if(tex){s.adopted++;return tex}
+       s.fallback++;return loader.loadAsync(url)
+     })
+   },
+   release(){
+     s.unused=jobs.size
+     for(const p of jobs.values())p.then(t=>t?.dispose())
+     jobs.clear()
+     delete window.__districtAssets53
+   }
+ }
+ const home='/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/world/homes/textures/'
+ for(const k of 'kiln lap oak grain felt course enamel lime briar wool heirloom print0 print1 kiln-n lap-n oak-n grain-n felt-n course-n lime-n enamel-n'.split(' '))queue(home+k+'.jpg')
+ for(const k of ['runoff','spall','fissure'])queue(home+k+'.png')
+ for(const k of ['ivy','damp','tide','flake','crazing'])queue(home+k+'.webp')
+ for(const name of ['macadam','walk','shop','cement','drift','bank'])
+   for(const suffix of ['','-s','-n'])queue('/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/world/finishes/'+name+suffix+'.jpg')
+ queue('/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/world/finishes/stock.jpg')
+})()
+</script>
+  <style>
+    /* P04 shell + ART palette fallbacks (P02 art-tokens.js overrides via --art-* at runtime) */
+    :root{
+      --art-fog:#0a1018;--art-clear:#080e16;--art-hemi-sky:#4a5f7a;--art-hemi-ground:#101218;
+      --art-moon:#8aa0c0;--art-ambient:#182030;--art-sky-zenith:#03050a;--art-sky-mid:#070c16;
+      --art-lamp-warm:#ffb878;--art-lamp-bulb:#ffd0a0;--art-blood:#9a1c1c;--art-blood-deep:#6a1010;
+      --art-metal-dark:#1a1a1c;--art-metal-mid:#2a2a30;--art-metal-scrap:#3a3f45;--art-metal-chrome:#8a9aac;
+      --art-glass:#8fb4c8;--art-text:#e4e8ee;--art-text-dim:rgba(180,200,220,.72);
+      --art-panel:rgba(8,14,22,.97);--art-panel-edge:rgba(138,160,192,.32);--art-warm-glow:rgba(255,184,120,.18)
+    }
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--art-clear);color:var(--art-text);
+      font-family:"Segoe UI",system-ui,sans-serif;user-select:none}
+    #game{position:fixed;inset:0}#game canvas{display:block;width:100%;height:100%}
+    .panel{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%,rgba(255,184,120,.07),transparent 55%),
+        radial-gradient(ellipse at 50% 18%,rgba(74,95,122,.38),transparent 62%),
+        linear-gradient(180deg,rgba(3,5,10,.92),rgba(8,14,22,.98) 42%,rgba(2,4,8,.99))}
+    .panel.hide{display:none!important}
+    .card{width:min(600px,calc(100vw - 20px));padding:24px 22px;border-radius:14px;text-align:center;
+      border:1px solid var(--art-panel-edge);background:linear-gradient(165deg,rgba(18,24,40,.98),var(--art-panel));
+      box-shadow:0 28px 90px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.04);max-height:92vh;overflow:auto}
+    .shell-card{width:min(640px,calc(100vw - 20px));padding:28px 26px 22px}
+    .title-card{position:relative;overflow:hidden}
+    .title-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+      background:linear-gradient(90deg,transparent,var(--art-lamp-warm),var(--art-moon),transparent);opacity:.85;pointer-events:none}
+    h1{margin:0 0 4px;font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:.02em;color:var(--art-moon);
+      text-shadow:0 0 28px rgba(138,160,192,.35),0 2px 0 rgba(0,0,0,.45)}
+    .title-logo{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:2px 0 6px;
+      background:linear-gradient(180deg,#e8eef6 0%,var(--art-moon) 55%,var(--art-hemi-sky) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+      filter:drop-shadow(0 0 18px rgba(138,160,192,.28))}
+    .title-tagline{margin:0 0 16px;color:var(--art-text-dim);font-size:13px;letter-spacing:.04em}
+    .tag{color:rgba(138,160,192,.62);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+    p{margin:0 0 10px;color:var(--art-text-dim);font-size:13px;line-height:1.45}
+    .help{text-align:left;margin:12px 0 0;padding:12px 14px;border-radius:10px;font-size:11.5px;line-height:1.55;
+      background:rgba(0,0,0,.42);border:1px solid rgba(138,160,192,.14)}
+    .help b{color:var(--art-lamp-bulb)}
+    .boot-fold{text-align:left;margin:12px 0 0;border-radius:10px;border:1px solid rgba(138,160,192,.12);background:rgba(0,0,0,.28)}
+    .boot-fold summary{cursor:pointer;padding:8px 12px;font-size:11px;color:rgba(138,160,192,.7);letter-spacing:.08em;text-transform:uppercase}
+    .boot-fold[open] summary{border-bottom:1px solid rgba(138,160,192,.1)}
+    #boot{text-align:left;margin:0;padding:8px 12px;border-radius:0;font:10px/1.4 Consolas,monospace;
+      background:transparent;border:0;color:var(--art-glass);max-height:100px;overflow:auto}
+    #boot .err{color:#ff8a80}#boot .warn{color:var(--art-lamp-warm)}
+    button.p{border:0;border-radius:10px;padding:13px 28px;font-size:15px;font-weight:800;cursor:pointer;margin:3px;
+      color:var(--art-clear);background:linear-gradient(135deg,var(--art-lamp-bulb),var(--art-lamp-warm) 55%,#c87840);
+      box-shadow:0 0 22px var(--art-warm-glow),0 8px 20px rgba(0,0,0,.35);letter-spacing:.04em}
+    button.p:hover{filter:brightness(1.06)}
+    button.p:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;filter:none}
+    button.g{border:1px solid rgba(138,160,192,.28);border-radius:10px;padding:10px 16px;margin:3px;
+      background:rgba(26,26,28,.55);color:var(--art-text);font-weight:700;cursor:pointer;font-size:13px}
+    button.g:hover{border-color:rgba(138,160,192,.55);background:rgba(42,42,48,.65)}
+    button.g.on{border-color:rgba(255,184,120,.55);background:rgba(255,160,80,.12);color:var(--art-lamp-bulb)}
+    button.danger{border-color:rgba(154,28,28,.55)!important;color:#f0b0b0!important}
+    button.danger:hover{background:rgba(106,16,16,.35)!important}
+    .rowbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}
+    .title-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:8px auto 4px;max-width:320px}
+    .title-actions .rowbtns{margin:0}
+    .title-actions button.p,.title-actions button.g{width:100%;margin:0}
+    .opt{text-align:left;margin:8px 0;padding:12px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(138,160,192,.12);font-size:12px}
+    .opt label{display:flex;justify-content:space-between;align-items:center;margin:8px 0;gap:10px;color:var(--art-text-dim)}
+    /* P04 settings shell frame (P05 fills six-bus + pack content) — overlay, not a FC-8 state */
+    #settingsShell{z-index:36}
+    #settingsShell .card{width:min(560px,calc(100vw - 20px));text-align:left}
+    .settings-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+    .settings-tabs button{border:1px solid rgba(138,160,192,.22);border-radius:999px;padding:7px 14px;
+      background:rgba(255,255,255,.04);color:var(--art-text);font-weight:700;cursor:pointer;font-size:12px}
+    .settings-tabs button.on{border-color:rgba(255,184,120,.55);background:rgba(255,160,80,.12);color:var(--art-lamp-bulb)}
+    .settings-pane{display:none}.settings-pane.on{display:block}
+    .settings-host{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+    .settings-slot{padding:12px 14px;border-radius:10px;border:1px solid rgba(138,160,192,.22);
+      background:rgba(8,14,22,.55);color:var(--art-text-dim);font-size:12px}
+    .settings-slot b{display:block;color:var(--art-moon);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+    .settings-slot small{opacity:.7}
+    .settings-note{font-size:11px;color:rgba(180,200,220,.55);margin:8px 0 0;line-height:1.4}
+    /* P05 six-bus audio rows (FC-8) — UI + persistence only; P19 owns real per-bus attenuation */
+    .bus-row{display:grid;grid-template-columns:92px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;
+      border-radius:10px;border:1px solid rgba(138,160,192,.18);background:rgba(6,10,16,.72)}
+    .bus-row[data-bus="Master"]{border-color:rgba(255,184,120,.35);background:rgba(28,18,10,.55)}
+    .bus-row.bus-disabled{opacity:.42;filter:grayscale(.35)}
+    .bus-row.bus-disabled input,.bus-row.bus-disabled button{pointer-events:none;cursor:not-allowed}
+    .bus-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--art-moon)}
+    .bus-row[data-bus="Master"] .bus-label{color:var(--art-lamp-bulb)}
+    .bus-row input[type="range"]{width:100%;accent-color:var(--art-lamp-warm)}
+    .bus-mute{min-width:64px;border:1px solid rgba(138,160,192,.28);border-radius:8px;padding:6px 10px;
+      background:rgba(26,26,28,.55);color:var(--art-text);font-weight:700;cursor:pointer;font-size:11px}
+    .bus-mute.on{border-color:rgba(154,28,28,.65);background:rgba(106,16,16,.35);color:#f0b0b0}
+    .bus-val{min-width:36px;text-align:right;font:700 11px/1 Consolas,monospace;color:var(--art-text-dim)}
+    .legacy-vol{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);opacity:0;pointer-events:none}
+    /* Pack selector (FC-7 reload-only) */
+    .pack-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;
+      border-radius:10px;border:1px solid rgba(138,160,192,.22);background:rgba(8,14,22,.65);cursor:pointer;text-align:left;width:100%;color:inherit;font:inherit}
+    .pack-option:hover{border-color:rgba(138,160,192,.5)}
+    .pack-option.active{border-color:rgba(255,184,120,.55);background:rgba(255,160,80,.1)}
+    .pack-option.pending{border-color:rgba(255,200,100,.55);box-shadow:inset 0 0 0 1px rgba(255,200,100,.15)}
+    .pack-option .pack-id{font-weight:800;color:var(--art-moon);letter-spacing:.04em}
+    .pack-option .pack-meta{font-size:11px;color:var(--art-text-dim);margin-top:2px}
+    .pack-badge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;
+      background:rgba(0,0,0,.35);border:1px solid rgba(138,160,192,.2);color:var(--art-text-dim);white-space:nowrap}
+    .pack-badge.on{color:var(--art-lamp-bulb);border-color:rgba(255,184,120,.45)}
+    .pack-badge.pending{color:#ffd27a;border-color:rgba(255,200,100,.45)}
+    #packReloadAffordance{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;
+      border:1px solid rgba(255,184,120,.45);background:rgba(40,24,8,.65);color:var(--art-lamp-bulb);font-size:12px;font-weight:700}
+    #packReloadAffordance.show{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .shell-subhead{margin:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(138,160,192,.55)}
+    /* ===== P05 presentable play HUD (single #hud owner — FC-8) ===== */
+    /* W16-UI03: combat-glance type scale on #hud only.
+       Hierarchy (deliberate, not equal sizes): ammo PRIMARY (most-glanced under fire);
+       health + weapon name SECONDARY (~one step below primary); context (wave/kills/loc/labels)
+       TERTIARY. Steps ≈ 18–20 / 15–16 / 13–14 px at desktop, clamp floors so nothing shrinks
+       vs measured 18 / 10 / 10 and so short windows keep rem floors (no vw-only collapse). */
+    #hud{position:fixed;inset:0;z-index:10;pointer-events:none;display:none;
+      font-family:"Segoe UI",system-ui,sans-serif;
+      --hud-fs-context:clamp(0.8125rem,0.55vw + 0.6rem,0.875rem);
+      --hud-fs-vital:clamp(0.9375rem,0.7vw + 0.65rem,1rem);
+      --hud-fs-primary:clamp(1.125rem,0.85vw + 0.75rem,1.25rem)}
+    /* T5 (owner 2026-08-23): "a setting for UI size/scale? small/medium/large/extra large/auto."
+     * --ui-scale is the single factor ownerCtrlApplyUiScale() (ui.js) writes on <html>; every
+     * region below reads the SAME variable so scale steps are consistent across the HUD, not
+     * hand-tuned per element (the failure mode that caused the weight/boards overlap earlier).
+     * Default 1 here so unscaled state is correct even before ui.js's boot-time apply runs. */
+    :root{--ui-scale:1}
+    #vitals,#wpnHud,#resHud{transform-origin:left bottom!important}
+    #vitals{transform:scale(var(--ui-scale))}
+    #mapWrap{transform:scale(var(--ui-scale));transform-origin:top right}
+    /* T5 (owner-reconfirmed 2026-08-22, three times): the center weapon/ammo HUD (#wpnHud,
+     * z-index:12) has no fixed vertical separation from the crosshair — it is bottom-anchored
+     * while the crosshair is screen-center, so on a short viewport (or once its owned-weapon
+     * chip strip wraps to multiple rows and grows taller) the two bounding boxes can overlap.
+     * #cross previously had no z-index (auto), so wherever they overlapped the HUD panel's own
+     * near-opaque background painted directly over the crosshair, hiding it. z-index:20 keeps
+     * the crosshair always on top of every HUD panel regardless of layout/viewport. */
+    #cross{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);z-index:20}
+    #cross .h,#cross .v{position:absolute;background:rgba(228,232,238,.92);box-shadow:0 0 10px rgba(138,160,192,.45)}
+    #cross .h{left:0;top:7px;width:16px;height:2px}#cross .v{left:7px;top:0;width:2px;height:16px}
+    /* D2 timing marks live inside the existing crosshair and follow its visibility. */
+    #cross[data-d2]::after{content:"";position:absolute;top:calc(100% + 10px);left:50%;margin-left:-4px;
+      height:2px;width:8px;transform:skewX(-24deg);pointer-events:none;
+      --lit:#ffd18b;--idle:rgba(244,237,217,.45);--next:#fff6df;--first:var(--lit);--second:var(--idle);--third:var(--idle);
+      background:var(--second);box-shadow:-11px 0 var(--first),11px 0 var(--third);filter:drop-shadow(0 1px 1px #141514)}
+    #cross[data-d2="1open"]::after{--second:var(--next)}
+    #cross[data-d2="2"]::after,#cross[data-d2="2open"]::after{--second:var(--lit)}
+    #cross[data-d2="2open"]::after{--third:var(--next)}
+    #cross[data-d2="spent"]::after{--first:#b67858;--second:#b67858;--third:#b67858}
+    #cross[data-d2="charging"]::after,#cross[data-d2="full"]::after{width:28px;margin-left:-14px;box-shadow:none;background:var(--idle)}
+    #cross[data-d2="full"]::after{background:var(--lit);box-shadow:0 0 5px #dc8a36}
+    /* Melee focus (RMB held): the cross closes to a point between two short marks. */
+    #cross[data-d2="focus"] .h{left:5px;width:6px}#cross[data-d2="focus"] .v{top:5px;height:6px}
+    #cross[data-d2="focus"]::after{top:7px;width:5px;margin-left:-18px;transform:none;background:var(--lit);box-shadow:31px 0 var(--lit)}
+    #cross.shot .h{width:24px;left:-4px}#cross.shot .v{height:24px;top:-4px}
+    /* GG_WN1-L05 hit-confirm (2026-09-07). The game had NO on-screen confirmation that a shot
+     * damaged a zombie -- a player could not distinguish a connect from a miss without watching a
+     * health bar, which is exactly the ambiguity the L01 fire-connect investigation ran into.
+     * Governance Grok ruled BUILD with a precise boundary: this is a DISTINCT class, never a reuse
+     * of `.shot` (that is the always-on shotgun restyle set by restyleGun(), not fire feedback),
+     * and deliberately NOT green -- the arena "green-plus" confirm is banned by prior owner ruling.
+     * Amber tick marks only, no new DOM, no damage numbers. Fires once per SHOT, not per pellet. */
+    #cross.hitcfm .h,#cross.hitcfm .v{background:rgba(255,196,92,.98);box-shadow:0 0 12px rgba(255,168,48,.75)}
+    /* T5 (owner FAIL 2026-08-23): "the scoped weapons still dont scope with an overlay and
+     * zoom" — the FOV-deep-zoom mechanic (combat.js W3-GUN17) was real and working, but its own
+     * comment admitted "no scope tube / vignette UI... not a milsim scope overlay", a deliberate
+     * scope-free design the owner has now directly rejected. Circular black vignette (mask
+     * everything outside a centered circle) + a duplex-style reticle (thick bars from the
+     * edges toward center, gap in the middle, thin crosshair through the gap) — the classic
+     * "looking through a scope" read. Opacity driven by _w3Gun17ScopeZoomT (combat.js), same
+     * signal that already drives the FOV blend and viewmodel hide, so all three feel like one
+     * transition instead of three separately-timed effects. */
+    #scopeOverlay{position:fixed;inset:0;z-index:19;pointer-events:none;opacity:0;display:none}
+    /* S16 L2b (owner: "the scope/overlay/zoom in can look better, the crosshair in the scope is muted and hard
+     * to see"; ref fps reference images/weapons/barret/sniper-scoped.jpg). BEFORE: 2px dark lines at
+     * .88 alpha + a 3px dark dot on a dark mall = invisible. AFTER: bigger lens with a tube rim + inner edge
+     * shade, heavy duplex posts, a fine full crosshair, a light halo on every line so it reads on dark AND
+     * light scenes, and a small illuminated red centre dot. Shared by Barrett and Hunting Rifle scoped ADS. */
+    #scopeOverlay .sc-vignette{position:absolute;inset:0;
+      background:radial-gradient(circle at center,transparent 0,transparent 25vmin,rgba(0,0,0,.34) 33.4vmin,#2a2c2e 34vmin,#141516 34.9vmin,#000 35.6vmin,#000 100%)}
+    #scopeOverlay .sc-reticle{position:absolute;left:50%;top:50%;width:68vmin;height:68vmin;
+      transform:translate(-50%,-50%)}
+    #scopeOverlay .sc-bar{position:absolute;background:#050605;box-shadow:0 0 0 1px rgba(225,232,225,.42)}
+    #scopeOverlay .sc-bar.top{left:50%;top:0;width:7px;height:36%;transform:translateX(-50%)}
+    #scopeOverlay .sc-bar.bottom{left:50%;bottom:0;width:7px;height:36%;transform:translateX(-50%)}
+    #scopeOverlay .sc-bar.left{top:50%;left:0;height:7px;width:36%;transform:translateY(-50%)}
+    #scopeOverlay .sc-bar.right{top:50%;right:0;height:7px;width:36%;transform:translateY(-50%)}
+    #scopeOverlay .sc-fine{position:absolute;background:#050605;box-shadow:0 0 0 1px rgba(225,232,225,.34)}
+    #scopeOverlay .sc-fine.h{top:50%;left:0;width:100%;height:2px;transform:translateY(-50%)}
+    #scopeOverlay .sc-fine.v{left:50%;top:0;height:100%;width:2px;transform:translateX(-50%)}
+    #scopeOverlay .sc-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;
+      background:#ff3b26;box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 7px 2px rgba(255,70,40,.75);transform:translate(-50%,-50%)}
+    #scopeOverlay .sc-mil{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+    #scopeOverlay .sc-mil.h{width:28%;height:9px;
+      background:repeating-linear-gradient(90deg,#050605 0,#050605 2px,transparent 2px,transparent 3.8vmin)}
+    #scopeOverlay .sc-mil.v{height:28%;width:9px;
+      background:repeating-linear-gradient(180deg,#050605 0,#050605 2px,transparent 2px,transparent 3.8vmin)}
+    #scopeOverlay .sc-tick{position:absolute;background:rgba(10,14,10,.7)}
+    #scopeOverlay .sc-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:2px solid rgba(5,6,5,.85);
+      box-shadow:0 0 0 1px rgba(225,232,225,.28),inset 0 0 0 1px rgba(225,232,225,.28);transform:translate(-50%,-50%)}
+    #scopeOverlay.on{display:block}
+    /* PERF (owner 2026-08-23): "it lags a little bit when 'new game' is selected, for 5 sec
+     * maybe... if loading cannot be eliminated id rather solve the lag but if its needed then
+     * atleast a loading thing." Profiled root cause (CDP CPU profile, both first-click and
+     * restart): first click stalls ~3.4s on one-time WebGL shader compilation as zombie/weapon
+     * materials render for the first time; every restart afterward stalls ~2.1s on the
+     * position-resolution/spawn-placement scan (_map01ResolveOnce/getSupportY) as the new wave's
+     * zombies get placed. The resolve scan was deliberately kept linear (not grid-accelerated)
+     * by an earlier T3 decision after a grid version failed an equivalence re-test — not safe to
+     * re-touch here. This corner indicator is the honest fallback the owner named: not a fixed
+     * timer guess, a real frame-smoothness watchdog (zssWatchLoadSettle in ui.js) hides it the
+     * moment frames actually recover. */
+    /* CORRECTION #2, same day — owner REJECTED the full-viewport dark cover outright: "the
+     * loading screen was a mistake... i do not like how it dims the screen now and is
+     * centered??? did i say to do that?? i said make sure the hud/ui doesnt load in first."
+     * That correction is exact: the literal ask was HUD-reveal sequencing, not a new full-screen
+     * visual treatment — dimming/centering was scope I added that was never asked for. Reverted
+     * to a small, non-dimming, non-centered corner indicator (this block), and the actual "HUD
+     * doesn't load in first" requirement is now solved directly by hiding #hud itself (see the
+     * #hud.zssLoadHide rule below) instead of covering it with something else. */
+    #loadSpin{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;align-items:center;
+      gap:8px;padding:8px 12px;border-radius:8px;background:rgba(10,12,10,.72);
+      border:1px solid rgba(255,255,255,.14);pointer-events:none;font-size:13px;color:#dfe6df;
+      opacity:0;transition:opacity .22s ease}
+    #loadSpin.show{opacity:1}
+    #loadSpin .ring{width:14px;height:14px;border-radius:50%;
+      border:2px solid rgba(223,230,223,.28);border-top-color:#dfe6df;
+      animation:loadSpinTurn .8s linear infinite}
+    #loadSpin .txt{font-size:13px;letter-spacing:.02em}
+    @keyframes loadSpinTurn{to{transform:rotate(360deg)}}
+    /* BL56Q-menu01: first-paint loader covers the og title (stale help + boot log) until ready. */
+    #bootLoad{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+      flex-direction:column;gap:18px;pointer-events:auto;color:var(--art-text);
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%,rgba(255,184,120,.07),transparent 55%),
+        radial-gradient(ellipse at 50% 18%,rgba(74,95,122,.38),transparent 62%),
+        linear-gradient(180deg,rgba(3,5,10,.96),rgba(8,14,22,.99) 42%,rgba(2,4,8,.99))}
+    #bootLoad.hide{display:none!important;pointer-events:none!important}
+    #bootLoad .bootLoad-title{margin:0;font-size:clamp(28px,5vw,42px);font-weight:900;letter-spacing:.18em;
+      text-transform:uppercase;color:#e8eef6;line-height:1.05;
+      text-shadow:0 2px 16px #000,0 0 22px rgba(138,160,192,.28);
+      font-family:"Segoe UI",system-ui,sans-serif}
+    #bootLoad .bootLoad-spin{width:28px;height:28px;border-radius:50%;
+      border:2px solid rgba(223,230,223,.28);border-top-color:#dfe6df;
+      animation:loadSpinTurn .8s linear infinite}
+    #bootLoad .bootLoad-msg{font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--art-text-dim)}
+    /* The actual "hud/ui doesn't load in first" fix: #hud itself starts hidden after a New
+     * Game/Again click and fades in only once the same settle watchdog says the world is
+     * actually ready — no cover, no dimming, just the HUD not appearing early. */
+    #hud.zssLoadHide{opacity:0!important}
+    #hud{transition:opacity .18s ease}
+    #hit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;font-weight:900;opacity:0;color:var(--art-lamp-bulb);text-shadow:0 0 10px #ff8040}
+    #dmg{position:absolute;inset:0;opacity:0;pointer-events:none}
+    #lowhp{position:absolute;inset:0;opacity:0;pointer-events:none;
+      box-shadow:inset 0 0 90px rgba(154,28,28,.55);background:radial-gradient(circle,transparent 45%,rgba(106,16,16,.28))}
+    /* Wave banner: pinned under #topStack (UI-03 follow-on). Fixed top:18% underlapped the
+       wrapped pill stack at ≤640px when a wave change fired. Nested absolute + top:100% keeps
+       the banner out of the flex flow so #objHud reflow is untouched; position tracks real stack height. */
+    #topStack #waveBanner{position:absolute;left:50%;top:100%;margin-top:12px;transform:translateX(-50%);
+      opacity:0;font-weight:900;font-size:clamp(18px,4.2vw,26px);letter-spacing:.1em;text-transform:uppercase;color:#e8eef6;
+      text-shadow:0 0 24px rgba(138,160,192,.75),0 2px 8px #000;
+      transition:opacity .2s;text-align:center;pointer-events:none;z-index:4;
+      max-width:min(520px,92vw);width:max-content;box-sizing:border-box}
+    #waveBanner small{display:block;font-size:13px;letter-spacing:.14em;opacity:.88;margin-top:6px;color:var(--art-lamp-bulb)}
+    /* Top status strip — UI-03: column stack so #objHud reflows under the pill row
+       (fixed top:58px used to collide when #top wrapped). Prefer single-line pills. */
+    #topStack{position:absolute;top:14px;left:50%;transform:translateX(-50%) scale(var(--ui-scale));
+      transform-origin:top center;display:flex;flex-direction:column;
+      align-items:center;gap:8px;z-index:3;max-width:min(920px,calc(100vw - 180px));width:max-content;
+      pointer-events:none}
+    #top{position:static;top:auto;left:auto;transform:none;display:flex;gap:5px;flex-wrap:nowrap;
+      justify-content:center;max-width:100%;width:100%}
+    /* GROK-12 FIX, 2026-08-23 (owner: "the hud looks like shit, its bulky and blocks the
+     * screennon coherent"): near-opaque plates + heavy drop-shadows on every element, all at
+     * once, is what reads as a wall of chrome vs the owner's own reference folder (small ghost
+     * numbers, thin bars, transient overlays -- see ui/hud/*). Ghosted the play-HUD fills
+     * (background alpha .92-.97 -> .18, box-shadow dropped) and shrank #objHud, which was a
+     * min-420px card sitting in the upper-center play area -- the single biggest "blocks the
+     * screen" contributor. Menu/title chrome (--art-panel itself) is untouched. */
+    .pill{padding:6px 10px;border-radius:4px;font-size:var(--hud-fs-context);font-weight:800;letter-spacing:.03em;
+      white-space:nowrap;flex:0 1 auto;min-width:0;
+      background:rgba(6,10,16,.18);
+      border:1px solid rgba(138,160,192,.20);color:var(--art-text);
+      text-shadow:0 1px 3px rgba(0,0,0,.85)}
+    #pW{border-color:rgba(255,184,120,.4);color:var(--art-lamp-bulb)}
+    #pThreat{border-color:rgba(154,28,28,.4);color:#f0b8b0}
+    #pL{color:#9dffb0;border-color:rgba(100,200,130,.3)}
+    #objHud{position:static;top:auto;left:auto;transform:none;
+      min-width:min(260px,calc(100vw - 200px));max-width:min(340px,calc(100vw - 40px));
+      padding:5px 12px;border-radius:4px;text-align:center;
+      background:rgba(6,10,16,.16);
+      border:1px solid rgba(138,160,192,.16);z-index:2}
+    #objHud .obj-k{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(138,160,192,.65);margin-bottom:2px}
+    #objHud .obj-v{display:block;font-size:12px;font-weight:700;color:var(--art-text);letter-spacing:.02em}
+    #topStack #tip{position:static;top:auto;left:auto;transform:none;margin:0;font-size:11px;
+      color:rgba(180,200,220,.55);letter-spacing:.04em;text-align:center}
+    /* Narrow: allow wrap inside the stack only — #objHud still sits below, never underlaps */
+    @media (max-width:820px){
+      #top{flex-wrap:wrap}
+      .pill{padding:5px 8px}
+    }
+    #mapWrap{position:absolute;right:12px;top:12px;width:96px}
+    #minimap{width:96px;height:96px;border-radius:8px;border:1px solid rgba(138,160,192,.30);
+      background:rgba(6,10,16,.40)}
+    #mapLab{text-align:center;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(138,160,192,.55);margin-top:4px}
+    /* Bottom vitals — presentable plate (ammo strip lives on #wpnHud primary rail).
+     * T5 (owner FAIL 2026-08-23): "it shouldnte stacked in the center of the screen. the hp
+     * should be in the corner". First pass moved HP to bottom-RIGHT (see git history — kept as
+     * a documented prior candidate, not deleted). SECOND correction, same day, after the owner
+     * reviewed a real all-weapons-owned screenshot: bottom-right overlaps the first-person
+     * viewmodel, and stacking weapon info there "would increase gun/HUD overlap". Candidate
+     * layout instead: ONE compact bottom-LEFT status stack, common left edge, so the right side
+     * of the screen (where the gun model sits) and bottom-center stay clear during ordinary
+     * play. Stack order bottom-to-top per the owner's own spec: boards+weight (already here,
+     * #resHud/#encWeightHud, untouched) → HP (#vitals, this rule) → weapon name+ammo rail
+     * (#wpnHud, see below) on top. Still a candidate for owner review, not accepted. */
+    /* T5 (owner 2026-08-23, UI scale setting): bottom recomputed for scale headroom — fixed-px
+     * gaps between this stack's elements don't grow when --ui-scale grows the elements
+     * themselves, so a stack tuned only for 1.0x collides again at 1.3x (xlarge), confirmed via
+     * live capture (BOARDS box overlapping the weight readout at xlarge — the exact defect class
+     * already fixed once this session, now reintroduced by the scale feature). Recomputed each
+     * bottom offset so element[N]'s top edge at the MAX scale (1.3) still clears element[N+1]'s
+     * bottom with margin: resHud top@1.3≈114 -> encWeightHud bottom 107->122; encWeightHud
+     * top@1.3≈153 -> vitals bottom 135->160; vitals top@1.3≈216 -> wpnHud bottom 210->226. */
+    #vitals{position:absolute;left:14px;bottom:160px;width:172px;
+      padding:8px 12px 7px;border-radius:4px;
+      background:rgba(6,10,16,.18);
+      border:1px solid rgba(138,160,192,.18)}
+    #vitals .row{display:grid;grid-template-columns:2.4rem 1fr minmax(2.25rem,2.75rem);gap:6px;align-items:center;margin-bottom:4px;
+      font-size:var(--hud-fs-context);letter-spacing:.08em;text-transform:uppercase;color:var(--art-text-dim);font-weight:800}
+    #hpT{font-size:var(--hud-fs-vital);font-weight:900;letter-spacing:.02em;color:var(--art-text);justify-self:end}
+    .shell{height:11px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+    .fill{height:100%;transition:width .08s linear}
+    #hpF{background:linear-gradient(90deg,var(--art-blood-deep),var(--art-blood) 40%,#ff6a3a)}
+    #xpF{background:linear-gradient(90deg,#1e4a6a,#5ec8ff)}
+    #ammoRow,#wDesc{display:none!important} /* primary ammo/name on #wpnHud rail (FC-8 single rail) */
+    /* Legacy 0x0 nodes — keep ids; size tokens only if ever re-shown (live rail is #wpnHud) */
+    #wName{font-size:var(--hud-fs-vital);color:var(--art-moon)}#am{font-size:var(--hud-fs-primary);color:var(--art-lamp-bulb)}
+    #muts{margin-top:6px;font-size:10px;color:rgba(160,200,230,.65);line-height:1.35;text-align:left}
+    #stats{font-size:10px;color:rgba(140,180,220,.5);margin-top:4px;text-align:left}
+    /* FC-8: hide legacy left chip stack — #wpnHud is the sole primary weapon rail */
+    #slots{display:none!important}
+    .ws{min-width:100px;padding:7px 9px;border-radius:11px;font-size:10px;background:rgba(0,0,0,.58);
+      border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.65)}
+    .ws.on{border-color:rgba(120,190,255,.75);color:#fff;box-shadow:0 0 14px rgba(40,100,180,.25)}
+    .ws small{display:block;opacity:.5;font-size:8px}
+    /* Primary weapon rail (child under single #hud; combat.js creates #wpnHud).
+     * T5 (owner FAIL 2026-08-22): "look how shitty that hud and weapon display is.... ARE WE
+     * USING THE REFERENCE FOLDER???" — redesigned against fps reference images/ui/
+     * hud/hema-hud-hp-wep-ref-cosmetic.jpg, which shows a small bordered box (icon + a tight
+     * numeric block + a slim ammo-pip strip) rather than a tall stacked panel. The prior version
+     * was a vertical tower (name line, then a large ammo line, then a wrapping multi-row strip
+     * of every owned weapon's full name) — most of its height came from that always-visible
+     * chip strip. Redesigned as one compact row (name | ammo, single line, no more than ~2 short
+     * words + a number ever visible on the primary rail) with a fixed max-height so it can never
+     * grow into a tower regardless of content. The owned-weapon strip (`.ws`) is preserved for
+     * the same category-cycling feedback it always gave, but now shown TRANSIENTLY on a weapon
+     * switch and faded out after ~2.2s of no further switching (see combat.js) — the same
+     * transient-select convention HL2 itself uses (its own category grid, per
+     * weapon-menu-hl2-hud-ref*.png, is not a permanently-onscreen element either), rather than
+     * a permanent second panel stacked under the primary rail. */
+    /* T5 (owner 2026-08-23, UI scale setting): bottom raised 210->226 for the same scale-headroom
+     * reason as #vitals above — see that comment for the full chain of recomputed offsets. */
+    #wpnHud{position:absolute!important;left:14px!important;bottom:226px!important;
+      /* combat.js ensureWpnHud() sets transform:translateX(-50%) INLINE at element creation
+       * (leftover from the old center-anchored layout) — no stylesheet rule here previously
+       * addressed `transform` at all, so that uncontested inline value kept silently winning
+       * and pushed the box half its own width further left, off the screen edge. Confirmed via
+       * live getComputedStyle (matrix(1,0,0,1,-150,0) = translateX(-50%) of a 300px box). */
+      /* T5 (owner 2026-08-23, UI scale setting): was transform:none!important (see comment
+       * above — defeats an inline translateX(-50%) leftover). Still needs to defeat that inline
+       * value, but now also carries the scale factor every other HUD region reads. */
+      transform:scale(var(--ui-scale))!important;
+      pointer-events:none!important;z-index:12!important;text-align:left!important;
+      display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px;
+      max-width:min(300px,calc(100vw - 28px));box-sizing:border-box;
+      font:600 var(--hud-fs-context)/1.25 "Segoe UI",system-ui,sans-serif!important;
+      color:var(--art-text)!important;text-shadow:none!important}
+    #wpnHud .rail{display:flex!important;align-items:baseline!important;gap:10px;
+      padding:6px 12px;border-radius:4px;
+      background:rgba(6,10,16,.18);border:1px solid rgba(138,160,192,.18);
+      white-space:nowrap}
+    /* !important beats combat.js #wpnHudStyle inject (same selectors, later in head) so scale stays coherent */
+    #wpnHud .wn{font-size:var(--hud-fs-context)!important;font-weight:800;letter-spacing:.05em;
+      text-transform:uppercase;color:var(--art-moon);margin:0}
+    #wpnHud .wa{font-size:var(--hud-fs-vital)!important;font-weight:900;color:var(--art-lamp-bulb);margin:0}
+    #wpnHud .wa .res{color:var(--art-text-dim);font-size:var(--hud-fs-context)!important;font-weight:700}
+    #wpnHud .wm{color:var(--art-text-dim);font-size:var(--hud-fs-context)!important;font-weight:700;margin:0}
+    /* T5 (owner FAIL 2026-08-23, 2nd correction — real all-weapons-owned screenshot): the flat
+     * ribbon here (one .wc chip per OWNED weapon, all categories at once) stretched across
+     * nearly the whole screen once enough weapons were owned — "it cant stretch across the
+     * screen like that". Replaced (combat.js refreshWeaponHud) with the already-existing
+     * 6-category grouping (WEAPON_CATEGORY_SLOTS, entities-post-09, itself built from
+     * W13-hl2_weapon_categories.txt): only the CURRENT weapon's category expands to individual
+     * .wc chips; the other categories collapse to one small .wcat label each. Hard bounds below
+     * (max-width + max-height + overflow:hidden) mean owning every weapon can enlarge the
+     * expanded category's own row slightly but can never stretch the whole strip screen-wide. */
+    #wpnHud .ws{display:flex;gap:4px;justify-content:flex-start;flex-wrap:wrap;max-width:min(300px,calc(100vw - 28px));
+      background:transparent;border:0;padding:0;min-width:0;box-shadow:none;
+      opacity:0;max-height:0;overflow:hidden;pointer-events:none;
+      transition:opacity .18s ease-out}
+    #wpnHud .ws.show{opacity:1;max-height:120px}
+    #wpnHud .wc{padding:3px 7px;border:1px solid rgba(138,160,192,.22);border-radius:7px;
+      background:rgba(0,0,0,.4);font-size:9px;line-height:1.15;font-weight:700;color:var(--art-text-dim);opacity:.9;
+      max-width:min(120px,32vw);white-space:normal;overflow-wrap:anywhere;text-align:center}
+    #wpnHud .wc.on{border-color:rgba(255,184,120,.55);color:var(--art-lamp-bulb);background:rgba(80,40,0,.4);opacity:1}
+    #wpnHud .wc.empty{color:#665;opacity:.55}
+    #wpnHud .wcat{padding:2px 6px;border:1px solid rgba(138,160,192,.12);border-radius:6px;
+      background:rgba(0,0,0,.22);font-size:8px;line-height:1.2;font-weight:700;letter-spacing:.04em;
+      text-transform:uppercase;color:var(--art-text-dim);opacity:.55}
+    #resHud{position:absolute!important;left:14px!important;bottom:70px!important;z-index:11!important;
+      padding:8px 12px;border-radius:10px;
+      background:linear-gradient(165deg,rgba(14,20,16,.88),rgba(6,10,10,.85));
+      border:1px solid rgba(120,160,120,.28);box-shadow:0 8px 20px rgba(0,0,0,.4);
+      font:600 12px/1.35 "Segoe UI",system-ui,sans-serif!important;color:#d8e8d0!important;text-shadow:none!important;
+      transform:scale(var(--ui-scale))!important}
+    #hint,#toast{position:absolute;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:10px;
+      background:linear-gradient(165deg,rgba(12,18,28,.9),rgba(4,8,14,.88));
+      border:1px solid rgba(138,160,192,.28);font-size:12px;font-weight:700;opacity:0;
+      box-shadow:0 10px 28px rgba(0,0,0,.45)}
+    #hint{top:calc(50% + 40px)}#toast{top:28%;color:var(--art-text);max-width:90vw;text-align:center}
+    /* GG_WN2 HUD declutter (real Grok product-experience review, this session): moved out of the
+     * center-of-screen stack (was stacking with #waveBanner + the loadout toast right under the
+     * top bar) to a small, low-priority hint near the bottom edge, out of the player's sightline
+     * during actual play. #tip lives inside #topStack (UI-03); keep a fallback absolute rule if
+     * ever detached. */
+    #tip{position:absolute;bottom:64px;top:auto;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(180,200,220,.4);letter-spacing:.04em}
+    /* T5 (owner FAIL 2026-08-23): "the fps should be in the upper corner under the XYZ in that
+     * dev harness... not reading like an integral hud stat... it looks more like ammo or hp
+     * than a fps ticker." This standalone tile read as a core combat stat (same corner-box
+     * chrome as #loc/#flashIcon). Its live text (fps/version/threat) is still written by
+     * entities-post-18-runtime-spine.js — untouched — but the tile itself is hidden; the same
+     * live `fps` number is now surfaced inside the always-on #harn12Xyz dev box (harness-panel.js,
+     * directly under the XYZ line) instead of as its own HUD element. */
+    #fps{display:none!important}
+    #loc{position:absolute;left:12px;top:48px;font-size:var(--hud-fs-context);font-weight:700;padding:6px 10px;border-radius:8px;
+      background:linear-gradient(165deg,rgba(12,18,28,.85),rgba(6,10,16,.8));
+      border:1px solid rgba(138,160,192,.2);color:var(--art-text-dim)}
+    #lootHint{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);font-size:13px;font-weight:800;
+      color:var(--art-moon);opacity:0;text-shadow:0 0 10px #000}
+    #flashIcon{position:absolute;left:12px;top:82px;font-size:10px;font-weight:700;padding:5px 10px;border-radius:8px;
+      background:rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.08);color:rgba(180,200,220,.55)}
+    #flashIcon.on{color:var(--art-lamp-bulb);border-color:rgba(255,220,120,.45);box-shadow:0 0 12px rgba(255,184,120,.2)}
+    #lvl{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(2,6,12,.9);pointer-events:auto}
+    #lvl.show{display:flex}
+    .ug{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+    @media(max-width:700px){.ug{grid-template-columns:1fr}}
+    .ub{text-align:left;padding:12px;border-radius:12px;cursor:pointer;color:inherit;border:1px solid rgba(100,160,220,.25);background:rgba(12,20,32,.75)}
+    .ub:hover{border-color:rgba(140,200,255,.6)}
+    .ub h3{margin:0 0 3px;font-size:13px;color:#9fd0ff}
+    .ub p{margin:0;font-size:11px;color:rgba(200,215,230,.75)}
+    .sum{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0;text-align:left}
+    .sb{padding:9px;border-radius:10px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.07)}
+    .sb small{display:block;color:rgba(140,180,220,.55);font-size:9px;text-transform:uppercase}
+    .sb strong{font-size:17px}
+    /* P1 Tab spine: compact game-menu surface — must FIT at 1920×945 with NO descendant scrollbar.
+       Prior NF2 rule (#prog .card max-height + overflow:auto) caused the owner-reported scroll bar.
+       Clipping via overflow:hidden while content still overflows is also a FAIL. Fit by density + columns. */
+    #prog{position:fixed;inset:0;z-index:42;display:none;align-items:center;justify-content:center;pointer-events:auto;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%,rgba(255,184,120,.06),transparent 55%),
+        radial-gradient(ellipse at 50% 18%,rgba(74,95,122,.32),transparent 62%),
+        linear-gradient(180deg,rgba(3,5,10,.94),rgba(8,14,22,.98) 42%,rgba(2,4,8,.99))}
+    #prog.show{display:flex}
+    /* Override generic .card max-height/overflow:auto — Tab menu must not scroll.
+       P28: game-UI frame via borders/corners/fills (pure CSS — not an imported asset pack).
+       Padding budget frozen at P1 values; chrome must not grow content height. */
+    #prog .card{width:min(1040px,calc(100vw - 20px));text-align:left;position:relative;
+      border:1px solid rgba(138,160,192,.42);
+      background:
+        linear-gradient(180deg,rgba(255,184,120,.055),transparent 36px),
+        linear-gradient(165deg,rgba(22,30,48,.995),rgba(8,14,22,.985) 55%,rgba(6,10,16,.99));
+      box-shadow:
+        0 28px 90px rgba(0,0,0,.78),
+        0 0 0 1px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.07),
+        inset 0 0 0 1px rgba(8,12,20,.75),
+        inset 0 -28px 48px rgba(0,0,0,.18);
+      padding:10px 12px 8px;max-height:none;overflow:visible;border-radius:10px}
+    #prog .card::before{content:"";position:absolute;left:10px;right:10px;top:0;height:2px;
+      background:linear-gradient(90deg,transparent,var(--art-lamp-warm),var(--art-moon),transparent);opacity:.9;pointer-events:none;z-index:2}
+    /* P28 corner brackets — absolute, zero layout height */
+    #prog .uiCorner{position:absolute;width:12px;height:12px;pointer-events:none;z-index:3;
+      border-color:rgba(255,184,120,.72);border-style:solid;border-width:0;opacity:.92}
+    #prog .uiCorner.tl{top:5px;left:5px;border-top-width:2px;border-left-width:2px}
+    #prog .uiCorner.tr{top:5px;right:5px;border-top-width:2px;border-right-width:2px}
+    #prog .uiCorner.bl{bottom:5px;left:5px;border-bottom-width:2px;border-left-width:2px}
+    #prog .uiCorner.br{bottom:5px;right:5px;border-bottom-width:2px;border-right-width:2px}
+    #prog .tag{color:rgba(180,200,220,.7);font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 2px;
+      font-weight:700}
+    #prog h1{margin:0;font-size:clamp(16px,2.2vw,20px);font-weight:900;letter-spacing:.04em;color:var(--art-moon);
+      text-shadow:0 0 18px rgba(138,160,192,.35),0 1px 0 rgba(0,0,0,.5);text-align:left;line-height:1.15}
+    .progHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px;
+      padding-bottom:6px;border-bottom:1px solid rgba(138,160,192,.18);
+      background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);
+      box-shadow:0 1px 0 rgba(0,0,0,.25)}
+    .progHeadMeta{text-align:right;min-width:0}
+    .progHeadMeta .progMeta{margin:0;font-size:11px;line-height:1.25}
+    /* P28 SP plate — badge + meta, same line height as prior plain text */
+    #progPoints{font-size:12px!important;color:#9dffb0!important;font-weight:800;line-height:1.25!important}
+    #progPoints .spBadge{display:inline-block;padding:1px 7px;border-radius:999px;margin-right:4px;
+      border:1px solid rgba(100,200,130,.45);background:rgba(40,90,55,.35);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08);letter-spacing:.04em;vertical-align:baseline}
+    #progPoints .spMeta{color:rgba(180,200,220,.72);font-weight:700;font-size:11px}
+    .progHint{opacity:.72}
+    .progFoot{margin-top:6px!important;padding-top:6px;border-top:1px solid rgba(138,160,192,.16);
+      justify-content:flex-start!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+    .progFoot .p{padding:6px 12px;font-size:12px;border-radius:8px}
+    /* LOADOUT-REDESIGN-01 (owner P0, 2026-08-29, RAW-035): NF2-T2's "single unified PDA page, no
+       multi-tab surface" is superseded -- Skills now has its own tab (#pane-talents) instead of
+       sharing a grid row with Bag (Grok MG-INTAKE's "overlap machine"). #progTabs is a real,
+       visible tab strip again; base styling here, active-state color/underline lives in the
+       wn14U1-scoped block (entities-post-12-hud-minimap.js). */
+    #progTabs{display:flex;gap:4px;margin:0 0 8px;flex:0 0 auto}
+    #progTabs button{
+      font:inherit;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+      padding:6px 14px;border-radius:6px 6px 0 0;cursor:pointer;
+      background:rgba(12,18,28,.5);color:rgba(200,214,230,.6);
+      border:1px solid rgba(138,160,192,.22);border-bottom:none;
+    }
+    #progTabs button.on{background:rgba(20,28,42,.9);color:#f4f0e6}
+    .progPane{display:block;min-height:0}
+    .progList{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    @media(max-width:700px){.progList{grid-template-columns:1fr}}
+    .progItem{text-align:left;padding:6px 8px;border-radius:7px;border:1px solid rgba(138,160,192,.26);
+      background:linear-gradient(165deg,rgba(14,20,32,.92),rgba(6,10,16,.9));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.04);cursor:pointer;color:inherit}
+    .progItem:hover{border-color:rgba(255,184,120,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(255,184,120,.08)}
+    .progItem h3{margin:0 0 1px;font-size:11px;color:var(--art-moon);line-height:1.2;letter-spacing:.02em}
+    .progItem p{margin:0;font-size:10px;color:var(--art-text-dim);line-height:1.25}
+    .progItem.locked{opacity:.45;cursor:not-allowed}
+    .progItem.equipped{border-color:rgba(157,255,176,.65);box-shadow:inset 0 0 0 1px rgba(157,255,176,.12)}
+    .progMeta{font-size:10px;color:var(--art-text-dim);margin:0 0 4px;line-height:1.3}
+    /* Two-column game menu body — left carry, right weapons/craft/skills */
+    #invUnified{display:grid;grid-template-columns:1.15fr 1fr;gap:8px 12px;align-items:start}
+    .invCol{display:flex;flex-direction:column;gap:6px;min-width:0}
+    /* P28 section plates: left rail + fill only — no vertical padding (height budget frozen) */
+    .invSection{margin:0;position:relative;border-radius:6px;
+      background:linear-gradient(165deg,rgba(12,18,28,.28),rgba(6,10,16,.12));
+      box-shadow:inset 0 0 0 1px rgba(138,160,192,.09)}
+    .invSection h2{margin:0 0 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+      color:rgba(200,214,230,.88);font-weight:800;line-height:1.2;
+      border-left:2px solid rgba(255,184,120,.65);padding-left:6px;
+      text-shadow:0 0 10px rgba(138,160,192,.15)}
+    .invWeightBar{height:7px;border-radius:999px;background:rgba(255,255,255,.08);
+      border:1px solid rgba(138,160,192,.28);overflow:hidden;margin:2px 0 2px;
+      box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+    .invWeightBar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#5a9ad8,#9dffb0);
+      transition:width .12s linear;box-shadow:0 0 6px rgba(100,200,160,.25)}
+    .invWeightBar.heavy>i{background:linear-gradient(90deg,#d88a3a,#ff6a4a);box-shadow:0 0 6px rgba(255,100,60,.3)}
+    .invSlotGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+    @media(max-width:720px){
+      #invUnified{grid-template-columns:1fr}
+      .invSlotGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    }
+    @media(max-width:520px){.invSlotGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* P28 inventory cells: game slot bevel (same min-height/padding as P1) */
+    .invSlot{min-height:42px;border-radius:6px;border:1px dashed rgba(138,160,192,.3);
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%),
+        rgba(6,10,16,.78);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.04),inset 0 -1px 0 rgba(0,0,0,.25);
+      padding:4px 5px;display:flex;flex-direction:column;justify-content:center}
+    .invSlot.filled{border-style:solid;border-color:rgba(138,160,192,.42);
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.05),transparent 42%),
+        linear-gradient(165deg,rgba(16,24,38,.95),rgba(8,12,20,.92))}
+    .invSlot.empty{opacity:.72}
+    .invSlot .slotTag{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:rgba(138,160,192,.58);margin-bottom:0;line-height:1.15}
+    .invSlot .slotName{font-size:11px;font-weight:800;color:var(--art-moon);line-height:1.15}
+    .invSlot .slotMeta{font-size:9px;color:var(--art-text-dim);margin-top:0;line-height:1.15}
+    .invSlot.active{box-shadow:0 0 0 1px rgba(157,255,176,.6),inset 0 0 10px rgba(100,200,130,.08)}
+    .invSlot button.slotEquip{margin-top:3px;font-size:9px;padding:2px 6px;border-radius:5px;
+      border:1px solid rgba(255,184,120,.4);background:rgba(255,160,80,.1);color:var(--art-lamp-bulb);cursor:pointer}
+    /* P6 depth: drawn SVG object glyphs in the EXISTING 26×26 tile (no row growth — P1 spine).
+     * Inline SVG uses currentColor; tone-* keeps category colour coding. Original in-repo art. */
+    .invSlot.filled{flex-direction:row;align-items:center;gap:5px;flex-wrap:wrap}
+    .invSlot .slotBody{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+    .invSlot .slotActions{width:100%;margin-top:2px}
+    .itemIcon{width:26px;height:26px;flex-shrink:0;border-radius:6px;display:inline-flex;align-items:center;
+      justify-content:center;position:relative;overflow:hidden;box-sizing:border-box;
+      border:1px solid rgba(138,160,192,.4);background:linear-gradient(160deg,rgba(28,38,54,.98),rgba(8,12,18,.98));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 3px rgba(0,0,0,.35);
+      color:var(--art-moon)}
+    .itemIcon>svg.itemIconSvg{width:16px;height:16px;display:block;flex-shrink:0;
+      overflow:visible;pointer-events:none;filter:drop-shadow(0 0 2px rgba(0,0,0,.35))}
+    .itemIcon::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 45%)}
+    .itemIcon.tone-weapon{border-color:rgba(255,184,120,.5);background:linear-gradient(160deg,rgba(48,32,18,.98),rgba(14,10,8,.98));color:#ffd0a0}
+    .itemIcon.tone-ammo{border-color:rgba(230,200,90,.45);background:linear-gradient(160deg,rgba(42,36,14,.98),rgba(12,10,6,.98));color:#f0d878}
+    .itemIcon.tone-resource{border-color:rgba(120,170,210,.45);background:linear-gradient(160deg,rgba(18,30,44,.98),rgba(8,12,18,.98));color:#9ec8f0}
+    .itemIcon.tone-med{border-color:rgba(120,220,150,.5);background:linear-gradient(160deg,rgba(14,36,24,.98),rgba(6,14,10,.98));color:#9dffb0}
+    .itemIcon.tone-throw{border-color:rgba(220,90,70,.5);background:linear-gradient(160deg,rgba(44,16,12,.98),rgba(14,8,6,.98));color:#ff8a70}
+    .itemIcon.tone-consumable{border-color:rgba(160,140,220,.45);background:linear-gradient(160deg,rgba(28,22,44,.98),rgba(10,8,16,.98));color:#c8b8ff}
+    .itemIcon.tone-item{border-color:rgba(138,160,192,.35);color:var(--art-moon)}
+    .lootRow .itemIcon,.storageRow .itemIcon{width:28px;height:28px}
+    .lootRow .itemIcon>svg.itemIconSvg,.storageRow .itemIcon>svg.itemIconSvg{width:17px;height:17px}
+    /* P14: storage panel reads as a named container (RE-style), not anonymous stash text */
+    #storageSection{border:1px solid rgba(157,255,176,.28);border-radius:7px;padding:6px 7px 5px;
+      background:linear-gradient(165deg,rgba(12,28,20,.6),rgba(8,14,18,.75));
+      box-shadow:inset 0 1px 0 rgba(157,255,176,.08)}
+    #storageSection h2{color:rgba(157,255,176,.92)!important;border-left-color:rgba(157,255,176,.7)!important}
+    #storageSection .storageWhere{font-size:10px;color:#9dffb0;font-weight:700;margin:0 0 2px;line-height:1.2}
+    #storageSection .storagePlace{font-size:9px;color:var(--art-text-dim);margin:0 0 4px;line-height:1.25}
+    #storageSection .storageEmpty{font-size:10px;color:rgba(138,160,192,.7);padding:4px 2px;font-style:italic}
+    .storageRow{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;margin-bottom:3px;
+      padding:4px 6px;border-radius:6px;border:1px solid rgba(138,160,192,.26);
+      background:linear-gradient(165deg,rgba(10,18,16,.9),rgba(6,12,14,.88));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+    .storageRow button{font-size:10px;padding:4px 8px;border-radius:6px;border:1px solid rgba(157,255,176,.4);
+      background:rgba(80,180,100,.12);color:#9dffb0;cursor:pointer;font-weight:700;white-space:nowrap}
+    .slotAct.store{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+    /* P2: craft rows only render when #craftSection is shown (near workbench). Keep dense. */
+    #craftSection[hidden],#craftSection[style*="display: none"],#craftSection[style*="display:none"]{display:none!important}
+    .craftRow{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin-bottom:3px;
+      padding:4px 6px;border-radius:6px;border:1px solid rgba(138,160,192,.24);
+      background:linear-gradient(165deg,rgba(14,20,32,.9),rgba(6,10,16,.88));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+    .craftRow.blocked{opacity:.55}
+    .craftRow button{font-size:10px;padding:4px 8px;border-radius:6px;border:1px solid rgba(157,255,176,.4);
+      background:rgba(80,180,100,.12);color:#9dffb0;cursor:pointer;font-weight:700;white-space:nowrap}
+    .craftRow button:disabled{opacity:.45;cursor:not-allowed;border-color:rgba(138,160,192,.25);color:var(--art-text-dim)}
+    .craftRow .slotName{font-size:11px!important}
+    .craftRow .slotMeta{font-size:9px;margin-top:0}
+    .slotActions{display:flex;gap:3px;margin-top:2px;flex-wrap:wrap}
+    .slotAct{font-size:9px;padding:2px 6px;border-radius:5px;border:1px solid rgba(255,184,120,.4);
+      background:rgba(255,160,80,.1);color:var(--art-lamp-bulb);cursor:pointer;font-weight:700}
+    .slotAct.store{border-color:rgba(157,255,176,.45);background:rgba(80,180,100,.12);color:#9dffb0}
+    .slotAct:hover{filter:brightness(1.12)}
+    #storageSection .craftRow{margin-top:3px}
+    /* Compact weapon equip list */
+    #weaponPane{display:flex;flex-direction:column;gap:3px}
+    #weaponPane .progItem{padding:5px 7px;margin:0!important;border-radius:6px}
+    #weaponPane .progItem h3{font-size:11px}
+    #weaponPane .progItem p{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    /* P13 + P28: skill chips icon-led; branch columns as framed talent plates (height-safe, no pad growth) */
+    #treeRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+    #treeRow .branchCol{min-width:0;display:flex;flex-direction:column;gap:3px;border-radius:6px;
+      background:linear-gradient(180deg,rgba(18,24,36,.45),rgba(6,10,16,.2));
+      box-shadow:inset 0 0 0 1px rgba(138,160,192,.14),inset 0 1px 0 rgba(255,255,255,.04)}
+    #treeRow .branchHead{font-size:9px;font-weight:800;color:var(--art-lamp-bulb);margin:0 0 2px;letter-spacing:.1em;
+      text-transform:uppercase;padding:0 4px;
+      background:linear-gradient(90deg,rgba(255,184,120,.14),transparent 72%);
+      border-bottom:1px solid rgba(255,184,120,.16)}
+    #treeRow .progItem.skillChip{padding:4px 5px;border-radius:5px;display:flex;align-items:center;gap:5px;text-align:left;
+      border-color:rgba(138,160,192,.22)}
+    #treeRow .progItem.skillChip .skillBody{min-width:0;flex:1}
+    #treeRow .progItem.skillChip h3{font-size:10px;margin:0;line-height:1.15}
+    /* NF3 integrator repair (G-TAB clipping). line-clamp:1 truncated these 8px skill descriptions to
+       one line while the text needed two -- measured clientH 9 vs scrollH 18 on four chips -- so the
+       probe recorded content_clipped_by_hidden_overflow=4. Per contract 2.9 #3 clipping is NOT
+       fitting, and half a skill description is an owner-visible defect. Clamped to 2 lines, which the
+       Tab card has room for.
+       INTEGRATOR MERGE NOTE: lane1c-chrome branched before this repair and still carried clamp:1, while
+       also adding the four chrome rules below. Keeping either side alone would have silently reverted
+       the other -- either re-clipping the skill text, or dropping P28's chrome. Both are kept. */
+    #treeRow .progItem.skillChip p{font-size:8px;line-height:1.15;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    #treeRow .progItem.skillChip:not(.locked):hover{border-color:rgba(255,184,120,.55)}
+    #treeRow .progItem.skillChip.ranked{border-color:rgba(157,255,176,.4);box-shadow:inset 0 0 0 1px rgba(100,200,130,.08)}
+    #treeRow .branchCol.branch-survivor .branchHead{color:#9dffb0;background:linear-gradient(90deg,rgba(100,200,130,.14),transparent 72%);border-bottom-color:rgba(120,220,150,.22)}
+    #treeRow .branchCol.branch-gunner .branchHead{color:#ffd0a0;background:linear-gradient(90deg,rgba(255,184,120,.14),transparent 72%);border-bottom-color:rgba(255,184,120,.22)}
+    #treeRow .branchCol.branch-scavenger .branchHead{color:#9ec8f0;background:linear-gradient(90deg,rgba(120,170,210,.14),transparent 72%);border-bottom-color:rgba(120,170,210,.22)}
+    .skillIcon{width:22px;height:22px;flex-shrink:0;border-radius:5px;display:inline-flex;align-items:center;
+      justify-content:center;position:relative;overflow:hidden;box-sizing:border-box;
+      border:1px solid rgba(138,160,192,.4);background:linear-gradient(160deg,rgba(28,38,54,.98),rgba(8,12,18,.98));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+    .skillIcon>i{font-style:normal;font-size:11px;font-weight:900;line-height:1;color:var(--art-moon);user-select:none}
+    .skillIcon.branch-survivor{border-color:rgba(120,220,150,.5);background:linear-gradient(160deg,rgba(14,36,24,.98),rgba(6,14,10,.98))}
+    .skillIcon.branch-survivor>i{color:#9dffb0}
+    .skillIcon.branch-gunner{border-color:rgba(255,184,120,.5);background:linear-gradient(160deg,rgba(48,32,18,.98),rgba(14,10,8,.98))}
+    .skillIcon.branch-gunner>i{color:#ffd0a0}
+    .skillIcon.branch-scavenger{border-color:rgba(120,170,210,.5);background:linear-gradient(160deg,rgba(18,30,44,.98),rgba(8,12,18,.98))}
+    .skillIcon.branch-scavenger>i{color:#9ec8f0}
+    /* per-skill glyph accents (readable, distinct) */
+    .skillIcon[data-skill="dress"]>i,.skillIcon[data-skill="wind"]>i{font-size:12px}
+    .skillIcon[data-skill="speedl"]>i{font-size:13px}
+    .skillIcon[data-skill="ear"]>i{font-size:12px}
+    /* P28 skills section plate accent */
+    #skillsSection h2{border-left-color:rgba(138,200,255,.7)}
+    /* NF2-T5 search-loot menu */
+    #lootMenu{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;
+      background:rgba(3,5,10,.62);pointer-events:auto}
+    #lootMenu.show{display:flex}
+    #lootMenu .card{width:min(420px,92vw);max-height:80vh;overflow:auto;text-align:left;padding:18px}
+    #lootMenu h2{margin:0 0 6px;font-size:18px;color:var(--art-moon)}
+    /* P6: icon | label | actions */
+    #lootMenu .lootRow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;
+      padding:10px;margin-bottom:6px;border-radius:10px;border:1px solid rgba(138,160,192,.22);
+      background:rgba(8,14,22,.85)}
+    #lootMenu .lootActs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+    #lootMenu button{font-size:11px;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;
+      border:1px solid rgba(138,160,192,.35);background:rgba(20,30,44,.9);color:var(--art-moon)}
+    #lootMenu button.take{border-color:rgba(157,255,176,.45);color:#9dffb0}
+    #lootMenu button.split{border-color:rgba(255,184,120,.4);color:var(--art-lamp-bulb)}
+    /* #treeRow layout owned by P1 compact Tab rules above — do not reintroduce flex stack here */
+    #searchBar{position:absolute;left:50%;bottom:148px;transform:translateX(-50%);width:min(220px,50vw);height:6px;border-radius:999px;background:rgba(255,255,255,.12);opacity:0;overflow:hidden;border:1px solid rgba(120,180,255,.25)}
+    #searchBarF{height:100%;width:0%;background:linear-gradient(90deg,#5a9ad8,#c8e4ff);transition:width .05s linear}
+    #ptPill{display:none;border-color:rgba(100,200,130,.45);color:#9dffb0}
+    #apPill{display:none;border-color:rgba(255,184,120,.45);color:var(--art-lamp-bulb)}
+    #deadEng{margin:10px 0 4px;font-size:13px;font-weight:700;color:#c8e0ff;text-align:left;line-height:1.35}
+    #deadMeta{margin:0 0 8px;font-size:11px;color:rgba(180,210,240,.7);text-align:left;display:none}
+    #cross.ads .h{width:10px;left:3px;opacity:.55}#cross.ads .v{height:10px;top:3px;opacity:.55}
+    #hit.blood{color:#ff6a4a;font-size:18px;text-shadow:0 0 12px #a02010}
+    #searchBar{bottom:auto!important;top:calc(50% + 28px)!important;left:50%;transform:translateX(-50%);width:min(180px,40vw)}
+    #lootHint{bottom:auto;top:calc(50% + 42px);font-size:13px}
+    #vitals .row:nth-child(2){display:none!important}
+    #muts,#stats{display:none!important}
+    #threatPill{display:none}
+    #devWatermark{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:50;pointer-events:none;
+      font:bold 14px/1.2 Consolas,monospace;letter-spacing:.2em;color:rgba(200,60,60,.82);display:none;
+      text-shadow:0 0 8px #000;background:rgba(40,0,0,.45);padding:4px 12px;border-radius:6px;border:1px solid rgba(154,28,28,.55)}
+    #devWatermark.on{display:block}
+    #devLab{position:fixed;inset:0;z-index:48;display:none;align-items:flex-start;justify-content:flex-end;
+      padding:48px 12px 12px;background:rgba(3,5,10,.55);pointer-events:auto}
+    #devLab.show{display:flex}
+    #devLab .card{width:min(360px,92vw);max-height:88vh;overflow:auto;text-align:left;padding:16px;
+      border-color:rgba(154,28,28,.4);background:linear-gradient(165deg,rgba(28,12,14,.97),rgba(10,8,12,.98));
+      box-shadow:0 24px 70px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,80,80,.06)}
+    #devLab h2{margin:0 0 8px;font-size:16px;letter-spacing:.12em;color:#e07070}
+    #devLab .rowbtns{justify-content:flex-start}
+    #devLab button{font-size:11px;margin:2px}
+    #devLab .progMeta{color:rgba(220,180,180,.7)}
+    /* HARN-10: category tabs + GREEN active toggles (override amber button.g.on) · one-shot .flash */
+    #devLabTabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 6px;flex:0 0 auto}
+    #devLabTabs button{border:1px solid rgba(154,80,80,.4);border-radius:999px;padding:4px 10px;margin:0;
+      background:rgba(40,12,14,.55);color:rgba(230,200,200,.85);font-weight:800;cursor:pointer;font-size:10px;
+      letter-spacing:.06em;text-transform:uppercase}
+    #devLabTabs button:hover{border-color:rgba(200,100,100,.55)}
+    #devLabTabs button.on{border-color:rgba(70,210,120,.7);background:rgba(30,140,70,.28);color:#9dffb0;
+      box-shadow:0 0 10px rgba(60,200,100,.18)}
+    #devLab .dev-lab-pane{display:none;flex-wrap:wrap;gap:2px;align-content:flex-start;
+      max-height:min(36vh,320px);overflow:auto;flex:0 1 auto;min-height:48px}
+    #devLab .dev-lab-pane.on{display:flex}
+    #devLab button.g.on{border-color:rgba(70,210,120,.75)!important;background:rgba(30,140,70,.3)!important;
+      color:#9dffb0!important;box-shadow:0 0 12px rgba(60,200,100,.22)}
+    #devLab button.g.flash{border-color:rgba(70,210,120,.6)!important;background:rgba(30,140,70,.22)!important;
+      color:#b8ffc8!important;box-shadow:0 0 10px rgba(60,200,100,.15)}
+    /* PERF-02 UI: care-package pick strip + immediate call-in cue */
+    #pkgPick{position:absolute;left:50%;top:34%;transform:translateX(-50%);display:none;z-index:12;
+      flex-wrap:wrap;justify-content:center;gap:8px;max-width:min(480px,92vw);pointer-events:auto}
+    #pkgPick.show{display:flex}
+    #pkgPick button{border:1px solid rgba(255,184,120,.4);border-radius:10px;padding:10px 14px;margin:0;
+      background:rgba(20,16,10,.88);color:var(--art-lamp-bulb);font-weight:800;cursor:pointer;font-size:12px;
+      box-shadow:0 10px 24px rgba(0,0,0,.45)}
+    #pkgPick button:hover{filter:brightness(1.08);border-color:rgba(255,200,140,.65)}
+    #pkgPick button.on{border-color:rgba(70,210,120,.7);background:rgba(30,140,70,.28);color:#9dffb0}
+    #pkgHint.callin{color:#9dffb0;text-shadow:0 0 14px rgba(80,220,120,.45),0 0 10px #000}
+    #distMapWrap{margin-top:10px;display:none}
+    #distMapWrap.on{display:block}
+    #distMap{width:100%;height:auto;max-height:min(56vh,420px);border-radius:10px;border:1px solid rgba(100,150,210,.35);background:#0a1018;display:block}
+    /* P5: M opens district map overlay (reuses #distMap / drawDistrictMap). Not a Tab pane. */
+    #mapOverlay{position:fixed;inset:0;z-index:43;display:none;align-items:center;justify-content:center;pointer-events:auto;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 10%,rgba(74,95,122,.28),transparent 60%),
+        linear-gradient(180deg,rgba(3,5,10,.92),rgba(8,14,22,.97))}
+    #mapOverlay.show{display:flex}
+    #mapOverlay .map-card{width:min(720px,calc(100vw - 24px));text-align:left;padding:14px 16px 12px;
+      max-height:none;overflow:visible}
+    #mapOverlay .map-card h1{margin:0 0 8px;font-size:clamp(18px,2.4vw,22px);text-align:left}
+    #mapOverlay .mapHint{margin:6px 0 0;font-size:11px;color:var(--art-text-dim)}
+    #mapOverlay .rowbtns{margin-top:10px;justify-content:flex-start}
+    /* .branchCol / #treeRow: P1 compact Tab rules above own these — avoid re-stacking skill column */
+    #pkgHint{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:12px;font-weight:800;
+      color:#ffe0a0;opacity:0;text-shadow:0 0 10px #000;pointer-events:none}
+    #smokeList{text-align:left;font-size:11px;line-height:1.45;max-height:140px;overflow:auto;margin:8px 0;padding:10px;
+      background:rgba(0,0,0,.4);border-radius:10px;border:1px solid rgba(138,160,192,.12);color:var(--art-text-dim)}
+    #pause .title-actions{max-width:340px}
+    #dead .card{border-color:rgba(154,28,28,.35)}
+  </style>
+<link rel="stylesheet" href="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/ui/match.css"><style>
+#eStrike,#eTrail{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;background:#131a20e8;color:#ffe6c6;padding:5px 11px;font:700 clamp(12px,1vw,15px)/1.3 system-ui;z-index:9;border-radius:3px}
+#eTrail{top:7.5%;font-size:12px;color:#f8d397;border-left:2px solid #d3a867;max-width:42vw}
+#prog #s94inv .eLocation{display:flex;gap:9px;align-items:center;border-bottom:1px solid #405061;padding:5px 0;color:#e1e7ea;line-height:1.35}
+#prog #s94inv .eLocation button{flex:0 0 55px;color:#ffd58b;border-color:#956f39;min-height:26px}
+#prog #s94inv .eLocation button[aria-pressed=true]{background:#e6ba75;color:#19140e;text-shadow:none}
+#prog #s94inv .s94Container button[data-s94-take-all]{min-width:105px;min-height:30px;background:#dfb879;color:#1a1610;text-shadow:none;letter-spacing:.04em}
+#prog #s94inv .s94Container button[data-s94-take-all]:disabled{background:#354251;color:#afbccb}
+#prog #s94inv .s94Container .s94Hint{white-space:normal;line-height:1.25}
+#prog #s94inv.is-container .s94Inspect dl{grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline}
+#prog #s94inv.is-container .s94Inspect dd{white-space:normal;overflow-wrap:anywhere}
+#prog #s94inv .s94Container button[data-s94-take-all]:enabled{color:#ffe3ab!important;background:linear-gradient(#584126,#342615)!important;border-color:#b48a4c!important}
+#prog #s94inv .s94Container button[data-s94-take-all]:hover:enabled{border-color:#ffe0a6!important}
+#eStrike{top:29%;border-bottom:2px solid #f67556;color:#ffcebf}
+#eLastHits{font-size:13px;color:#ffb399;font-weight:700}
+body:has(#dead:not(.hide)) :is(#eReceipt,#ptPill,#eTrail,#eStrike){display:none!important}
+#eReceipt{position:absolute;pointer-events:none;left:2vw;top:33%;max-width:min(370px,34vw);
+padding:11px 15px;background:linear-gradient(100deg,#101b20f5,#0e161cdc);border-left:3px solid #d9b471;
+color:#f5f2e9;font:600 clamp(13px,1.1vw,16px)/1.38 system-ui,sans-serif;text-shadow:0 1px 2px #000;
+box-shadow:0 5px 20px #0003;overflow-wrap:anywhere;z-index:8}
+#eReceipt strong{display:block;letter-spacing:.09em;text-transform:uppercase;font-size:.84em;color:#efc687}
+#eReceipt div{margin-top:4px}
+@media(max-height:640px){#eReceipt{top:22%;font-size:12px;padding:6px 9px}}
+
+/* After Hours e1: loading page */
+#astra-entry.ahE1l h1{font:400 clamp(27px,5vw,60px)/1.12 Stencil,'Stencil Std','Bahnschrift Condensed',Bahnschrift,Impact,'Arial Narrow',sans-serif;letter-spacing:.16em;color:#e6dcc6;text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.8);padding-left:16px;border-left:5px solid #c98f45}
+#astra-entry.ahE1l #astra-status{font-family:'Bahnschrift SemiCondensed',Bahnschrift,'Segoe UI Semibold','Arial Narrow',sans-serif;letter-spacing:.06em;color:#c9d1d8;margin:14px 0 10px}
+#astra-entry.ahE1l #astra-step{display:block!important;position:relative;width:min(440px,70vw);height:5px;margin:0 0 16px;overflow:hidden;background:rgba(230,220,198,.16);font-size:0;color:transparent}
+#astra-entry.ahE1l #astra-step::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#a87a3e,#e8b774);transform-origin:0 50%;transform:scaleX(0)}
+#astra-entry.ahE1l.ahE1a #astra-step::after{animation:ahE1LoadA var(--ahE1T,14s) cubic-bezier(.2,.55,.35,1) forwards}
+#astra-entry.ahE1l.ahE1b #astra-step::after{animation:ahE1LoadB var(--ahE1T,14s) cubic-bezier(.2,.55,.35,1) forwards}
+#astra-entry.ahE1l.ahE1r #astra-step::after{transform:scaleX(1)}
+#astra-entry.ahE1l.ahE1f #astra-step{visibility:hidden}
+/* longer than expected: a light runs along the bar and a clock runs in the line. Both are transforms, so they go on while the page itself is busy for minutes */
+#ahE1Say{position:relative;display:flow-root}
+#ahE1Late{position:absolute;left:0;top:14px;margin:0!important;white-space:nowrap;opacity:0;color:#e6dcc6}
+#ahE1Late span{display:inline-block;height:1.3em;line-height:1.3em;vertical-align:bottom;overflow:hidden;font-variant-numeric:tabular-nums}
+#ahE1Late i{display:block;font-style:normal;white-space:pre;will-change:transform}
+#astra-entry.ahE1l:is(.ahE1a,.ahE1b) #ahE1Late{animation:ahE1Show .01s linear var(--ahE1T,14s) forwards}
+#astra-entry.ahE1l:is(.ahE1a,.ahE1b) #astra-status{animation:ahE1Hide .01s linear var(--ahE1T,14s) forwards}
+#astra-entry.ahE1l:is(.ahE1a,.ahE1b) #ahE1Late i{animation:ahE1Reel 10s steps(10) var(--ahE1D,0s) infinite}
+#astra-entry.ahE1l:is(.ahE1a,.ahE1b) #ahE1Late .t i{animation-duration:60s;animation-timing-function:steps(6)}
+#astra-entry.ahE1l:is(.ahE1a,.ahE1b) #ahE1Late .m i{animation-duration:600s}
+#astra-entry.ahE1l #astra-step::before{content:"";position:absolute;z-index:1;left:0;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,#fff3d6,transparent);transform:translateX(-101%)}
+#astra-entry.ahE1l:is(.ahE1a,.ahE1b) #astra-step::before{animation:ahE1Run 1.7s linear var(--ahE1T,14s) infinite}
+@keyframes ahE1Show{to{opacity:1}}@keyframes ahE1Hide{to{opacity:0}}@keyframes ahE1Reel{to{transform:translateY(-100%)}}@keyframes ahE1Run{to{transform:translateX(440%)}}
+#astra-entry.ahE1l #astra-actions{min-height:50px}
+#astra-entry.ahE1l #astra-tip:has(span:empty){visibility:hidden}
+html:has(#astra-entry.ahE1l:not([hidden])) :is(#s91Prog,#s91ProgTxt){display:none!important}
+/* the skills page fits its window (it was centred taller than the screen, so its heading and tabs were cut off), the big map uses the room there is */
+html body #prog#prog[data-s94skills]{align-items:safe center!important}
+html body #prog#prog[data-s94skills]>.card.uiProgCard{height:auto!important;min-height:0!important;margin:auto!important}
+#mapOverlay#mapOverlay .map-card{width:min(900px,calc(100vw - 24px))}
+#mapOverlay#mapOverlay #distMap{max-height:min(46vh,520px);object-fit:contain}
+/* pause: the technical line goes small to the foot of the card */
+#pause#pause .card{position:relative}
+#pause#pause .card>.title-tagline:not(#s4D2Slow){position:absolute;left:14px;bottom:14px;width:min(36%,340px);margin:0;font-size:11px;line-height:1.4;letter-spacing:.02em;color:#7d8993}
+@media(max-width:900px){#pause#pause .card>.title-tagline:not(#s4D2Slow){position:static;width:auto}}
+@keyframes ahE1LoadA{to{transform:scaleX(.97)}}@keyframes ahE1LoadB{to{transform:scaleX(.97)}}
+</style></head>
+<body>
+<script>const selectedPlate=new URLSearchParams(location.search).get('map')
+if(['district','mall','prison','icy-brook','highrise'].includes(selectedPlate))
+ document.documentElement.style.setProperty('--location','url("/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/stills/'+(selectedPlate==='highrise'?'high-rise':selectedPlate)+'-entry.jpg")')</script>
+<script>if(window.__dsC3BagReady!==false)(function(){
+ /* Chrome builds a shader of its own for every new KIND of page paint; on a slow driver page and game stand still 0.6 to 6 s for each (found by studio c2 for the death; measured
+    for the bag in lab/ds-c3/bag.mjs: 17.5 of the 30 s stop at the first storage place, 2.5 s at the craft list, 0.6 s at the first tile under the mouse).
+    The bag, a storage place and the craft list in small, with their real styles, are painted once on the loading page while the engine is still being read and the
+    graphics card is idle. Nobody sees it (2 % of the light, then taken out). The kinds: lab/ds-c3/want.txt, check: lab/ds-c3/bench.mjs. */
+ var e=document.createElement('div'),n=0
+ var gv=document.createElement('canvas');gv.width=gv.height=128;var gx=gv.getContext('2d',{willReadFrequently:true});for(var i=0;i<900;i++){gx.fillStyle='rgba(190,200,205,'+(i%7)/60+')';gx.fillRect(i*37%128,i*53%128,2,1)}var grain='url('+gv.toDataURL()+')'
+ var cv=document.createElement('canvas');cv.width=cv.height=128;var x=cv.getContext('2d',{willReadFrequently:true});x.fillStyle='#7a5a30';x.fillRect(20,50,90,30);x.fillStyle='#ccd';x.beginPath();x.arc(64,64,30,0,7);x.fill();var png=cv.toDataURL()
+ var img='<img alt="" src="'+png+'" style="display:block;width:100%;height:100%;object-fit:contain">'
+ function box(css,inner){return '<div style="'+css+'">'+(inner||'')+'</div>'}
+ function screw(p){return 'radial-gradient(circle at '+p+',#5a6572 0,#2b333d 1.6px,#06080b 2.6px,rgba(0,0,0,0) 3.4px)'}
+ var W='position:relative;box-sizing:border-box;',cell=W+'width:92px;height:80px;overflow:hidden;border:1px solid;border-color:#4a5a6c #323f4d #202a35 #323f4d;border-radius:4px;background:'+grain+',radial-gradient(70% 58% at 50% 42%,rgba(140,160,182,.16),transparent 78%),linear-gradient(175deg,#222b36 0%,#161d26 62%,#11171e 100%);background-size:128px 128px,auto,auto;'
+  +'box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.04),inset 0 -1px 0 rgba(0,0,0,.6),inset 0 0 0 2px rgba(6,9,12,.6),inset 0 -14px 18px rgba(0,0,0,.4),0 3px 5px rgba(0,0,0,.55);'
+ var name='<span style="position:absolute;left:2px;right:2px;bottom:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;background:linear-gradient(180deg,rgba(5,8,11,.35),rgba(5,8,11,.7));color:#c9d2db;font:700 11px Bahnschrift,sans-serif">Bandage ×2</span><em style="position:absolute;right:4px;top:2px;font:900 12px sans-serif;color:#f6dd9a;background:rgba(5,8,11,.55);border-radius:2px;text-shadow:0 1px 2px #000">24</em>'
+ var icon='<svg viewBox="0 0 24 24" style="position:absolute;left:-3px;top:2px;width:64px;height:56px;fill:#8496aa;stroke:#0b0f14;stroke-width:1"><path d="M4 3L20 5L18 20L6 21Z"/><path d="M2 9Q12 1 22 9L19 14Q12 7 5 14Z"/></svg>'
+ var bar=box('position:absolute;left:4px;top:4px;width:22px;height:3px;background:rgba(90,160,100,.8)')
+ var tile=box(cell,img+name+bar),cells=tile+box(cell+'filter:brightness(1.12);border-color:#b98a4e;',img+name)+box(cell+'border-style:dashed;',img+name+bar)+box(cell+'border-color:#f5bd45;box-shadow:0 0 0 1px #ffc24a,0 0 10px rgba(240,180,41,.28),inset 0 0 16px rgba(240,180,41,.18);',img+name)
+  +box(W+'width:92px;height:80px;border:1px solid #253040;border-radius:4px;background:'+grain+',linear-gradient(180deg,#0a0e13,#0e131a);box-shadow:inset 0 4px 10px rgba(0,0,0,.78)')
+  +box(W+'width:60px;height:54px;border:1px dashed #44546a;border-radius:4px;background:#121923;overflow:hidden;color:#8496aa;font:9px sans-serif','+ Head'+icon)
+  +box(W+'width:60px;height:26px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);border:1px solid #3a4756;background:linear-gradient(180deg,#25303c,#18202a);color:#cfd8e1;font:700 11px sans-serif','Fit')
+  +box(W+'width:60px;height:26px;border:1px dashed #9a4f45;border-radius:3px;background:repeating-linear-gradient(135deg,rgba(154,79,69,.2) 0 8px,transparent 8px 16px)','Drop')
+ var back='background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(255,184,120,.06),transparent 55%),radial-gradient(ellipse at 50% 18%,rgba(74,95,122,.32),transparent 62%),linear-gradient(180deg,rgba(3,5,10,.94),rgba(8,14,22,.98) 42%,rgba(2,4,8,.99));'
+ function panel(css,inner){return box(W+css+'padding:7px 9px;border:1px solid #344353;border-radius:3px;background:'+[screw('8px 8px'),screw('calc(100% - 8px) 8px'),screw('8px calc(100% - 8px)'),screw('calc(100% - 8px) calc(100% - 8px)'),grain,'linear-gradient(180deg,rgba(255,255,255,.04),transparent 46px)','linear-gradient(172deg,#19212b 0%,#131a22 55%,#10151c 100%)'].join()
+  +';background-size:auto,auto,auto,auto,128px 128px,auto,auto;box-shadow:0 0 0 1px #030507,inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 3px rgba(5,8,11,.35),inset 0 0 42px rgba(0,0,0,.5),0 12px 26px rgba(0,0,0,.55)',inner)}
+ var flex='display:flex;flex-wrap:wrap;gap:6px;'
+ var view=box(W+'width:200px;height:230px;overflow:hidden;border:1px solid #1f2833;border-radius:4px;background:radial-gradient(40% 6% at 50% 91%,rgba(0,0,0,.8),transparent 100%),radial-gradient(48% 38% at 24% 14%,rgba(160,184,212,.2),transparent 100%),radial-gradient(60% 52% at 50% 38%,rgba(70,90,112,.42),transparent 100%),'+grain+',linear-gradient(180deg,#121921 0 80%,#0a0e13 100%);box-shadow:inset 0 0 40px rgba(0,0,0,.7)')
+ var figure=box('position:absolute;left:8px;top:45%;width:200px;height:260px;overflow:hidden;border-radius:8px;border:1px solid rgba(120,132,150,.28);background:radial-gradient(at 50% 30%,#46536a 0%,#27303d 46%,#161b24 78%,#0f1319 100%)',box('position:absolute;inset:0;will-change:transform;background:radial-gradient(at 50% 30%,#46536a 0%,#27303d 46%,#161b24 78%,#0f1319 100%)')+'<b style="position:absolute;left:8px;bottom:8px;font:600 11px sans-serif;color:#cbd6e2;text-shadow:0 1px 4px #000">Drag to rotate</b>')
+ var menu=box('position:absolute;left:500px;top:300px;width:180px;height:70px;border:1px solid #6a7d94;border-radius:4px;background:linear-gradient(180deg,#273341,#131a23);box-shadow:0 14px 34px rgba(0,0,0,.75);color:#f0d18a;font:700 11px sans-serif','Bandage')+box('position:absolute;left:300px;top:420px;width:300px;height:60px;border:1px solid #3a4756;border-left:3px solid #f0b429;background:#10151c;box-shadow:0 18px 50px rgba(0,0,0,.6);color:#cbd6e2;font:600 11px sans-serif','Container')
+ var craft=['grayscale(.55) brightness(.72)','grayscale(.8) brightness(.65)'].map(function(f){return box(W+'width:158px;height:140px;padding:8px;border:1px solid #3a4959;border-radius:5px;overflow:hidden;background:radial-gradient(75% 45% at 50% 26%,rgba(130,152,178,.22),transparent),linear-gradient(180deg,#232e3b,#161e28);box-shadow:0 2px 5px rgba(0,0,0,.4)',
+   box('height:59.4px;margin:0 20px;overflow:hidden;filter:'+f,img)+box(W+'width:38px;height:42px;padding:1px 2px 13px;border:1px solid #8a463c;border-radius:4px;background:#1d1413',box('width:100%;height:100%;overflow:hidden;filter:'+f,img))+name)}).join('')
+ e.id='dsC3BagReady';e.setAttribute('aria-hidden','true');e.style.cssText='position:fixed;inset:0;z-index:2147483646;pointer-events:none;opacity:.02;will-change:opacity'
+ /* the panels as high as the page: a part of the page that lies wholly inside a rounded frame is painted by another shader than one at its edge */
+ e.innerHTML=box('position:absolute;inset:0;'+back,box('position:absolute;inset:8px;display:flex;gap:8px;background:'+grain+',linear-gradient(180deg,rgba(17,23,31,.97),rgba(9,13,18,.985))',
+   panel('width:222px;',view+figure)+panel('width:420px;',box(flex,cells)+'<i style="position:absolute;left:300px;top:200px;width:80px;height:70px">'+icon+'</i>'+box('position:absolute;left:9px;top:42%;width:400px;'+flex,cells))+panel('width:360px;',box(flex,craft)+box('position:absolute;left:9px;top:45%;width:350px;'+flex,craft))+menu
+   +box('position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 30%,transparent 46%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.64) 100%),linear-gradient(180deg,rgba(150,175,205,.035),transparent 30%)'))
+  /* a shadow that falls far from its box: without the box in the same part of the page it is another kind (12 s at the craft list in a run) */
+  +[30,45,60,75].map(function(v,i){return box('position:absolute;top:-60px;left:'+(260+i*70)+'px;width:50px;height:40px;border-radius:5px;background:#1b232d;box-shadow:0 calc('+v+'vh + 60px) 5px rgba(0,0,0,.4)')+box('position:absolute;top:'+(v+1)+'vh;left:'+(270+i*70)+'px;width:20px;height:14px;border:1px dashed #456;border-radius:4px')}).join(''))
+ document.body.prepend(e)
+ /* each in a layer of its own: there the same things are painted without edge smoothing, by yet other shaders (one of them stood 17 s in a run); the turned ones are what the compositor needs for parts that lie between two pixels */
+ var o=document.createElement('div');o.setAttribute('aria-hidden','true');o.style.cssText='position:fixed;left:0;top:0;width:900px;height:330px;z-index:2147483646;pointer-events:none;opacity:.02;will-change:opacity'
+ var P='position:absolute;left:3px;top:3px;width:60px;height:60px;',Y='will-change:transform;width:50px;height:50px;background:linear-gradient(90deg,#123,#456);',poly='clip-path:polygon(6px 0,100% 0,100% 80%,80% 100%,0 100%,0 6px);',small='<img alt="" src="'+png+'" style="'+P+'">',ly=box(Y,small),tw=box(Y)+box(Y+'margin-top:-30px'),turn=small.replace('style="','style="transform:rotate(12deg);'),dash=box('position:absolute;left:0;top:50px;width:40px;height:14px;border:1px dashed #456;border-radius:4px')
+ o.innerHTML=[box(P+'filter:brightness(1.12)',small),small.replace('style="','style="filter:brightness(1.12);'),small.replace('style="','style="filter:grayscale(.55) brightness(.72);'),box(P+'height:20px;overflow:hidden;border-radius:4px;color:#fff;font:700 11px sans-serif','Bandage'),box(P+'overflow:hidden;border-radius:9px',ly),box(P+poly,ly),box(P+'filter:brightness(1.12)',tw),box(P+'opacity:.5',tw),box(P+'box-shadow:inset 0 0 16px #000'),box(P+'box-shadow:inset 0 0 8px #000'),box(P+'box-shadow:inset 0 0 11px #000,inset 0 0 5px #000'),box(P+'border:1px dashed #456;border-radius:4px;overflow:hidden',icon),
+  box(P+'overflow:hidden;border-radius:9px',turn),dash+turn,dash+box(P+'overflow:hidden;border-radius:9px',turn+turn.replace('style="','style="filter:drop-shadow(0 1px 2px #000);')),dash+box(P+'left:12px;top:12px;width:40px;height:36px;border-radius:5px;box-shadow:0 2px 5px rgba(0,0,0,.4);background:#223'),box('position:absolute;left:12px;top:12px;width:46px;height:42px;border:1px dashed #456;border-radius:5px;box-shadow:0 0 0 1px #ffc24a,0 0 10px rgba(240,180,41,.28);background:linear-gradient(180deg,#232e3b,#161e28)','Card'),box(P+'transform:translate(.4px,.3px);'+poly,tw)]
+  .map(function(h,i){return [0,1].map(function(t){return box('position:absolute;left:'+(i%11*76+4.3*t)+'px;top:'+(10+t*76+(i/11|0)*152)+'px;width:70px;height:70px;will-change:transform;transform:'+(t?'translate(.4px,.3px) rotate(2deg)':'none'),h)}).join('')}).join('')
+ /* and straight on the page, not in a see-through box (that is painted by others again): all but clear themselves */
+ var q=document.createElement('div');q.setAttribute('aria-hidden','true');q.style.cssText='position:fixed;left:3.3px;top:3.7px;width:200px;height:80px;z-index:2147483646;pointer-events:none'
+ var G='will-change:transform;width:50px;height:50px;background:linear-gradient(90deg,rgba(60,80,110,.008),rgba(80,110,140,.012));'
+ q.innerHTML=box(P+'overflow:hidden;border-radius:9px',box(G+'transform:rotate(2deg)'))+box(P+'left:80px;overflow:hidden;border-radius:9px;transform:rotate(2deg)',box(G)+box(G+'margin-top:-30px'))+box(P+'left:150px;'+poly,box(G)+box(G+'margin-top:-30px'))
+ document.body.prepend(o,q)
+ var T=e.querySelectorAll('img'),I=e.querySelector('i svg')
+ /* then as if the mouse went over them: a tile gets lighter, a part of the finished picture is painted again */
+ function next(){n++;I.style.fill=n%2?'#93a4b7':'#8496aa';var i=n%4;if(n>2&&n<15){var a=T[i].parentNode;a.style.filter=n%2&&n<11?'brightness(1.12)':'';a.style.borderColor=n%2?'#b98a4e':'#4a5a6c'}
+  if(n<20)setTimeout(function(){requestAnimationFrame(next)},180);else setTimeout(function(){e.remove();o.remove();q.remove()},900)}
+ requestAnimationFrame(next)
+})()</script>
+<div id="astra-entry" role="region" aria-labelledby="astra-map">
+<h1 id="astra-map">Preparing match</h1><p id="astra-status" role="status">Loading the engine and building the world…</p>
+<small id="astra-step" aria-hidden="true"></small><div id="astra-actions"><button id="astra-enter" type="button" hidden>Enter match</button><a id="astra-back" href="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/">Return to title</a></div>
+<p id="astra-tip"><b>Tip</b><span></span></p></div>
+<script>window.ahE1Load=(function(){
+ var e=document.getElementById('astra-entry'),q=new URLSearchParams(location.search),map=q.get('map'),KEY='zss.ahE1load',at=0,now='',saved={},say={prep:'Building the world…',start:'Getting ready…',again:'Getting ready…',ready:'Ready'}
+ if(!e||q.get('ahE1load')==='0')return null
+ try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){}
+ var known={prep:15,start:13,again:5}
+ function mark(name){if(!known[now])return;var s=(performance.now()-at)/1000,k=map+'.'+now;if(s>.3&&s<900){saved[k]=Math.round(10*s)/10;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}}}
+ function go(name){
+  if(name===now)return;if(name==='ready'||name==='done')mark()
+  now=name;at=name==='prep'?0:performance.now();e.classList.remove('ahE1a','ahE1b','ahE1r','ahE1f');void e.offsetWidth
+  if(known[name]){late.firstChild.textContent=(name==='prep'?'Still building':'Still getting ready')+(saved[map+'.'+name]?', longer than last time':', the first load takes longer')+' · ';e.style.setProperty('--ahE1D',(at-performance.now()).toFixed(0)+'ms');e.style.setProperty('--ahE1T',Math.max(1.5,Math.min(600,1.15*(+saved[map+'.'+name]||known[name])))+'s');e.classList.add(name==='prep'?'ahE1a':'ahE1b')}
+  else e.classList.add(name==='failed'?'ahE1f':'ahE1r')
+ }
+ var st=document.getElementById('astra-status'),box=document.createElement('div'),late=document.createElement('div');box.id='ahE1Say';late.id='ahE1Late';late.setAttribute('aria-hidden','true')
+ late.innerHTML=' <span class="m"><i></i></span>:<span class="t"><i></i></span><span><i></i></span>'
+ late.querySelectorAll('i').forEach(function(i,n){i.textContent=(n===1?'012345':'0123456789').split('').join(String.fromCharCode(10))})
+ e.classList.add('ahE1l');st.before(box);box.append(st,late);late.style.font=getComputedStyle(st).font;late.style.letterSpacing='.06em'
+ go('prep')
+ var n={district:'District',mall:'Meridian Mall',prison:'Prison','icy-brook':'Icy Brook',highrise:'High-Rise Last Stand'}[map]
+ if(n)document.getElementById('astra-map').textContent=n
+ st.textContent=say.prep
+ return {go:go,say:function(t){return say[now]||t}}
+})()</script>
+
+<div id="bootLoad" data-bl56q-loading="1" aria-live="polite" aria-busy="true">
+  <div class="bootLoad-title">Zombie Survivors</div>
+  <div class="bootLoad-spin" aria-hidden="true"></div>
+  <div class="bootLoad-msg">Loading…</div>
+</div>
+<div id="game"></div>
+<!-- FC-8 state=menu · P04 title shell -->
+<div id="start" class="panel">
+  <div class="card shell-card title-card">
+    <div class="tag" id="verTag">v3.2.149-unified.16.ds.2 · unified-aa69dccaa1b3</div>
+    <h1 class="title-logo">Zombie Survivors</h1>
+    <p class="title-tagline">Night district survival · hold the block · waiting earns nothing</p>
+    <div class="title-actions">
+      <button class="p" id="playBtn" disabled>New Game</button>
+      <div class="rowbtns">
+        <button class="g" id="titleSettingsBtn" type="button">Settings</button>
+        <button class="g" id="titleDevBtn" type="button">Dev Lab</button>
+      </div>
+    </div>
+    <div class="help">
+      <b>WASD</b> move · <b>Shift</b> sprint · <b>Z</b> crouch · <b>C</b> barricade · <b>Space</b> jump · <b>F</b> flashlight<br>
+      <b>Click</b> fire · <b>RMB</b> ADS · <b>R</b> reload · <b>1–6</b> weapons · <b>G</b> throw · <b>V</b>/MMB shove<br>
+      <b>E</b> interact · <b>Tab</b> inventory · <b>B</b> package · <b>Esc</b> pause
+    </div>
+    <details class="boot-fold">
+      <summary>Boot log</summary>
+      <div id="boot">Booting…</div>
+    </details>
+  </div>
+</div>
+<!-- FC-8 state=paused · P04 pause frame (settings content host is #settingsShell) -->
+<div id="pause" class="panel hide">
+  <div class="card shell-card">
+    <div class="tag">Paused</div>
+    <p class="shell-subhead">Survival</p>
+    <h1>Run paused</h1>
+    <p class="title-tagline">Clock frozen · Esc or Resume to continue</p>
+    <div class="title-actions">
+      <button class="p" id="resumeBtn">Resume</button>
+      <div class="rowbtns">
+        <button class="g" id="pauseSettingsBtn" type="button">Settings</button>
+        <button class="g" id="pauseDevBtn" type="button">Dev Lab</button>
+      </div>
+      <a class="dev-only" href="/studies/" target="_blank" rel="noopener" style="display:block;text-align:center;padding:10px;color:#d6dfe7">Sound review</a>
+      <button class="g danger" id="quitBtn">End run</button>
+    </div>
+    <p class="progMeta" id="pauseDevState" style="margin-top:10px;text-align:center">Dev: off</p>
+    <details class="boot-fold" style="margin-top:12px">
+      <summary>Smoke checklist</summary>
+      <div id="smokeList">
+        <b id="smokeVer">v3.2.149-unified.16.ds.2 · unified-aa69dccaa1b3</b><br>
+        1) District feels larger with connected roads<br>
+        2) Gas / house / pharmacy / garage read as real buildings<br>
+        3) Sustained zombie pressure · spawns not in your face<br>
+        4) Bullets stop on solid walls<br>
+        5) Stairs/doors/floors trustworthy (no random blocks)<br>
+        6) Start with sidearm + crowbar · find guns in world<br>
+        7) SP earn is obvious · Tab progression readable<br>
+        8) Dev Lab: every button works · N noclip stable<br>
+        9) Flashlight useful · reload does not block search
+      </div>
+    </details>
+  </div>
+</div>
+<!-- P04 settings shell + P05 six-bus audio / pack content — overlay, not a FC-8 state -->
+<div id="settingsShell" class="panel hide" aria-label="Settings">
+  <div class="card shell-card">
+    <div class="tag">Settings</div>
+    <h1 style="font-size:clamp(22px,4vw,30px);text-align:left">Audio · Controls · Pack</h1>
+    <p class="settings-note" id="settingsReturnHint">Back returns to title or pause · no new UI state</p>
+    <div class="settings-tabs" id="settingsTabs" role="tablist">
+      <button type="button" data-settings-pane="display" role="tab">Display</button>
+      <button type="button" data-settings-pane="graphics" role="tab">Graphics</button>
+      <button type="button" class="on" data-settings-pane="audio" role="tab">Audio</button>
+      <button type="button" data-settings-pane="controls" role="tab">Controls</button>
+      <button type="button" data-settings-pane="pack" role="tab">Pack</button>
+    </div>
+    <div id="setPane-display" class="settings-pane" role="tabpanel"><div class="opt"></div></div><div id="setPane-graphics" class="settings-pane" role="tabpanel"><div class="opt"></div></div>
+    <div id="setPane-audio" class="settings-pane on" role="tabpanel">
+      <p class="settings-note">Master controls all game audio. Music includes the jukebox and score.
+</p>
+      <div id="audioBusHost" class="settings-host" aria-label="Audio buses">
+        <div class="bus-row" data-bus="Master">
+          <span class="bus-label">Master</span>
+          <input id="busGain-Master" type="range" min="0" max="100" value="100" aria-label="Master volume">
+          <span class="bus-val" id="busVal-Master">100</span>
+          <button type="button" class="bus-mute" id="busMute-Master" aria-pressed="false">Mute</button>
+        </div>
+        <div class="bus-row" data-bus="Weapons">
+          <span class="bus-label">Weapons</span>
+          <input id="busGain-Weapons" type="range" min="0" max="100" value="88" aria-label="Weapons volume">
+          <span class="bus-val" id="busVal-Weapons">88</span>
+          <button type="button" class="bus-mute" id="busMute-Weapons" aria-pressed="false">Mute</button>
+        </div>
+        <div class="bus-row" data-bus="Zombies">
+          <span class="bus-label">Zombies</span>
+          <input id="busGain-Zombies" type="range" min="0" max="100" value="88" aria-label="Zombies volume">
+          <span class="bus-val" id="busVal-Zombies">88</span>
+          <button type="button" class="bus-mute" id="busMute-Zombies" aria-pressed="false">Mute</button>
+        </div>
+        <div class="bus-row" data-bus="Ambience">
+          <span class="bus-label">Ambience</span>
+          <input id="busGain-Ambience" type="range" min="0" max="100" value="88" aria-label="Ambience volume">
+          <span class="bus-val" id="busVal-Ambience">88</span>
+          <button type="button" class="bus-mute" id="busMute-Ambience" aria-pressed="false">Mute</button>
+        </div>
+        <div class="bus-row" data-bus="UI">
+          <span class="bus-label">UI</span>
+          <input id="busGain-UI" type="range" min="0" max="100" value="88" aria-label="UI volume">
+          <span class="bus-val" id="busVal-UI">88</span>
+          <button type="button" class="bus-mute" id="busMute-UI" aria-pressed="false">Mute</button>
+        </div>
+        <div class="bus-row" data-bus="Music">
+          <span class="bus-label">Music</span>
+          <input id="busGain-Music" type="range" min="0" max="100" value="32" aria-label="Music volume">
+          <span class="bus-val" id="busVal-Music">32</span>
+          <button type="button" class="bus-mute" id="busMute-Music" aria-pressed="false">Mute</button>
+        </div>
+        <div class="bus-row">
+          <label class="bus-label" for="s87MusicInMenus" style="grid-column:span 2">Continue music in gameplay menus</label>
+          <span class="bus-val" id="s87MusicInMenusValue" aria-hidden="true">On</span>
+          <input id="s87MusicInMenus" type="checkbox" checked style="accent-color:var(--art-lamp-warm)">
+        </div>
+      </div>
+      <!-- Hidden legacy bridge inputs — keep volM/volS ids so existing gain nodes stay driven -->
+      <div class="legacy-vol" id="legacyVolBridge" aria-hidden="true">
+        <input id="volM" type="range" min="0" max="100" value="32" tabindex="-1">
+        <input id="volS" type="range" min="0" max="100" value="88" tabindex="-1">
+      </div>
+      <p class="settings-note">Gameplay menus include inventory, inspection, loot, crafting, storage and map. Esc pauses the track. Title ambience is separate.
+</p>
+    </div>
+    <div id="setPane-controls" class="settings-pane" role="tabpanel">
+      <div class="opt">
+        <label><span>Invert mouse X</span><button class="g" id="invX" type="button">Off</button></label>
+        <label><span>Invert mouse Y</span><button class="g" id="invY" type="button">Off</button></label>
+        <label><span>Right mouse with melee</span><button class="g" id="meleeRmb" type="button">Guard</button></label>
+        <label><span>Look sensitivity</span><input id="sens" type="range" min="5" max="40" value="20" style="width:140px"></label>
+        <!-- WN11-W7: FOV surface for judging FP hands (ui.js wires #hipFov → HIP_FOV; camera module owns apply). -->
+        <label id="ui06FovRow" data-ui06-fov="1">
+          <span>Field of view</span>
+          <span class="ui06-fov-control" style="display:flex;align-items:center;gap:10px;min-width:190px">
+            <input id="hipFov" type="range" min="70" max="110" step="1" value="72" style="width:140px" aria-label="Field of view">
+            <b id="hipFovVal" style="min-width:28px;text-align:right;color:var(--art-lamp-bulb,#ffd0a0);font:800 11px/1 Consolas,monospace">72</b>
+          </span>
+        </label>
+        <!-- WN11-W7: hands-off toggle surface only — viewmodel hide hookup is not this row. -->
+        <label><span>Hands off</span><button class="g" id="handsOff" type="button" aria-pressed="false">Off</button></label>
+        <label><span>Dev overlay (F9)</span><button class="g" id="harnOverlayBtn" type="button" aria-pressed="false">Off</button></label>
+        <label><span>Dev overlay opacity</span><input id="harnOverlayOp" type="range" min="15" max="100" value="88" style="width:140px" aria-label="Dev overlay opacity"></label>
+      </div>
+      <p class="settings-note">FOV adjusts hip look so first-person hands can be judged. Hands off hides the FP viewmodel when the owning module wires it — surface only here.</p>
+    </div>
+    <div id="setPane-pack" class="settings-pane" role="tabpanel">
+      <p class="settings-note">Asset pack (FC-7). Switch is <b style="color:var(--art-moon)">reload-only</b> — not hot-swap. Wired to Asset Yard <code>aySetActivePack</code>.</p>
+      <div id="packSelectHost" class="settings-host" aria-label="Pack selector"></div>
+      <div id="packReloadAffordance" role="status">
+        <span id="packReloadText">Pack pending — reload to apply</span>
+        <button type="button" class="p" id="packReloadBtn" style="padding:10px 18px;font-size:13px;width:auto">Reload now</button>
+      </div>
+    </div>
+    <div class="rowbtns" style="justify-content:flex-start;margin-top:16px">
+      <button class="p" id="settingsBackBtn" type="button">Back</button>
+    </div>
+  </div>
+</div>
+<div id="dead" class="panel hide">
+  <div class="card shell-card">
+    <div class="tag" id="deadVer">v3.2.149-unified.16.ds.2 · unified-aa69dccaa1b3</div>
+    <div class="tag">Run report</div>
+    <h1 id="deadTitle">Overrun</h1>
+    <div class="sum">
+      <div class="sb"><small>Survived</small><strong id="sT">0:00</strong></div>
+      <div class="sb"><small>Kills</small><strong id="sK">0</strong></div>
+      <div class="sb"><small>Wave</small><strong id="sW">1</strong></div>
+      <div class="sb"><small>Survival Pts</small><strong id="sL">0</strong></div>
+    </div>
+    <p id="deadEng"></p>
+    <div id="eLastHits"></div>
+    <p id="deadMeta"></p><button class="g" hidden id="recordTail" type="button"></button>
+    <div class="rowbtns">
+      <button class="p" id="againBtn">Again</button>
+      <button class="g" id="menuBtn">Title</button>
+    </div>
+  </div>
+</div>
+<div id="lvl" style="display:none!important" aria-hidden="true"><div class="card"><div id="ug"></div></div></div>
+<div id="prog">
+  <div class="card shell-card uiProgCard">
+    <!-- P28: pure-CSS corner brackets (absolute; zero content-height cost) -->
+    <span class="uiCorner tl" aria-hidden="true"></span>
+    <span class="uiCorner tr" aria-hidden="true"></span>
+    <span class="uiCorner bl" aria-hidden="true"></span>
+    <span class="uiCorner br" aria-hidden="true"></span>
+    <!-- P1: compact game-menu chrome — header strip + two-column body, no inner scroller -->
+    <div class="progHead">
+      <div>
+        <div class="tag">Loadout · Tab</div>
+        <h1>Inventory</h1>
+      </div>
+      <div class="progHeadMeta">
+        <p class="progMeta" id="progPoints">0 Survival Points</p>
+        <!-- MENU-ACCESS-01 (owner soft-smoke P0 item 4, 2026-08-29): "escape makes my mouse
+             esacape ... there should be a main menu ui button shortcut on the tab menu" --
+             a Settings entry point that does not depend on Escape/pause working correctly. -->
+        <button type="button" id="progSettingsBtn" class="g" style="padding:3px 10px;margin:4px 0 2px;font-size:10px;border-radius:6px">Settings</button>
+        <p class="progMeta progHint">Esc / Tab closes</p>
+      </div>
+    </div>
+    <!-- LOADOUT-REDESIGN-01 (owner P0, 2026-08-29, RAW-035 / Grok MG-INTAKE §1): re-enabled as a
+         real two-tab strip (Inventory · Skills) -- the NF2-T2 "single unified surface" comment
+         above predates the unlimited-ownership redesign; Skills now needs its own surface instead
+         of being reparented into #invUnified (prog04Rebuild's old grid-row:2 trick), which Grok's
+         MG-INTAKE identified as "the overlap machine". Click wiring: ui.js ~6351. -->
+    <div id="progTabs" role="tablist">
+      <button type="button" class="on" data-pane="inventory" role="tab">Inventory</button>
+      <button type="button" data-pane="talents" role="tab">Skills</button>
+    </div>
+    <div id="pane-inventory" class="progPane on" role="tabpanel">
+      <div id="invUnified">
+        <div class="invCol invCol-main">
+          <div class="invSection" id="weightSection"></div>
+          <div class="invSection">
+            <h2>Equipped</h2>
+            <p class="progMeta" id="equipMeta">Firearms you can hold · keys 1–6 cycle categories</p>
+            <div class="invSlotGrid" id="equipGrid"></div>
+            <!-- LOADOUT-REDESIGN-01 (owner P0, 2026-08-29, RAW-035): six HL2-style category rows
+                 replace the old unbounded per-gun tile dump (prog05PaintUniversalEquip's
+                 data-prog05-extra cells) -- that mechanism is also the confirmed carrier of the
+                 blank-tile bug (docs/agent-runs/2026-08-29-invcap-correction/
+                 BLANK_TILE_SONNET_TECHNICAL_TRACE.md); removing it removes the bug along with the
+                 unbounded-list scaling problem. Populated by prog05RenderCategoryRows(). -->
+            <div id="loadoutCategoryRows"></div>
+          </div>
+          <div class="invSection">
+            <h2>Bag <span class="progMeta" id="bagMeta" style="display:inline;margin:0;letter-spacing:0;text-transform:none;font-weight:600"></span></h2>
+            <div class="invSlotGrid" id="bagGrid"></div>
+          </div>
+          <div class="invSection" id="storageSection" style="display:none"></div>
+        </div>
+        <div class="invCol invCol-side">
+          <div class="invSection">
+            <h2>Weapons</h2>
+            <div id="weaponPane"></div>
+          </div>
+          <!-- P2: craft chrome ABSENT unless near workbench (display toggled in renderProg) -->
+          <div class="invSection" id="craftSection" style="display:none" data-craft-surface="1">
+            <h2>Craft <span class="progMeta" id="craftMeta" style="display:inline;margin:0;letter-spacing:0;text-transform:none;font-weight:600"></span></h2>
+            <div id="craftPane"></div>
+          </div>
+        </div>
+        <div id="invPane" style="display:none" aria-hidden="true"></div>
+      </div>
+    </div>
+    <!-- LOADOUT-REDESIGN-01: #skillsSection moved out of .invCol-side / #invUnified into its own
+         tab pane. Same #skillsSection/#treeRow/#skillsMeta ids -- renderProg()'s skills-tree code
+         is a plain getElementById/$() lookup, not position-dependent, so it keeps working
+         unmodified regardless of where this div lives in the DOM. -->
+    <div id="pane-talents" class="progPane" style="display:none">
+      <div class="invSection" id="skillsSection">
+        <h2>Skills <span class="progMeta" id="skillsMeta" style="display:inline;margin:0;letter-spacing:0;text-transform:none;font-weight:600"></span></h2>
+        <div id="treeRow"></div>
+      </div>
+    </div>
+    <div id="pane-weapons" class="progPane" style="display:none" aria-hidden="true"></div>
+    <div id="pane-map" class="progPane" style="display:none" aria-hidden="true"></div>
+    <div class="rowbtns progFoot">
+      <button class="p" id="progCloseBtn" type="button">Back to fight (Tab / Esc)</button>
+    </div>
+  </div>
+</div>
+<!-- P5: district map (M). Canvas lives here so drawDistrictMap has one target. -->
+<div id="mapOverlay" aria-hidden="true">
+  <div class="card shell-card map-card">
+    <div class="tag">M / Esc closes</div>
+    <h1>Map</h1>
+    <canvas id="distMap" width="640" height="360"></canvas>
+    <p class="mapHint progMeta">The pale arrow marks your position. Explored areas stay dim. Gold marks supplies.</p>
+    <div class="rowbtns">
+      <button class="p" id="mapCloseBtn" type="button">Back to fight (M / Esc)</button>
+    </div>
+  </div>
+</div>
+<div id="devLab">
+  <div class="card">
+    <h2>DEV LAB</h2>
+    <p class="progMeta">Gated testing overlay · not a FC-8 state · watermark when cheats active</p>
+    <!-- HARN-10: category tabs; panes filled by setupDevLab() -->
+    <div id="devLabTabs" role="tablist" aria-label="Dev Lab categories"></div>
+    <div class="rowbtns" id="devBtns"></div>
+    <p class="progMeta" id="devStats">—</p>
+    <button class="g" id="devCloseBtn" type="button">Close (`)</button>
+  </div>
+</div>
+<div id="devWatermark">DEV MODE</div>
+<div id="loadSpin" aria-hidden="true"><div class="ring"></div><div class="txt">Loading…</div></div>
+<div id="hud">
+  <div id="dmg"></div><div id="lowhp"></div>
+  <div id="cross"><div class="h"></div><div class="v"></div></div>
+  <div id="scopeOverlay" aria-hidden="true">
+    <div class="sc-vignette"></div>
+    <div class="sc-reticle">
+      <div class="sc-bar top"></div>
+      <div class="sc-bar bottom"></div>
+      <div class="sc-bar left"></div>
+      <div class="sc-bar right"></div>
+      <div class="sc-fine h"></div>
+      <div class="sc-fine v"></div>
+      <div class="sc-mil h"></div>
+      <div class="sc-mil v"></div>
+      <div class="sc-ring" style="width:16vmin;height:16vmin"></div>
+      <div class="sc-dot"></div>
+    </div>
+  </div>
+  <div id="hit" class="blood">·</div><div id="hint"></div><div id="toast"></div>
+  <div id="searchBar"><div id="searchBarF"></div></div>
+<!-- NF2-T5: container search loot menu (take / leave / split) -->
+<div id="lootMenu" aria-hidden="true">
+  <div class="card shell-card">
+    <div class="tag">Search results</div>
+    <h2 id="lootMenuTitle">Container</h2>
+    <p class="progMeta" id="lootMenuMeta">Take what you can carry · leftover stays here</p>
+    <div id="lootMenuList"></div>
+    <div class="rowbtns" style="margin-top:12px;justify-content:flex-start;gap:8px">
+      <button class="p" type="button" id="lootTakeAllBtn">Take all</button>
+      <button class="g" type="button" id="lootLeaveBtn">Leave / close</button>
+    </div>
+  </div>
+</div>
+  <!-- UI-03: stack keeps objective + tip below the pill row at every width.
+       Wave banner lives inside the stack (absolute, top:100%) so it clears wrapped pills. -->
+  <div id="topStack">
+    <div id="top">
+      <div class="pill" id="pT">0:00</div>
+      <div class="pill" id="pW">Wave 1</div>
+      <div class="pill" id="pThreat">Threat —</div>
+      <div class="pill" id="pK">0 kills</div>
+      <div class="pill" id="pL">SP 0</div>
+      <div class="pill" id="ptPill">L · Survival Point</div>
+      <div class="pill" id="apPill">📡 Radio · B</div>
+    </div>
+    <div id="objHud" aria-label="Objectives">
+      <span class="obj-k">Objective</span>
+      <span class="obj-v" id="objText">Hold the district · clear the wave · waiting earns nothing</span>
+    </div>
+    <div id="tip">Click to lock mouse</div>
+    <div id="waveBanner">Wave 1<small>Scouts</small></div>
+  </div>
+  <div id="fps">fps —</div>
+  <div id="loc">Intersection</div>
+  <div id="flashIcon">F · light off</div>
+  <div id="mapWrap"><canvas id="minimap" width="148" height="148"></canvas><div id="mapLab">N ↑ district · roads</div></div>
+  <!-- Legacy #slots kept in DOM for combat.js class toggles but CSS-hidden; primary rail = #wpnHud -->
+  <div id="slots" aria-hidden="true">
+    <div class="ws" id="ws0"><small>1</small><b>Nailgun</b><small id="ws0s">find</small></div>
+    <div class="ws" id="ws1"><small>2</small><b>Boomstick</b><small id="ws1s">find</small></div>
+    <div class="ws on" id="ws2"><small>3</small><b>Sidearm</b><small id="ws2s">start</small></div>
+    <div class="ws" id="ws3"><small>4</small><b>Crowbar</b><small id="ws3s">start</small></div>
+  </div>
+  <div id="pkgHint"></div>
+  <!-- PERF-02 UI: clickable arsenal pick (shown while director._pkgPick) -->
+  <div id="pkgPick" aria-hidden="true">
+    <button type="button" class="g" data-pkg="firepower">1 · Firepower</button>
+    <button type="button" class="g" data-pkg="support">2 · Support</button>
+    <button type="button" class="g" data-pkg="mixed">3 · Mixed</button>
+  </div>
+  <div id="eTrail" hidden></div>
+  <div id="eStrike" hidden></div>
+  <div id="lootHint">[E] Search</div>
+  <div id="vitals">
+    <div class="row"><span>HP</span><div class="shell"><div class="fill" id="hpF"></div></div><span id="hpT">100</span></div>
+    <div class="row" style="display:none"><span>XP</span><div class="shell"><div class="fill" id="xpF"></div></div><span id="xpT">0</span></div>
+    <div id="ammoRow"><span id="wName">Nailgun</span><span id="am">30 | 180</span></div>
+    <div id="wDesc">Fast spikes · shreds runners</div>
+    <div id="muts" style="display:none"></div>
+    <div id="stats" style="display:none"></div>
+  </div>
+</div>
+<!-- LANE REPORT W16-UI03-HUD
+ RUNG REACHED: static/parse only — no browser here. Say so. Self-check is lane_preview_build only; headed re-measure (wn3_ui03_legibility.mjs + wn3_perf_ui_proof.mjs) is integrator/owner path.
+ THE RELATIONSHIP YOU CHOSE: combat-glance hierarchy on #hud CSS vars — primary ammo (most-glanced under fire) largest; secondary health #hpT + weapon name .wn one step below as co-equal vitals; tertiary context (wave/kills pills, #loc, row labels, reserve) one step below that. Not equalized sizes — deliberate pressure hierarchy with ~3–4 px steps (≈18–20 / 15–16 / 13–14 at 16px root).
+ THE NUMBERS: measured before → intended after (clamp floors at 16px root; preferred grows with vw toward max on wide windows)
+   health #hpT: 10px → --hud-fs-vital clamp(0.9375rem…1rem) ≈ 15–16px
+   ammo .wa (live pane, not #am): 18px → --hud-fs-primary clamp(1.125rem…1.25rem) ≈ 18–20px (floor holds measured)
+   weapon name .wn (live pane, not #wName): 10px measured / 15px inject → --hud-fs-vital ≈ 15–16px (same tier as health)
+   kill #pK / wave #pW (.pill): 12px → --hud-fs-context ≈ 13–14px
+   location #loc: 11px → --hud-fs-context ≈ 13–14px
+ RELATIVE UNITS: clamp(rem, vw + rem, rem) tokens on #hud; rem floors hold on short/narrow windows; vw only in preferred term so size does not collapse with width alone. Vitals grid columns use rem/minmax not fixed 36px so larger #hpT digits stay inside the plate. #wpnHud max-width still calc(100vw - 32px).
+ NOTHING SHRANK: confirm — every floor is ≥ measured size for that readout (ammo floor 18px; health/name raised from 10; pills/loc raised from 11–12). No max below prior CSS intent for ammo (was 18 inject / 20 head).
+ DID NOT DISTURB: UI-08 pane fit — no #prog / #weaponPane / menu height/overflow rules touched (text scale only under #hud play chrome). UI-07 #dmg arc — #dmg rule untouched (still position:absolute;inset:0;opacity:0 only). UI-06 #hipFov — not present in this file’s edit set; settings/control markup and combat FOV wiring not edited. Confirmation = scope of diff (HUD type tokens + vitals grid for digit width only).
+ IDS UNTOUCHED: confirm no id renamed or removed (#hpT #am #wName #pK #pW #loc #wpnHud #dmg #vitals #hud remain).
+ SELF-CHECK: lane_preview_build exit code 0 (OK 23 js fragments parsed → %TEMP%\w16-ui03-preview.html).
+ HONEST LIMITS: no headed runtime; combat.js still injects #wpnHudStyle (15/18 px) — this pass uses !important on .wn/.wa/.wm/.res so head scale wins without editing combat.js (out of writer scope). Whether the HUD “reads well” is owner eye; re-measure decides numbers. Did not re-run wn3_ui03_legibility or perf_ui_proof here.
+-->
+<script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/runs/recorder.js"></script><script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/world/mount.js"></script><script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/world/prepare.js"></script><script>
+(()=>{
+ const r=window.__zssLoad53.runs[0]
+ const status=document.getElementById('astra-status')
+ const stamp=(name,data)=>r.events.push({name,t:performance.now(),...data})
+ const source='engine-7442e96707398fbfff6eb1c5a22c8dc117b6377aaacc71e70f123a6f4dedcc76.js'
+ let pending=window.__paintReady53,timer
+ delete window.__paintReady53
+ stamp('assetGate',{pending:!!pending&&!window.__r43Plates.ready})
+ if(status)status.textContent='Loading the engine and textures…'
+ function start(reason){
+   clearTimeout(timer)
+   stamp('engineRequest',{reason,ready:!!window.__r43Plates?.ready})
+   const app=document.createElement('script')
+   app.src=source
+   app.onerror=()=>{
+     stamp('engineFailed');window.ahE1Load?.go('failed')
+     if(status)status.textContent='The engine could not load. Return to title and retry.'
+   }
+   app.onload=()=>stamp('engineLoaded')
+   if(status)status.textContent=window.ahE1Load?'Building the world…':'Loading the engine and building the world…'
+   document.body.appendChild(app)
+ }
+ if(!pending||window.__r43Plates.ready)start('available')
+ else Promise.race([pending.then(()=> 'archive',()=> 'fallback'),new Promise(done=>{timer=setTimeout(()=>done('timeout'),1800)})]).then(start)
+})()
+</script>
+<script>
+(()=>{
+  const off=()=>{ if(!window.__s103Coop) window.__s103Coop={on:false,proto:'s103-coop-1',v:1}; };
+  try{
+    const q=new URLSearchParams(location.search).get('coop')==='1';
+    let stored=false;
+    try{ stored=sessionStorage.getItem('s103.coop')==='1'; }catch(e){}
+    if(!q && !stored && window.__s103Coop?.on!==true){ off(); return; }
+  }catch(e){ off(); return; }
+  const el=document.createElement('script');
+  el.src='/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ds.2-aa69dccaa1b3/ui/s103-coop.js';
+  document.body.appendChild(el);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1573 @@
+{
+  "format": 1,
+  "releases": [
+    {
+      "version": "v3.2.149-unified.16.ds.2",
+      "date": "2026-12-25",
+      "title": "After Hours",
+      "identity": "@current",
+      "kind": "Private preview",
+      "sections": {
+        "After Hours: the ending": [
+          "The last boss no longer gets stuck in the garage. The radio opens at the latest three minutes after he appears.",
+          "The last wave comes in groups, except on District. More infected hunt you on the way to the radio.",
+          "The helicopter lands farther away, with a crackling radio and drums."
+        ],
+        "After Hours: Icy Brook and High-Rise": [
+          "Icy Brook turns to winter night, with a moon, warm windows and larger Christmas lights.",
+          "Infected follow you up the stairs of the chapel, the cottage and the farm.",
+          "The High-Rise has real lanterns and darker doors."
+        ],
+        "After Hours: doors and supplies": [
+          "Behind a shut door you have about 45 seconds of quiet. Then they come for the door. Hunters and other specials do not wait.",
+          "Searches give more ammunition, most of all on Icy Brook."
+        ],
+        "After Hours: melee": [
+          "A single click lands sooner when the frame rate is low. Quick series are as fast as before.",
+          "The knife slashes, and stabs when you aim. The katana has wide cuts. Both are stronger than before.",
+          "A grazing jab no longer throws the head back. Bosses no longer shrink when hit."
+        ],
+        "New: evacuation and ending": [
+          "Miss the helicopter and it comes back to another landing zone, instead of sending you straight into overtime.",
+          "Bosses mostly arrive one at a time and away from the landing zone.",
+          "Getting aboard plays an evacuation scene and ends with a result card.",
+          "A ring on the ground shows the real landing zone. The light beam is only there when it matters.",
+          "A match can no longer get stuck because the final boss never came.",
+          "Several Alpha Hunters share one health bar.",
+          "The last boss no longer keeps you waiting for minutes on the Mall.",
+          "The Banshee Alpha floats and has her own cry.",
+          "The last boss also comes when you are inside a house."
+        ],
+        "New: weapons and rewards": [
+          "Search the body of every boss you fight: ammunition, medicine and sometimes a heavy weapon.",
+          "One molotov no longer nearly kills a Tank. Several guns do more against bosses.",
+          "You carry more grenades and molotovs. The flamethrower is in the game.",
+          "Riot armour that wears down and can be replaced by a spare from your bag.",
+          "Weapon mods, six new perks and the katana.",
+          "The riot helmet and the katana on your back can be seen from outside.",
+          "Riot helmet, vest and katana stay on your body in the death scene."
+        ],
+        "New: combat": [
+          "Fast clicks count: a shot you press a moment too early is fired as soon as the gun is ready.",
+          "Third-person arms with melee weapons were reworked.",
+          "Walkers and Runners bite and tear until the end of the death scene.",
+          "Boomers burst and leave remains. Hunters and Lurkers have a new leap.",
+          "Walkers' and Runners' necks no longer come out through the jaw. A few special infected still show a bulge.",
+          "A kill with a pipe or a blade leaves its splatter and a small patch, no longer a wide pool. You get bloody more slowly, and it fades. Bloody shoes leave footprints.",
+          "Blows push you back smoothly, and recoil moves in a curve.",
+          "Low health is a red rim: faint when hurt, strong when you are nearly dead. Spitter bile is a green one.",
+          "The Brute's neck stays closed when it swings."
+        ],
+        "New: crafting and interaction": [
+          "Crafting shows picture cards with what you need and what you have. Right-click an item to see what it makes.",
+          "One tap of E finishes a search. Tap E at a car door to get in.",
+          "Vault through a window with one or two boards.",
+          "Sit on sofas, chairs, beds and benches.",
+          "Dropped cloth, parts and bottles have their own shape. Stacked crates are easier to see.",
+          "Containers you can still search show a small picture when you are close."
+        ],
+        "New: world and sound": [
+          "Shops have real-looking goods. Small scenes with loot lie off the road.",
+          "Bedroom doors open into the room.",
+          "Glass cracks and shatters with sound. Infected voices are more even.",
+          "Shattering many windows at once no longer drowns everything else.",
+          "Sofas no longer block cellar stairs.",
+          "Windows take several blows and show it. Infected climb low fences instead of walking round.",
+          "From wave 3 a wave fills up over 9 to 15 seconds.",
+          "Homes on District show who lived there: a half-packed suitcase, a pantry, a barred door. The evacuation radio has a mast with a red lamp."
+        ],
+        "Speed": [
+          "The Sawer no longer freezes the game for seconds while it looks for a way in.",
+          "High-Rise: the worst route-search freezes are shorter.",
+          "The check on resting bodies costs less late in a match.",
+          "Crowds on fire cost much less to draw.",
+          "Dead bodies at rest cost a little less to draw."
+        ],
+        "Changed defaults": [
+          "Your legs are visible unless you turned them off. Blood (Settings, Carnage) was already High by default and stays there."
+        ],
+        "Known": [
+          "After Hours was tested in staged scenes. Nobody has played a whole normal match on it.",
+          "In a crowd you often cannot see the blade of the knife or the katana at the moment of the hit.",
+          "On District about a third of the infected take longer than three quarters of a minute to reach you.",
+          "There is no real pause between waves yet.",
+          "In the flats and the lodge on Icy Brook infected still follow badly on the stairs.",
+          "Late waves are still slow, above all with a crowd around you.",
+          "Pressing W twice in a car switches driving on and keeps it on. You can switch it off in Settings.",
+          "Ambulance seats do not work.",
+          "Three boards are mostly still too high to vault.",
+          "Infected that search by sound are not switched on yet: too few of them reached a loud player.",
+          "On District a whole building may now and then have no pictures on its containers.",
+          "High-Rise: the overtime boss can take 30 to 80 seconds to arrive.",
+          "A loud player still meets somewhat more infected than before the sprint.",
+          "The new sounds were measured, not listened to.",
+          "One window board can hold a single infected for one to two minutes.",
+          "The Boomer's burst, both leaps and the knife still look weak."
+        ],
+        "Quieter screen": [
+          "Most messages in the middle of the screen are gone. A boss shows its name once.",
+          "Everything about the helicopter is in the panel on the left and on its mark in the world.",
+          "A boss falls with a sound instead of a message.",
+          "The gold skill point and care package banners are gone, and so are the long overtime line and the reload tips.",
+          "Found notes stay in their own panel. No boss wears the red ball any more."
+        ]
+      }
+    },
+    {
+      "version": "v3.2.143-s100.7",
+      "date": "2026-12-17",
+      "title": "Engine experiments and fixes",
+      "identity": "s100-ac2be5374b75",
+      "kind": "Private preview",
+      "sections": {
+        "Gameplay": [
+          "Prison: when a wave owes a Brute that cannot reach you from the start ledge, the other infected now keep arriving. The Brute stays owed and can still come once it can reach you.",
+          "In follow and shoulder view, infected on screen are now updated like infected on screen in first person.",
+          "Distant infected now limp and drop an arm after leg and arm damage, as near ones do."
+        ],
+        "Performance": [
+          "Corpses settle with less work (about a quarter less per body in our test). Infected that nobody can see may skip their pose for up to two seconds; it is brought up to date before they come into view or anything touches them. In our late-wave tests overall speed is about the same as the previous build."
+        ]
+      }
+    },
+    {
+      "version": "v3.2.142-s99.12",
+      "date": "2026-12-17",
+      "title": "Faster late waves",
+      "identity": "s99-67adadd458ba",
+      "kind": "Private preview",
+      "sections": {
+        "Performance": [
+          "Late waves run clearly faster: in our tests about a third more frames on District, a quarter more on the Mall and about 15 percent more on Prison. Stutters are much rarer.",
+          "Drawing repeats far less work for things that have not changed. Nothing was removed: same crowds, bodies, loot, lighting, view distance and resolution.",
+          "On District and the Mall, infected that are far away or not fighting think a little less often and are drawn smoothly in between. Anyone close to you, attacking, reacting or using an ability still updates every frame."
+        ],
+        "Interface": [
+          "Skills open faster when you press L."
+        ],
+        "Infected": [
+          "Fixed a Brute's footsteps that could throw its body far away at very low frame rates."
+        ],
+        "Known limits": [
+          "Late waves still run below 60 FPS.",
+          "Infected still often fail to find the walking route to the 5 Willow roof.",
+          "On Prison, new arrivals can pause when a Brute is due and you stand where a Brute cannot go.",
+          "A body hit while it is falling can stop in the air, as before."
+        ]
+      }
+    },
+    {
+      "version": "v3.2.141-s98.8",
+      "date": "2026-12-16",
+      "title": "Cheaper crowds, steady time",
+      "identity": "s98-350331073211",
+      "kind": "Private preview",
+      "sections": {
+        "Game speed": [
+          "The game no longer drops into slow motion when the picture slows down. Movement, infected, waves and timers keep real speed down to about 10 FPS.",
+          "After a long freeze the game moves on by one ordinary step, so no burst of damage waits for you.",
+          "Automatic weapons fire at the same rate at low frame rates instead of losing shots.",
+          "Late waves can feel harder than before, because they used to run slower than real time."
+        ],
+        "Infected": [
+          "New infected cost much less to bring in. One is only built once its place is approved, and the building itself costs roughly half as much.",
+          "Crowds and fresh bodies need far fewer drawing steps. Wounds, lost limbs, outfits and hit areas are unchanged.",
+          "The hitch about half a minute into a wave, when several infected are sent after you at once, is spread over a few frames.",
+          "High-Rise: waves no longer wait a long time for a Brute that could not find its way in."
+        ],
+        "Bodies": [
+          "Bodies that never came to rest now do, exactly where they lie.",
+          "On the High-Rise lifts, bodies, blood and severed parts travel with the cab.",
+          "A fresh body behind a window is now tinted by the glass like everything else behind it."
+        ],
+        "Known limits": [
+          "Late waves still run well below 60 FPS.",
+          "Opening skills and the change between waves still cause a short pause, as long as before.",
+          "Infected still often fail to find the walking route to the 5 Willow roof.",
+          "A body hit while it is falling can stop in the air, as before."
+        ]
+      }
+    },
+    {
+      "version": "v3.2.140-s97.11",
+      "date": "2026-12-15",
+      "title": "Engine performance",
+      "identity": "s97-40bce18ee36c",
+      "kind": "Private preview",
+      "sections": {
+        "Smoother play": [
+          "Opening a container in a crowd no longer triggers a large AI spike in the same frame.",
+          "Storage and bags with many unfamiliar items open sooner. Item pictures fill in over a fraction of a second.",
+          "Bodies at rest cost less to draw, so late waves run somewhat faster. Every body stays searchable, with its wounds.",
+          "Shaders for icons, portraits and common materials are prepared during loading."
+        ],
+        "Performance log": [
+          "The saved log now tells whether the game or the browser was stuck during a pause, and names any shader that arrived late."
+        ],
+        "Known limits": [
+          "Late waves still run well below 60 FPS.",
+          "The longest freezes in the last owner match were not reproduced, so they may still occur."
+        ]
+      }
+    },
+    {
+      "version": "v3.2.139-s96.4-L64.2",
+      "date": "2026-12-15",
+      "title": "Survival refinement",
+      "identity": "l64-e1d3004d7a22",
+      "kind": "Private preview",
+      "sections": {
+        "Survival": [
+          "Watch for breaks between pushes, boss warnings and smoke from supply drops. Dispatch now gives floor and route cues for pickup.",
+          "The F9 panel separates wave pressure from residents. Large infected have revised routes through the Mall, and barricade vaults check the landing."
+        ],
+        "Meridian Mall": [
+          "Search the sporting displays and Side B bins. Check Maintenance in B1 for main and emergency lights. Choose a longer night in Mall setup.",
+          "Press E again to take a single small find after a pat-down. Look for new clothing in shops, homes and lockers."
+        ],
+        "Characters and combat": [
+          "Try 58 new cosmetic pieces on the live survivor preview. Outfits, hands, held items and movement have new detail.",
+          "Infected have revised strides, reactions, falls and persistent wounds."
+        ],
+        "Controls and logs": [
+          "Keep looking around on the walk to Dispatch. Resume restores mouse capture after a focus loss. Inventory skips hidden world draws.",
+          "F9 hides the panel while recording continues. Shift+F9 saves a report. Recover recent lives in Settings under Performance logs in the same browser profile at this address."
+        ]
+      }
+    },
+    {
+      "version": "v3.2.139-s96.4-K55.8",
+      "date": "2026-12-14",
+      "title": "Engine recovery",
+      "identity": "k55-d2101b369f84",
+      "kind": "Private preview",
+      "sections": {
+        "Performance": [
+          "F9 shows or hides readings. Shift+F9 saves recent performance spikes, even with the display hidden. The same download is available from Pause and the run report."
+        ],
+        "Movement": [
+          "Ordinary stair jumps and one-storey drops are safer. High drops still hurt."
+        ],
+        "Engine": [
+          "Revised scene preparation, pursuit searches, drawing and inventory updates. Private development readings start visible."
+        ]
+      }
+    },
+    {
+      "version": "v3.2.139-s96.4-J49.9",
+      "date": "2026-12-14",
+      "title": "Night Shift recovery",
+      "identity": "j49-e7e2ba601bc8",
+      "kind": "Private preview",
+      "sections": {
+        "World and controls": [
+          "F9 toggles frame time, FPS and your location. Faster map preparation, longer food court highlights and revised pursuit routes."
+        ],
+        "Encounters": [
+          "Watch for boss warnings. Face a ladder to climb or look at the fallen to search. Updated grips, sight marks, reactions and falls."
+        ],
+        "Scavenging": [
+          "Look for specialist stock in matching stores and cases. Check Craft for leads and watch the map for dispatch caches. Standard rescue starts after the wave 16 finale."
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "version": "v3.2.139-s96.4-H42.3",
+      "identity": "h42-4a68e34449db",
+      "title": "Night shift",
+      "kind": "Private performance candidate",
+      "sections": {
+        "At the controls": [
+          "Look for the inventory shortcuts as you load. Tab opens the bag and L opens skills. The game prepares more of the inventory artwork before you enter."
+        ],
+        "On the street": [
+          "District pursuers can reuse clearance checks on level streets. Close pursuit checks and rain shelter tests take a smaller set of nearby surfaces into account. High-Rise can share route checks when several infected hear the same alert. The game skips drawing more objects entirely outside the camera view."
+        ],
+        "Testing": [
+          "Long matches, a crowded roof and restarting can still hitch. See Last call for the rescue routes and combat changes."
+        ]
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Last call",
+      "kind": "Private test candidate",
+      "sections": {
+        "In the field": [
+          "Follow the new signs through the Mill collector. Check the evacuation banner when you leave the ring. It shows when boarding pauses or slips. Watch the hatch above Foundry Tap. The infected can climb after you.",
+          "Look for the marked supply chest. County Road 6 West now follows the compass.",
+          "Updated all five skies, parked vehicle surfaces, storage and room fittings. Inspect the new survivor clothing, grips and equipment details.",
+          "Infected have new movement and injury reactions. Physical falls, recovery and remains follow the same damage decisions."
+        ],
+        "Getting out": [
+          "Choose How to play in New Game for the wave target, radio steps and field controls.",
+          "Icy Brook tracks the nearer missing relay supply. Search both sites, stay inside Signal Ridge for 18 seconds, then visit the lodge phone and call from Orchard Road Refuge.",
+          "Tap G to select a flare. Hold and release G to land it near the pickup on the same floor. A signal saves up to ten seconds and draws infected. Watch the boarding bar as you move.",
+          "The boarding perimeter follows the county ground. A supply marker now includes distance and direction.",
+          "When the landing is on another floor, follow the map line to the next ascent or descent. Distance follows the map and is approximate.",
+          "High-Rise tracks the cell, log and roof transmitter. Backing out before confirming the landing leaves Channel 71 available."
+        ],
+        "Inventory and survival": [
+          "Wave credit needs participation and combat. Check progress in the dispatch panel.",
+          "Inspect the first item as storage opens. County supplies register on search. Review bench costs from Bag → Craft, and check hammer materials before building.",
+          "Supply drops have visible gold corner straps. A boss reward now tells you which item reached your bag or why it could not be granted.",
+          "Tab → Craft now points to a workbench. Open Places to search for nearby unopened containers by type. Contents vary.",
+          "Quick craft checks the live recipe. Portable benches and campfires require access on the same level. A drop receipt lists accepted supplies.",
+          "The run report distinguishes credited, missed and unfinished waves. A repeated finale check counts the same wave only once."
+        ],
+        "Controls and music": [
+          "Filter Changelog by date, build or feature. Clear a search with Escape.",
+          "An active record can finish on rescue results. Closing the match or starting again clears the deck.",
+          "Holding a menu key no longer flickers between states. Carrying enough scrap also counts toward hammer readiness.",
+          "Check the effective screen scale in the inventory footer. The run timer starts when play is released after loading.",
+          "Tap G to cycle to carried placement kits. Hold to check a spot, then release. A blocked workbench, work light or trap keeps its kit."
+        ]
+      },
+      "version": "v3.2.139-s96.4-G41.2",
+      "identity": "g41-0c00361cb850"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "v3.2.139-s96.4-C26.1",
+      "identity": "c26-ba7572d93841",
+      "title": "Performance and final quality",
+      "kind": "Private test candidate",
+      "sections": {
+        "District": [
+          "Climb through the Foundry Tap hatch with E and W. The roof now meets the ladder exit. Use E and S to return to the loft.",
+          "Fixed street surfaces share draws within visibility cells. Pursuit can reuse checked paths between adjacent nodes."
+        ],
+        "Controls": [
+          "Fast mouse turns use the same travel limit on smooth and delayed frames. Very large movements are still capped.",
+          "The first inventory preview now prepares during loading."
+        ],
+        "Limits": [
+          "Allow time for the first load. Large fights and tower traversal can still stall. Sustained 60 FPS is unverified.",
+          "Record playback requires the private local music service."
+        ]
+      },
+      "sources": [
+        "RECEIPT.md"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "v3.2.139-s96.4-B25.1",
+      "identity": "b25-46df4b88aaf0",
+      "title": "Saturday Convergence",
+      "kind": "Private integration build",
+      "sections": {
+        "World": [
+          "Explore the Foundry Tap in District, Meridian Mall, Icy Brook, High-Rise Last Stand and the Prison.",
+          "Watch the objective tracker for radio access and extraction. In Icy Brook, recover the fuse and fuel first."
+        ],
+        "Survival": [
+          "Try a different survivor or change outfits. Equipment now uses fitted clothing and new item art.",
+          "Melee reach follows the swing. Infected react to regional damage and can lose abilities.",
+          "Adjust the entire interface from Display. The title ambience is optional. Use a jukebox to play available records."
+        ],
+        "Limits": [
+          "Experimental build. The original recordings require the private music service.",
+          "Long runs, dense encounters, climb animations and some vehicle clearances still need review."
+        ]
+      },
+      "sources": [
+        "RECEIPT.md"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "v3.2.139-s96.4",
+      "identity": "fr-77938b475da3",
+      "title": "Combat physics and world integrity",
+      "kind": "Frozen development build",
+      "sections": {
+        "Combat": [
+          "Added pose-based hit regions, per-pellet identities, melee timing and physical falls.",
+          "The freeze retained open playtest issues with contact, recovery and performance."
+        ]
+      },
+      "sources": [
+        "closeout/FREEZE_IDENTITY.json"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "v3.2.138-s95.5-ASTRA-UI21",
+      "identity": "ui21-c63d5e43217e",
+      "title": "A new view of the outbreak",
+      "kind": "Local preview",
+      "sections": {
+        "Presentation": [
+          [
+            "Choose a title scene from five locations.",
+            "Each map has a separate loading photograph. Turn on Slow title camera in Display for a gentle drift."
+          ],
+          "The two original survivors return as Cal Mercer and Ben Ward. Existing character choices carry over."
+        ],
+        "Interface": [
+          "Set the interface scale from Settings or the inventory. Panels, prompts and item details resize together.",
+          "Use a high-contrast HUD in bright areas. Enable it under Gameplay."
+        ],
+        "Known limits": [
+          "These photographs feature newer map studies. Matches use the Convergence R1 maps."
+        ]
+      },
+      "sources": [
+        "tools/build.py",
+        "evidence/stills.json"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "v3.2.138-s95.5-ASTRA-R1",
+      "identity": "r1-e4d3835ac52e",
+      "title": "Five places to make a stand",
+      "kind": "Local build record",
+      "sections": {
+        "World": [
+          [
+            "More lived-in interiors across all five maps.",
+            "Look for the homes on Willow, the shops in East Gallery and the rooms at Hemlock Lodge.",
+            "The High-Rise boardroom and the Prison intake area also received new dressing."
+          ]
+        ],
+        "Survival": [
+          "A tracker shows the steps remaining before evacuation. It follows the run’s existing objectives."
+        ],
+        "Known limits": [
+          "Wardrobe and sound experiments remained separate previews."
+        ]
+      },
+      "sources": [
+        "11-convergence-r1/README.md",
+        "11-convergence-r1/library/identity.json",
+        "11-convergence-r1/evidence/contributions.json"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "v3.2.138-s95.5",
+      "identity": "2b2035ca",
+      "title": "An inventory built for the field",
+      "kind": "Development candidate",
+      "sections": {
+        "Inventory": [
+          [
+            "Stamped headings, material textures and category colours make gear easier to scan.",
+            "Choose full names or compact icons. Hover over an item for its details.",
+            "The inspect panel groups attachments with the selected item."
+          ],
+          "Individual weapon copies can move between storage and your loadout."
+        ],
+        "Fixes": [
+          "Corrected spare magazine counts and resets between runs.",
+          "Updated loading tips for Icy Brook."
+        ]
+      },
+      "sources": [
+        "eee6d122",
+        "a5f8b3c2",
+        "d1854a96",
+        "47e7e98d",
+        "2ee0e9ae"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "v3.2.137-s94.7",
+      "identity": "20554028",
+      "title": "Pack, inspect and treat wounds",
+      "kind": "Development candidate",
+      "sections": {
+        "Equipment": [
+          "A new inventory brings clothing slots, item filters and two-way container transfers together."
+        ],
+        "Survival": [
+          [
+            "Tap Q to cycle medical supplies and hold to use one.",
+            "Release early to cancel treatment."
+          ]
+        ],
+        "Fixes": [
+          "Medicine cabinets and pantries retain their intended stock. Interact takes the item named in the prompt."
+        ]
+      },
+      "sources": [
+        "12b0153f",
+        "7e715287",
+        "d3daa848",
+        "4903c2a8",
+        "68b5d709"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "version": "v3.2.136-s93.12",
+      "identity": "cf969e94",
+      "title": "Four maps in one build",
+      "kind": "Map integration",
+      "sections": {
+        "World": [
+          [
+            "Brought four separate map revisions together.",
+            "District and Meridian Mall received new passes alongside Icy Brook and High-Rise."
+          ]
+        ],
+        "Scope": [
+          "This map pass covered four of the five locations."
+        ]
+      },
+      "sources": [
+        "cf969e94",
+        "8d0b002e",
+        "89ec6c5b",
+        "3e11b659"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "version": "v3.2.136-s93.11",
+      "identity": "2462116b",
+      "title": "The aftermath of a fight",
+      "kind": "Development candidate",
+      "sections": {
+        "Infected": [
+          "Freshly fallen infected can react to further impacts. More distant bodies use a smaller simulation budget."
+        ],
+        "Effects": [
+          "Separate switches control blood on the screen and on held weapons.",
+          "Refined first-person hands and lens effects."
+        ]
+      },
+      "sources": [
+        "efec5b90",
+        "83952c4c",
+        "9df89c1c",
+        "0c43a9e1..2462116b / s93-fx.js"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "v3.2.135-s92.7",
+      "identity": "0c43a9e1",
+      "title": "Through the tower doors",
+      "kind": "Development candidate",
+      "sections": {
+        "World": [
+          "Reworked High-Rise door surfaces and Icy Brook interiors."
+        ],
+        "Fixes": [
+          "Corrected the Hunter’s claws and a bug that collapsed container loot."
+        ]
+      },
+      "sources": [
+        "3d31a030",
+        "8b2f1fc4",
+        "269fd7ee",
+        "aa6947d3"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "v3.2.134-s91.12",
+      "identity": "f1f575b0",
+      "title": "A bigger Icy Brook",
+      "kind": "Development candidate",
+      "sections": {
+        "World": [
+          [
+            "Expanded the snowbound town’s accessible interiors.",
+            "Explore Main Street’s shops and civic buildings or check the homes on Pine Lane."
+          ]
+        ],
+        "Performance": [
+          "Repeated map visits release earlier weather effects and reuse visibility buffers."
+        ]
+      },
+      "sources": [
+        "300c4fd0",
+        "5150c3f3",
+        "b1848fb4"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "version": "v3.2.133-s90q.2",
+      "identity": "1bd11a6e",
+      "title": "Rain over Meridian",
+      "kind": "Development candidate",
+      "sections": {
+        "Sound": [
+          "New ambience layers alternate with rain. Reverb remained optional."
+        ],
+        "World": [
+          "Revised Mall lighting, the gym desk and the counter area."
+        ]
+      },
+      "sources": [
+        "ed0b9816",
+        "a38713f8"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "version": "v3.2.132-s89qr.10",
+      "identity": "70cf85a5",
+      "title": "Distant voices",
+      "kind": "Development candidate",
+      "sections": {
+        "Sound": [
+          "Distant infected calls now break the silence in Icy Brook and High-Rise."
+        ],
+        "Fixes": [
+          "Rearranging shop loot no longer places a second firearm in the same Mall store."
+        ]
+      },
+      "sources": [
+        "9091cdf4",
+        "7859bc70"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "version": "v3.2.131-s90.2",
+      "identity": "1032c1df",
+      "title": "Refuge supplies",
+      "kind": "Development candidate",
+      "sections": {
+        "World": [
+          "Combined Icy Brook and High-Rise revisions with the infected update."
+        ],
+        "Fixes": [
+          "Preserved the intended wearable item in High-Rise refuge supplies."
+        ],
+        "Known limits": [
+          "An experimental Icy Brook radio change was withdrawn. The previous extraction call stayed in place."
+        ]
+      },
+      "sources": [
+        "91134076",
+        "94e61448",
+        "41dcbe30",
+        "5c3bf247"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "version": "v3.2.130-s89.10",
+      "identity": "6c6c216f",
+      "title": "Choose your survivor",
+      "kind": "Development candidate",
+      "sections": {
+        "Menu": [
+          "A separate title and map selection screen lets you prepare a match before loading the world.",
+          "Expanded the roster with additional survivors."
+        ],
+        "Fixes": [
+          "The survival clock waits for the loading screen to clear.",
+          "The carrier vest stands out better against green clothing. Mall sounds stay in the Mall."
+        ]
+      },
+      "sources": [
+        "7c706578",
+        "aa0f3943",
+        "b0e7a662",
+        "6c661dd7",
+        "f0237b48"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "version": "v3.2.129-s88.14",
+      "identity": "c344d206",
+      "title": "The last stalls at East Market",
+      "kind": "Development candidate",
+      "sections": {
+        "Exploration": [
+          "Picked-over racks, produce tables and a tipped trolley tell the story of the farmers’ market.",
+          "Search Court Line, Amp & Screen and Pixel Palace for supplies that fit each shop."
+        ],
+        "Fixes": [
+          "Cleared the rear service doorway at East Market."
+        ]
+      },
+      "sources": [
+        "b5bd977c",
+        "182c72a1",
+        "8589104d"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "version": "v3.2.124-s87.12",
+      "identity": "7ead28dc",
+      "title": "Back to the gift shop",
+      "kind": "Development candidate",
+      "sections": {
+        "Fixes": [
+          "The Gift & Card shop and its fixtures return on repeat Mall visits.",
+          "Fixed an error when local ambience stopped playing."
+        ]
+      },
+      "sources": [
+        "3a594848",
+        "690f4b2f"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "version": "v3.2.123-s86.5",
+      "identity": "37a8bca9",
+      "title": "Through the trees",
+      "kind": "Development candidate",
+      "sections": {
+        "World": [
+          "Tree trunks use round contact boundaries."
+        ],
+        "Fixes": [
+          "Shots can pass the empty corners beside a trunk. Melee impacts keep their contact point when the hit location is unclear."
+        ]
+      },
+      "sources": [
+        "362c1731",
+        "264f7e5d",
+        "df1bfce2"
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "version": "v3.2.122-s85r.3",
+      "identity": "5c983a0e",
+      "title": "Over the shoulder",
+      "kind": "Development candidate",
+      "sections": {
+        "Camera": [
+          "Corrected the aim point in follow and shoulder views so nearby obstacles behind the survivor don’t draw the aim back."
+        ],
+        "Known limits": [
+          "A change to infected pursuit was reverted after a sight recovery problem."
+        ]
+      },
+      "sources": [
+        "fd7061bf",
+        "e3d34445"
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "version": "v3.2.121-s84.11",
+      "identity": "331a603b",
+      "title": "Faces in the crowd",
+      "kind": "Development candidate",
+      "sections": {
+        "Performance": [
+          "Prepared common head shapes, hairstyles and face textures during loading."
+        ],
+        "Interface": [
+          "Updated the artwork on searchable loot tiles."
+        ]
+      },
+      "sources": [
+        "a143ad8b",
+        "4ba808f3"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "version": "v3.2.120-s83.18",
+      "identity": "9cdb5f65",
+      "title": "Signs after dark",
+      "kind": "Development candidate",
+      "sections": {
+        "World": [
+          "New lettering on the diner’s projecting sign."
+        ],
+        "Equipment": [
+          "Adjusted the sight picture when aiming the Nailgun."
+        ]
+      },
+      "sources": [
+        "87083452",
+        "893fdd22"
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "version": "v3.2.118-s82.16",
+      "identity": "3e983273",
+      "title": "Attachments at a glance",
+      "kind": "Development candidate",
+      "sections": {
+        "Inventory": [
+          "Moved the attachment list above item descriptions."
+        ],
+        "Infected": [
+          "Adjusted how fallen infected settle after hitting the ground."
+        ]
+      },
+      "sources": [
+        "a8bc4974",
+        "7c4acbd8"
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "version": "v3.2.117-mh.11",
+      "identity": "d17e558d",
+      "title": "Different swings",
+      "kind": "Development candidate",
+      "sections": {
+        "Animation": [
+          "The baseball bat and fire axe gained different two-handed poses and swing animations.",
+          "Updated the axe animation so its glove and contact frame read more clearly."
+        ]
+      },
+      "sources": [
+        "dab35cf4",
+        "d17e558d"
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "version": "v3.2.116-s81.11",
+      "identity": "aa350faf",
+      "title": "The diner and the pharmacy",
+      "kind": "Development candidate",
+      "sections": {
+        "District": [
+          [
+            "Rebuilt the interiors of Nite Owl Diner and Rx Pharmacy.",
+            "Moved the dispensary counter to clear the pharmacy’s rear door."
+          ],
+          "Added landing slabs and a climbable ladder to the red-brick apartment fire escape."
+        ]
+      },
+      "sources": [
+        "6a7e948a",
+        "9dfe52de",
+        "5c6479c4"
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "version": "v3.2.115-s80.4",
+      "identity": "f303b0f7",
+      "title": "Reactions to impact",
+      "kind": "Development candidate",
+      "sections": {
+        "Animation": [
+          "Hits of different strengths produced more distinct reactions.",
+          "Adjusted forearms to keep them from crossing during these poses."
+        ]
+      },
+      "sources": [
+        "f303b0f7"
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "version": "v3.2.114-s79.14",
+      "identity": "3a422865",
+      "title": "Tools of survival",
+      "kind": "Development candidate",
+      "sections": {
+        "Equipment": [
+          [
+            "Added more choices for close encounters.",
+            "New finds included the pipe, tire iron, machete and hatchet.",
+            "The spiked plank gained a more distinctive silhouette."
+          ]
+        ]
+      },
+      "sources": [
+        "43ed67df",
+        "898ebb3a",
+        "bcd627fb"
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "version": "v3.2.113-s78.10",
+      "identity": "37d0abbb",
+      "title": "A fair start",
+      "kind": "Development candidate",
+      "sections": {
+        "Fixes": [
+          "Infected movement and player damage wait until the loading overlay clears."
+        ],
+        "Presentation": [
+          "Reframed the rifle in first person."
+        ]
+      },
+      "sources": [
+        "6086a0a9",
+        "8356c2dd"
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "version": "v3.2.112-s77.10",
+      "identity": "3de0e519",
+      "title": "Over the sill",
+      "kind": "Development candidate",
+      "sections": {
+        "Infected": [
+          "Smoothed the Lurker’s crawl into a vault."
+        ],
+        "Fixes": [
+          "Released old window-bar geometry when rebuilding the map."
+        ]
+      },
+      "sources": [
+        "a410cdff",
+        "f19fb9ee"
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "version": "v3.2.111-s76.11",
+      "identity": "c830039b",
+      "title": "Room on the stairs",
+      "kind": "Development candidate",
+      "sections": {
+        "World": [
+          "Opened up the west gallery stairwell to give larger infected more headroom."
+        ],
+        "Fixes": [
+          "Removed a stranded navigation point near the Warden’s office bookcase."
+        ]
+      },
+      "sources": [
+        "980962ad",
+        "ef311986"
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "version": "v3.2.110-s75.8",
+      "identity": "cd8d0032",
+      "title": "A clear path at 22 Oak",
+      "kind": "Development candidate",
+      "sections": {
+        "Fixes": [
+          "Removed a duplicate dining set that interfered with movement through the house and the window landing."
+        ]
+      },
+      "sources": [
+        "dd68a369"
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "version": "v3.2.109-s74.5",
+      "identity": "f7fda86d",
+      "title": "At the bar door",
+      "kind": "Development candidate",
+      "sections": {
+        "Interface": [
+          "The interaction prompt at the bar names the door that will respond."
+        ],
+        "Fixes": [
+          "Restarting clears the previous run’s last known sewer position."
+        ]
+      },
+      "sources": [
+        "ba076521",
+        "1ed40fc2"
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "version": "v3.2.108-s73.4",
+      "identity": "dad4b342",
+      "title": "Search where they fell",
+      "kind": "Development candidate",
+      "sections": {
+        "Survival": [
+          "Search prompts followed the final resting place of a fallen infected.",
+          "Limited how far the body could slide before settling."
+        ],
+        "Performance": [
+          "Reduced the number of objects drawn at the Mall spawn. A frame-rate improvement was not measured."
+        ]
+      },
+      "sources": [
+        "c7c0cdeb",
+        "870ae3a6"
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "version": "v3.2.107-s72.5",
+      "identity": "505d64fc",
+      "title": "Preparing for the finale",
+      "kind": "Development candidate",
+      "sections": {
+        "Performance": [
+          "Prepared the finale beacon before it was needed.",
+          "Reduced redundant lighting work in Meridian Mall."
+        ]
+      },
+      "sources": [
+        "dec5db06",
+        "71513b8d",
+        "ad52d8f2"
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "version": "v3.2.106-s71.9",
+      "identity": "fb06f6e8",
+      "title": "After the glass breaks",
+      "kind": "Development candidate",
+      "sections": {
+        "Fixes": [
+          "Residential window sills stayed solid after the glass broke.",
+          "Adjusted long inventory labels to fit the compact layout."
+        ]
+      },
+      "sources": [
+        "190ec6c0",
+        "e6b8e592"
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "version": "v3.2.105-s70.7",
+      "identity": "b0947ca1",
+      "title": "First aid in third person",
+      "kind": "Development candidate",
+      "sections": {
+        "Animation": [
+          "Using medical spray in third person now shows the survivor treating their forearm.",
+          "Bodies settle from their last physics pose, keeping the arms closer to the body."
+        ]
+      },
+      "sources": [
+        "36c032ce",
+        "f1e72578",
+        "3ea1f128"
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "version": "v3.2.104-s69.1",
+      "identity": "f1409ce0",
+      "title": "At the workbench",
+      "kind": "Development candidate",
+      "sections": {
+        "Inventory": [
+          "Cooking and workbench recipes appeared together when both stations were in reach.",
+          "Kept the Unarmed icon clear of its label."
+        ],
+        "Fixes": [
+          "Loose items stopped reappearing after collection during the same run."
+        ]
+      },
+      "sources": [
+        "ffa14eb9",
+        "6923cb86",
+        "60337203"
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "version": "v3.2.103-s68.2",
+      "identity": "cfe39aff",
+      "title": "Light in the Mall",
+      "kind": "Development candidate",
+      "sections": {
+        "Visibility": [
+          "Retuned the flashlight for Meridian Mall."
+        ],
+        "Controls": [
+          "Mouse sensitivity, axis inversion and first-person hand visibility now persist between sessions."
+        ]
+      },
+      "sources": [
+        "b5de833f",
+        "s68-l8-launch-ui.js"
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "version": "S65",
+      "identity": "4ebd00a4",
+      "title": "When your back is to the wall",
+      "kind": "Camera checkpoint",
+      "sections": {
+        "Camera": [
+          "The third-person camera rises above the shoulder when a wall blocks the view. Under a low ceiling it draws closer instead."
+        ]
+      },
+      "sources": [
+        "4ebd00a4",
+        "1c5656b0"
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "version": "Prison V5.5",
+      "identity": "dbe753f5",
+      "title": "Inside the facility",
+      "kind": "Map integration",
+      "sections": {
+        "Prison": [
+          "Brought the revised facility layout into the survival build."
+        ],
+        "Scope": [
+          "This update covered the Prison map only."
+        ]
+      },
+      "sources": [
+        "dbe753f5"
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "version": "v3.2.44-development.S34-gore.5",
+      "identity": "4f332730",
+      "title": "Visible impact stages",
+      "kind": "Development candidate",
+      "sections": {
+        "Infected": [
+          "Revised how successive blunt impacts change the appearance of infected.",
+          "Adjusted the visual response to firearm hits."
+        ]
+      },
+      "sources": [
+        "4f332730"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "version": "v3.2.18-hands.S17",
+      "identity": "72bdf43b",
+      "title": "A better grip",
+      "kind": "Follow-up build",
+      "sections": {
+        "First person": [
+          "Corrected the orientation of the hand holding a grenade. The thumb now sits on the inside, next to the lever."
+        ]
+      },
+      "sources": [
+        "9d3a00d7",
+        "dd2d2478"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "version": "v3.2.17-asset-polish.S16",
+      "identity": "1280faaf",
+      "title": "At rest",
+      "kind": "Integration milestone",
+      "sections": {
+        "First person": [
+          "Adjusted the resting poses of the sledgehammer and fire axe."
+        ],
+        "Fixes": [
+          "Corrected a jumping trigger finger in the pistol animation."
+        ]
+      },
+      "sources": [
+        "5c799fa4",
+        "916228ff",
+        "1f15d29e"
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "version": "v3.2.8-deeper-mall.S07-smoke.1",
+      "identity": "dc8d5632",
+      "title": "Greenery in the concourse",
+      "kind": "Playtest build",
+      "sections": {
+        "Mall": [
+          "Added fuller tree crowns to the planting islands and developed the anchor area."
+        ]
+      },
+      "sources": [
+        "87c6d72a",
+        "21a35a2e",
+        "627ed172"
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "version": "v3.1.24-SP-smoke",
+      "identity": "9e2af150",
+      "title": "A new Meridian floor plan",
+      "kind": "Playtest build",
+      "sections": {
+        "Mall": [
+          "Brought the fourth layout study for the third Mall design into a playable build."
+        ],
+        "Known limits": [
+          "The architecture was still in development."
+        ]
+      },
+      "sources": [
+        "0e352458",
+        "805afe2b"
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "version": "v3.1.22-SP",
+      "identity": "48dcd621",
+      "title": "After the run",
+      "kind": "Development candidate",
+      "sections": {
+        "Fixes": [
+          "A held input is less likely to carry through to a choice on the results screen."
+        ]
+      },
+      "sources": [
+        "558091e2",
+        "475e6a08"
+      ]
+    },
+    {
+      "date": "2026-08-22",
+      "version": "v3.0-SLICE1",
+      "identity": "b4a27ddd",
+      "title": "A steadier survival run",
+      "kind": "Development checkpoint",
+      "sections": {
+        "Fixes": [
+          "Corrected a repeated firing error that could interrupt play."
+        ],
+        "Known limits": [
+          "The wider investigation into interrupted runs remained open."
+        ]
+      },
+      "sources": [
+        "65c0ff5e",
+        "d61aaf64",
+        "d8acfeac"
+      ]
+    },
+    {
+      "date": "2026-08-19",
+      "version": "v2.15-WN14",
+      "identity": "03f78e93",
+      "title": "Revisiting the survival interface",
+      "kind": "Marathon build",
+      "sections": {
+        "Interface": [
+          "Included revisions to the inventory and the in-game status display in a rebuilt candidate."
+        ]
+      },
+      "sources": [
+        "5ee4b8f4",
+        "edd8f58b",
+        "af0c0af9"
+      ]
+    },
+    {
+      "date": "2026-08-06",
+      "version": "v2.12-WN9",
+      "identity": "b8056e11",
+      "title": "Light in the windows",
+      "kind": "Marathon build",
+      "sections": {
+        "District": [
+          "Added a second apartment and improved lamp lighting."
+        ],
+        "Survival": [
+          "Retuned ammo availability and reorganized the trait tree around branches."
+        ]
+      },
+      "sources": [
+        "edabd538",
+        "a6c76e06",
+        "4e3ffdca"
+      ]
+    },
+    {
+      "date": "2026-08-03",
+      "version": "v2.10-WN7",
+      "identity": "766ef724",
+      "title": "Supplies around the block",
+      "kind": "Marathon build",
+      "sections": {
+        "Development": [
+          "Combined map, infected and loot revisions in one playable build."
+        ]
+      },
+      "sources": [
+        "6f955532",
+        "370fabf3",
+        "fefd610f"
+      ]
+    },
+    {
+      "date": "2026-07-22",
+      "version": "v2.0-EC",
+      "identity": "d26a35cc",
+      "title": "Listen for trouble",
+      "kind": "Marathon 2 candidate",
+      "sections": {
+        "Sound": [
+          "Ambience changes from zone to zone. Threat music responds to the action."
+        ],
+        "Known limits": [
+          "This experimental build recorded individual features. Its full playthrough was disputed."
+        ]
+      },
+      "sources": [
+        "a95a62ec",
+        "cbbff361",
+        "docs/agent-runs/2026-07-22-marathon-2-forensic-audit-validation/"
+      ]
+    },
+    {
+      "date": "2026-07-21",
+      "version": "v1.5-DSC",
+      "identity": "981c49b7",
+      "title": "Surviving the District",
+      "kind": "Marathon candidate",
+      "sections": {
+        "Survival": [
+          [
+            "Threats escalate across several waves.",
+            "Common infected evolve and special infected join on a schedule."
+          ],
+          "Added supply calls, barricades and trait choices."
+        ],
+        "Interface": [
+          "Review a death summary and start another run."
+        ]
+      },
+      "sources": [
+        "f0782bd6",
+        "f66bb543",
+        "1915020b",
+        "fb9a59cf"
+      ]
+    },
+    {
+      "date": "2026-07-20",
+      "version": "v1.5-E",
+      "identity": "7a0be2b3",
+      "title": "Beyond the centre",
+      "kind": "Experimental candidate",
+      "sections": {
+        "District": [
+          [
+            "The map expanded in three directions.",
+            "Explore downtown to the east, industry to the south and a suburban cul-de-sac to the west."
+          ]
+        ],
+        "Survival": [
+          "Added carry weight, crafting at a workbench and barricades that infected can breach."
+        ],
+        "Known limits": [
+          "This candidate was rejected. The planned northern expansion was left out."
+        ]
+      },
+      "sources": [
+        "d3b86f9c",
+        "5a00beee",
+        "80a5c671",
+        "c2f1a44d"
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "version": "v1.0",
+      "identity": "b58aacd7",
+      "title": "A foundation for new maps",
+      "kind": "Development checkpoint",
+      "sections": {
+        "Development": [
+          "Reorganized the game runtime while preserving the existing play loop."
+        ]
+      },
+      "sources": [
+        "b58aacd7"
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "version": "v0.8.2",
+      "identity": "642492af",
+      "title": "Pressure on the streets",
+      "kind": "Development candidate",
+      "sections": {
+        "Survival": [
+          "Revisited playability and the level of threat after the first District survival test."
+        ]
+      },
+      "sources": [
+        "642492af"
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "version": "v0.8.1",
+      "identity": "c4ab01d1",
+      "title": "District survival",
+      "kind": "Development candidate",
+      "sections": {
+        "Survival": [
+          "Reworked the District survival loop after the first combat build."
+        ],
+        "Known limits": [
+          "The playtest was put on hold for further changes."
+        ]
+      },
+      "sources": [
+        "17e3d73c",
+        "642492af"
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "version": "v0.8",
+      "identity": "dc6596a6",
+      "title": "Combat and run flow",
+      "kind": "Development candidate",
+      "sections": {
+        "Development": [
+          "Built a playable foundation for combat and run flow."
+        ],
+        "Known limits": [
+          "Early testing put this version on hold."
+        ]
+      },
+      "sources": [
+        "dc6596a6",
+        "bb271820"
+      ]
+    },
+    {
+      "date": null,
+      "version": "v0.7",
+      "identity": "a2b88d9a",
+      "title": "District Slice",
+      "kind": "Preserved build",
+      "sections": {
+        "District": [
+          [
+            "A new street junction leads to an alley, a pond basin and a rooftop fire escape.",
+            "Local lamps and a flashlight light the way after dark."
+          ]
+        ],
+        "Exploration": [
+          "Search containers and navigate using a north-up minimap. Infected can follow routes through the streets."
+        ]
+      },
+      "sources": [
+        "docs/history/ZOMBIE_SURVIVORS.md",
+        "v0.7/zombie-survivors.html"
+      ]
+    },
+    {
+      "date": null,
+      "version": "v0.6",
+      "identity": "a2b88d9a",
+      "title": "Block Siege",
+      "kind": "Preserved prototype",
+      "sections": {
+        "Systems": [
+          "Tested waves, mutation choices, inventory, sound controls and a death summary."
+        ],
+        "Known limits": [
+          "The arena was rejected as a direction. The build survives as a systems experiment."
+        ]
+      },
+      "sources": [
+        "docs/history/ZOMBIE_SURVIVORS.md",
+        "DISPOSITION_v0.6.md"
+      ]
+    },
+    {
+      "date": null,
+      "version": "v0.5",
+      "identity": "a2b88d9a",
+      "title": "City Block",
+      "kind": "Preserved prototype",
+      "sections": {
+        "Setting": [
+          "An early city-block map, preserved before the District design."
+        ]
+      },
+      "sources": [
+        "docs/history/ZOMBIE_SURVIVORS.md",
+        "v0.5/"
+      ]
+    },
+    {
+      "date": null,
+      "version": "v0.4",
+      "identity": "a2b88d9a",
+      "title": "Quarantine Yard",
+      "kind": "Preserved prototype",
+      "sections": {
+        "Setting": [
+          "An early survival map set in a quarantine yard."
+        ]
+      },
+      "sources": [
+        "docs/history/ZOMBIE_SURVIVORS.md",
+        "v0.4/"
+      ]
+    },
+    {
+      "date": null,
+      "version": "v0.3.1",
+      "identity": "a2b88d9a",
+      "title": "Controls and hit detection",
+      "kind": "Preserved prototype",
+      "sections": {
+        "Fixes": [
+          "The build title records adjustments to controls and instant hit detection."
+        ]
+      },
+      "sources": [
+        "docs/history/ZOMBIE_SURVIVORS.md",
+        "v0.3/"
+      ]
+    },
+    {
+      "date": null,
+      "version": "v0.2",
+      "identity": "a2b88d9a",
+      "title": "The second prototype",
+      "kind": "Preserved prototype",
+      "sections": {
+        "Archive": [
+          "Both a stable build and a larger unstable experiment survive. No detailed change list was recorded."
+        ]
+      },
+      "sources": [
+        "docs/history/ZOMBIE_SURVIVORS.md",
+        "v0.2/",
+        "archive-unstable/"
+      ]
+    },
+    {
+      "date": null,
+      "version": "v0.1",
+      "identity": "a2b88d9a",
+      "title": "First playable",
+      "kind": "Preserved prototype",
+      "sections": {
+        "Archive": [
+          "The earliest preserved Zombie Survivors builds include a stable prototype and an experimental first playable."
+        ],
+        "Record": [
+          "The original release date and individual changes are unknown. The archive was committed on July 16, 2026."
+        ]
+      },
+      "sources": [
+        "docs/history/ZOMBIE_SURVIVORS.md",
+        "v0.1/",
+        "archive-unstable/"
+      ]
+    }
+  ]
+}
