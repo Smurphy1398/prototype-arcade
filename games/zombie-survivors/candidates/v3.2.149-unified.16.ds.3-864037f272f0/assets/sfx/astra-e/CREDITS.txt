@@ -1,0 +1,40 @@
+# Astra E sound credits
+
+Keep this file with the sound bank and expose it through the receiving game's credits or documentation.
+
+## SoundBible recordings
+
+The Koenig, DiAngelo and Ford recordings are licensed under [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/). The individual recording pages identify each creator. The ledger identifies every edited file, the source recording, its byte identity and the processing applied.
+
+- [Glass Breaking](https://soundbible.com/1761-Glass-Breaking.html) by Mike Koenig. The recording is unchanged. Playback applies gain and spatial mixing.
+- [Monster Growl](https://soundbible.com/768-Monster-Growl.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Zombie Moan](https://soundbible.com/1035-Zombie-Moan.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Bite](https://soundbible.com/950-Bite.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Zombie Gets Attacked](https://soundbible.com/1040-Zombie-Gets-Attacked.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Pump Shotgun](https://soundbible.com/1401-Pump-Shotgun.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Loading Shotgun](https://soundbible.com/1403-Loading-Shotgun.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Baseball Bat Swing](https://soundbible.com/750-Baseball-Bat-Swing.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Realistic Punch](https://soundbible.com/2069-Realistic-Punch.html) by Mark DiAngelo. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Upper Cut](https://soundbible.com/993-Upper-Cut.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Jab](https://soundbible.com/995-Jab.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Footsteps](https://soundbible.com/911-Footsteps.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Walking](https://soundbible.com/1245-Walking.html) by Stephan Moebius. Individual page license: Public Domain. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Climbing Mt Everest](https://soundbible.com/685-Climbing-Mt-Everest.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Walking On Gravel](https://soundbible.com/1432-Walking-On-Gravel.html) by Caroline Ford. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+- [Dropped Wooden Floor](https://soundbible.com/715-Dropped-Wooden-Floor.html) by Mike Koenig. Individual page license: Attribution 3.0. Edited excerpts appear in the bank. Per-file edits are in sound-sources.json.
+
+## Firearm recordings
+
+[The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each derived report names the source file, checksum, excerpt frame, conversion and processing. Named weapon sounds use representative recordings and designed timbres, including proxies for the battle rifle, heavy sniper, LMG and Boomstick. The 16 kHz first-playback versions have a separate embedded-sources.json ledger.
+
+## Comparison recordings
+
+The historical A/B samples retain their source bytes. The comparison ledger credits Kenney, qubodup, The Free Firearm Sound Library and ZSS S54. Keep the credits with the listening reels. The archived owner review includes references to commercial-game recordings. Those files are absent from the delivery.
+
+## Added in Sound Studio 1.1
+
+Winter woodland, shelter air, standby power and tower interior are original procedural recordings with two takes each. The compact bat, Walker, Lurker, Runner and Brute cues are 16 kHz companded edits of the Koenig recordings credited above. The compact axe is original synthesis. The embedded ledger gives each parent and the processing applied. The S88-14 listening reel captures the game's native synth and CC0 gun recordings alongside the credited Astra E bank.
+
+## Original work
+
+The remaining sounds were designed for Zombie Survivors using the included synthesis and editing sources. The original music used for private performance testing remains in the owner's music collection. No music track is packaged.

@@ -1,0 +1,44 @@
+{
+ "schema": "arcade.candidate_snapshot.v1",
+ "game": "Zombie Survivors",
+ "candidate_version": "v3.2.149-unified.16.ds.3",
+ "lineage": "unified (Astra labs)",
+ "predecessor_candidate": "v3.2.149-unified.16.ah.9-74b8a18c5211",
+ "channel": "Candidate",
+ "identity_line": "v3.2.149-unified.16.ds.3 · unified-864037f272f0",
+ "source": {
+  "commit": "ddfffe8e9feeef124a88e83c81cbb7c14e54b2ca",
+  "build_id": "unified-864037f272f0"
+ },
+ "file_hashes": "FILES.json",
+ "artifact": "166 own files, 31 MB; 1756 equal files are read from v3.2.149-unified.16.ah.9-74b8a18c5211",
+ "receiver": "none: nothing is sent",
+ "not_included": [
+  "Records that were not released",
+  "Co-op relay and shared run archive (need the game's own server)"
+ ],
+ "third_party_audio": "Some sound files are third-party placeholders from Valve games (Half-Life 2, Left 4 Dead, Left 4 Dead 2), used in a noncommercial experiment. Not CC0. No permission from or affiliation with Valve is claimed.",
+ "status": "CANDIDATE / NOT OWNER ACCEPTED",
+ "owner_accepted": false,
+ "immutability": "Never overwrite; a later candidate gets its own folder. The folder v3.2.149-unified.16.ah.9-74b8a18c5211 must stay too: this version reads from it.",
+ "what_is_new": [
+  "The jukebox plays: 12 records, fetched only when you put one on.",
+  "The death scene plays in full, and its pictures are prepared while loading: in staged runs with a slow graphics driver the freeze after the blow fell from 3.5 to 14 seconds to under 0.25 (three pairs, one PC, new browser profile, but not a true first visit).",
+  "Gasoline from your bag goes into a dry car when you start it, from 20 up; red cans go first.",
+  "The bag shows a painted picture of your character first instead of a white panel, on slow drivers too.",
+  "At the moment of the hit the knife blade is seen far more often, the katana blade a little more often.",
+  "The bag, storage places and the craft list open with fewer stops; gun pictures no longer wait after a new wave.",
+  "After healing, the picture gets its full colour back."
+ ],
+ "known_residuals_disclosed": [
+  "The death freeze was measured on one PC only. On a first visit the preparation is not always complete, so a stop at the first death is still possible.",
+  "The preparation for the death scene adds about 1 second to a start, 3 to 5 seconds on a first visit. Two of seven first starts in our test took 79 and 154 seconds; the cause is not known. 16.ds.2 had no start over 73 seconds in the same test.",
+  "Late waves are slow: about 15 to 21 pictures a second on the owner's laptop from wave 8 on.",
+  "On some graphics drivers the first storage place can still stop the game for several seconds.",
+  "District: about a third of a late wave arrives very late, some infected perhaps never.",
+  "Driving is off until you press W again in the car, or switch it on in Settings, Controls.",
+  "Arms look long at a high field of view; charging infected can jerk when they grab and fall.",
+  "Co-op and the shared run archive need the game's own server and do not work here.",
+  "Nobody has played a whole normal match on this version yet."
+ ]
+}
