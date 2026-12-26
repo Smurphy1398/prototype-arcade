@@ -3,6 +3,38 @@
  "latest": "16.ds.2",
  "versions": [
   {
+   "version": "16.ds.3",
+   "name": "v3.2.149-unified.16.ds.3",
+   "build": "unified-864037f272f0",
+   "source": "ddfffe8e9feeef124a88e83c81cbb7c14e54b2ca",
+   "date": "2026-12-25",
+   "status": "preview, not accepted yet",
+   "sizeMB": 32,
+   "folder": "./zombie-survivors/candidates/v3.2.149-unified.16.ds.3-864037f272f0/",
+   "files_sha256": "a9e46a9ee3626fc9f6d8f3b4ea5fc5664abbec660f525da4f7f9a5f1c73e2ff4",
+   "candidate_sha256": "959f65234957049e49da80a5a1409d6011dbe393c9448390118fef1466074bea",
+   "new": [
+    "The jukebox plays: 12 records, fetched only when you put one on.",
+    "The death scene plays in full, and its pictures are prepared while loading: in staged runs with a slow graphics driver the freeze after the blow fell from 3.5 to 14 seconds to under 0.25 (three pairs, one PC, new browser profile, but not a true first visit).",
+    "Gasoline from your bag goes into a dry car when you start it, from 20 up; red cans go first.",
+    "The bag shows a painted picture of your character first instead of a white panel, on slow drivers too.",
+    "At the moment of the hit the knife blade is seen far more often, the katana blade a little more often.",
+    "The bag, storage places and the craft list open with fewer stops; gun pictures no longer wait after a new wave.",
+    "After healing, the picture gets its full colour back."
+   ],
+   "known": [
+    "The death freeze was measured on one PC only. On a first visit the preparation is not always complete, so a stop at the first death is still possible.",
+    "The preparation for the death scene adds about 1 second to a start, 3 to 5 seconds on a first visit. Two of seven first starts in our test took 79 and 154 seconds; the cause is not known. 16.ds.2 had no start over 73 seconds in the same test.",
+    "Late waves are slow: about 15 to 21 pictures a second on the owner's laptop from wave 8 on.",
+    "On some graphics drivers the first storage place can still stop the game for several seconds.",
+    "District: about a third of a late wave arrives very late, some infected perhaps never.",
+    "Driving is off until you press W again in the car, or switch it on in Settings, Controls.",
+    "Arms look long at a high field of view; charging infected can jerk when they grab and fall.",
+    "Co-op and the shared run archive need the game's own server and do not work here.",
+    "Nobody has played a whole normal match on this version yet."
+   ]
+  },
+  {
    "version": "16.ds.2",
    "name": "v3.2.149-unified.16.ds.2",
    "build": "unified-aa69dccaa1b3",
