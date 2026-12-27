@@ -1,0 +1,453 @@
+v3.2.149-unified.16.sm2.1 · unified-bc805b890d9e
+2026-12-27   v3.2.149-unified.16.sm2.1   Survival Maturation II
+Pantry weapons rest on the shelf inside the house. The same weapons and pickup rules still apply.
+Inventory icons wait for their shaders to finish. A failed optional preview can no longer block a ready survivor portrait.
+This is an experimental build. Mall frame pacing and late-wave performance are still under investigation.
+An alternate Banshee camera is available for isolated testing only. The standard camera remains active.
+
+2026-12-25   v3.2.149-unified.16.mat.7   After Hours
+The last boss no longer gets stuck in the garage. The radio opens at the latest three minutes after he appears.
+The last wave comes in groups, except on District. More infected hunt you on the way to the radio.
+The helicopter lands farther away, with a crackling radio and drums.
+Icy Brook turns to winter night, with a moon, warm windows and larger Christmas lights.
+Infected follow you up the stairs of the chapel, the cottage and the farm.
+The High-Rise has real lanterns and darker doors.
+Behind a shut door you have about 45 seconds of quiet. Then they come for the door. Hunters and other specials do not wait.
+Searches give more ammunition, most of all on Icy Brook.
+A single click lands sooner when the frame rate is low. Quick series are as fast as before.
+The knife slashes, and stabs when you aim. The katana has wide cuts. Both are stronger than before.
+A grazing jab no longer throws the head back. Bosses no longer shrink when hit.
+Miss the helicopter and it comes back to another landing zone, instead of sending you straight into overtime.
+Bosses mostly arrive one at a time and away from the landing zone.
+Getting aboard plays an evacuation scene and ends with a result card.
+A ring on the ground shows the real landing zone. The light beam is only there when it matters.
+A match can no longer get stuck because the final boss never came.
+Several Alpha Hunters share one health bar.
+The last boss no longer keeps you waiting for minutes on the Mall.
+The Banshee Alpha floats and has her own cry.
+The last boss also comes when you are inside a house.
+Search the body of every boss you fight: ammunition, medicine and sometimes a heavy weapon.
+One molotov no longer nearly kills a Tank. Several guns do more against bosses.
+You carry more grenades and molotovs. The flamethrower is in the game.
+Riot armour that wears down and can be replaced by a spare from your bag.
+Weapon mods, six new perks and the katana.
+The riot helmet and the katana on your back can be seen from outside.
+Riot helmet, vest and katana stay on your body in the death scene.
+Fast clicks count: a shot you press a moment too early is fired as soon as the gun is ready.
+Third-person arms with melee weapons were reworked.
+Walkers and Runners bite and tear until the end of the death scene.
+Boomers burst and leave remains. Hunters and Lurkers have a new leap.
+Walkers' and Runners' necks no longer come out through the jaw. A few special infected still show a bulge.
+A kill with a pipe or a blade leaves its splatter and a small patch, no longer a wide pool. You get bloody more slowly, and it fades. Bloody shoes leave footprints.
+Blows push you back smoothly, and recoil moves in a curve.
+Low health is a red rim: faint when hurt, strong when you are nearly dead. Spitter bile is a green one.
+The Brute's neck stays closed when it swings.
+Crafting shows picture cards with what you need and what you have. Right-click an item to see what it makes.
+One tap of E finishes a search. Tap E at a car door to get in.
+Vault through a window with one or two boards.
+Sit on sofas, chairs, beds and benches.
+Dropped cloth, parts and bottles have their own shape. Stacked crates are easier to see.
+Containers you can still search show a small picture when you are close.
+Shops have real-looking goods. Small scenes with loot lie off the road.
+Bedroom doors open into the room.
+Glass cracks and shatters with sound. Infected voices are more even.
+Shattering many windows at once no longer drowns everything else.
+Sofas no longer block cellar stairs.
+Windows take several blows and show it. Infected climb low fences instead of walking round.
+From wave 3 a wave fills up over 9 to 15 seconds.
+Homes on District show who lived there: a half-packed suitcase, a pantry, a barred door. The evacuation radio has a mast with a red lamp.
+The Sawer no longer freezes the game for seconds while it looks for a way in.
+High-Rise: the worst route-search freezes are shorter.
+The check on resting bodies costs less late in a match.
+Crowds on fire cost much less to draw.
+Dead bodies at rest cost a little less to draw.
+Your legs are visible unless you turned them off. Blood (Settings, Carnage) was already High by default and stays there.
+After Hours was tested in staged scenes. Nobody has played a whole normal match on it.
+In a crowd you often cannot see the blade of the knife or the katana at the moment of the hit.
+On District about a third of the infected take longer than three quarters of a minute to reach you.
+There is no real pause between waves yet.
+In the flats and the lodge on Icy Brook infected still follow badly on the stairs.
+Late waves are still slow, above all with a crowd around you.
+Pressing W twice in a car switches driving on and keeps it on. You can switch it off in Settings.
+Ambulance seats do not work.
+Three boards are mostly still too high to vault.
+Infected that search by sound are not switched on yet: too few of them reached a loud player.
+On District a whole building may now and then have no pictures on its containers.
+High-Rise: the overtime boss can take 30 to 80 seconds to arrive.
+A loud player still meets somewhat more infected than before the sprint.
+The new sounds were measured, not listened to.
+One window board can hold a single infected for one to two minutes.
+The Boomer's burst, both leaps and the knife still look weak.
+Most messages in the middle of the screen are gone. A boss shows its name once.
+Everything about the helicopter is in the panel on the left and on its mark in the world.
+A boss falls with a sound instead of a message.
+The gold skill point and care package banners are gone, and so are the long overtime line and the reload tips.
+Found notes stay in their own panel. No boss wears the red ball any more.
+
+2026-12-17   v3.2.143-s100.7   Engine experiments and fixes
+Prison: when a wave owes a Brute that cannot reach you from the start ledge, the other infected now keep arriving. The Brute stays owed and can still come once it can reach you.
+In follow and shoulder view, infected on screen are now updated like infected on screen in first person.
+Distant infected now limp and drop an arm after leg and arm damage, as near ones do.
+Corpses settle with less work (about a quarter less per body in our test). Infected that nobody can see may skip their pose for up to two seconds; it is brought up to date before they come into view or anything touches them. In our late-wave tests overall speed is about the same as the previous build.
+
+2026-12-17   v3.2.142-s99.12   Faster late waves
+Late waves run clearly faster: in our tests about a third more frames on District, a quarter more on the Mall and about 15 percent more on Prison. Stutters are much rarer.
+Drawing repeats far less work for things that have not changed. Nothing was removed: same crowds, bodies, loot, lighting, view distance and resolution.
+On District and the Mall, infected that are far away or not fighting think a little less often and are drawn smoothly in between. Anyone close to you, attacking, reacting or using an ability still updates every frame.
+Skills open faster when you press L.
+Fixed a Brute's footsteps that could throw its body far away at very low frame rates.
+Late waves still run below 60 FPS.
+Infected still often fail to find the walking route to the 5 Willow roof.
+On Prison, new arrivals can pause when a Brute is due and you stand where a Brute cannot go.
+A body hit while it is falling can stop in the air, as before.
+
+2026-12-16   v3.2.141-s98.8   Cheaper crowds, steady time
+The game no longer drops into slow motion when the picture slows down. Movement, infected, waves and timers keep real speed down to about 10 FPS.
+After a long freeze the game moves on by one ordinary step, so no burst of damage waits for you.
+Automatic weapons fire at the same rate at low frame rates instead of losing shots.
+Late waves can feel harder than before, because they used to run slower than real time.
+New infected cost much less to bring in. One is only built once its place is approved, and the building itself costs roughly half as much.
+Crowds and fresh bodies need far fewer drawing steps. Wounds, lost limbs, outfits and hit areas are unchanged.
+The hitch about half a minute into a wave, when several infected are sent after you at once, is spread over a few frames.
+High-Rise: waves no longer wait a long time for a Brute that could not find its way in.
+Bodies that never came to rest now do, exactly where they lie.
+On the High-Rise lifts, bodies, blood and severed parts travel with the cab.
+A fresh body behind a window is now tinted by the glass like everything else behind it.
+Late waves still run well below 60 FPS.
+Opening skills and the change between waves still cause a short pause, as long as before.
+Infected still often fail to find the walking route to the 5 Willow roof.
+A body hit while it is falling can stop in the air, as before.
+
+2026-12-15   v3.2.140-s97.11   Engine performance
+Opening a container in a crowd no longer triggers a large AI spike in the same frame.
+Storage and bags with many unfamiliar items open sooner. Item pictures fill in over a fraction of a second.
+Bodies at rest cost less to draw, so late waves run somewhat faster. Every body stays searchable, with its wounds.
+Shaders for icons, portraits and common materials are prepared during loading.
+The saved log now tells whether the game or the browser was stuck during a pause, and names any shader that arrived late.
+Late waves still run well below 60 FPS.
+The longest freezes in the last owner match were not reproduced, so they may still occur.
+
+2026-12-15   v3.2.139-s96.4-L64.2   Survival refinement
+Watch for breaks between pushes, boss warnings and smoke from supply drops. Dispatch now gives floor and route cues for pickup.
+The F9 panel separates wave pressure from residents. Large infected have revised routes through the Mall, and barricade vaults check the landing.
+Search the sporting displays and Side B bins. Check Maintenance in B1 for main and emergency lights. Choose a longer night in Mall setup.
+Press E again to take a single small find after a pat-down. Look for new clothing in shops, homes and lockers.
+Try 58 new cosmetic pieces on the live survivor preview. Outfits, hands, held items and movement have new detail.
+Infected have revised strides, reactions, falls and persistent wounds.
+Keep looking around on the walk to Dispatch. Resume restores mouse capture after a focus loss. Inventory skips hidden world draws.
+F9 hides the panel while recording continues. Shift+F9 saves a report. Recover recent lives in Settings under Performance logs in the same browser profile at this address.
+
+2026-12-14   v3.2.139-s96.4-K55.8   Engine recovery
+F9 shows or hides readings. Shift+F9 saves recent performance spikes, even with the display hidden. The same download is available from Pause and the run report.
+Ordinary stair jumps and one-storey drops are safer. High drops still hurt.
+Revised scene preparation, pursuit searches, drawing and inventory updates. Private development readings start visible.
+
+2026-12-14   v3.2.139-s96.4-J49.9   Night Shift recovery
+F9 toggles frame time, FPS and your location. Faster map preparation, longer food court highlights and revised pursuit routes.
+Watch for boss warnings. Face a ladder to climb or look at the fallen to search. Updated grips, sight marks, reactions and falls.
+Look for specialist stock in matching stores and cases. Check Craft for leads and watch the map for dispatch caches. Standard rescue starts after the wave 16 finale.
+
+2026-12-13   v3.2.139-s96.4-H42.3   Night shift
+Look for the inventory shortcuts as you load. Tab opens the bag and L opens skills. The game prepares more of the inventory artwork before you enter.
+District pursuers can reuse clearance checks on level streets. Close pursuit checks and rain shelter tests take a smaller set of nearby surfaces into account. High-Rise can share route checks when several infected hear the same alert. The game skips drawing more objects entirely outside the camera view.
+Long matches, a crowded roof and restarting can still hitch. See Last call for the rescue routes and combat changes.
+
+2026-12-12   v3.2.139-s96.4-G41.2   Last call
+Follow the new signs through the Mill collector. Check the evacuation banner when you leave the ring. It shows when boarding pauses or slips. Watch the hatch above Foundry Tap. The infected can climb after you.
+Look for the marked supply chest. County Road 6 West now follows the compass.
+Updated all five skies, parked vehicle surfaces, storage and room fittings. Inspect the new survivor clothing, grips and equipment details.
+Infected have new movement and injury reactions. Physical falls, recovery and remains follow the same damage decisions.
+Choose How to play in New Game for the wave target, radio steps and field controls.
+Icy Brook tracks the nearer missing relay supply. Search both sites, stay inside Signal Ridge for 18 seconds, then visit the lodge phone and call from Orchard Road Refuge.
+Tap G to select a flare. Hold and release G to land it near the pickup on the same floor. A signal saves up to ten seconds and draws infected. Watch the boarding bar as you move.
+The boarding perimeter follows the county ground. A supply marker now includes distance and direction.
+When the landing is on another floor, follow the map line to the next ascent or descent. Distance follows the map and is approximate.
+High-Rise tracks the cell, log and roof transmitter. Backing out before confirming the landing leaves Channel 71 available.
+Wave credit needs participation and combat. Check progress in the dispatch panel.
+Inspect the first item as storage opens. County supplies register on search. Review bench costs from Bag → Craft, and check hammer materials before building.
+Supply drops have visible gold corner straps. A boss reward now tells you which item reached your bag or why it could not be granted.
+Tab → Craft now points to a workbench. Open Places to search for nearby unopened containers by type. Contents vary.
+Quick craft checks the live recipe. Portable benches and campfires require access on the same level. A drop receipt lists accepted supplies.
+The run report distinguishes credited, missed and unfinished waves. A repeated finale check counts the same wave only once.
+Filter Changelog by date, build or feature. Clear a search with Escape.
+An active record can finish on rescue results. Closing the match or starting again clears the deck.
+Holding a menu key no longer flickers between states. Carrying enough scrap also counts toward hammer readiness.
+Check the effective screen scale in the inventory footer. The run timer starts when play is released after loading.
+Tap G to cycle to carried placement kits. Hold to check a spot, then release. A blocked workbench, work light or trap keeps its kit.
+
+2026-12-12   v3.2.139-s96.4-C26.1   Performance and final quality
+Climb through the Foundry Tap hatch with E and W. The roof now meets the ladder exit. Use E and S to return to the loft.
+Fixed street surfaces share draws within visibility cells. Pursuit can reuse checked paths between adjacent nodes.
+Fast mouse turns use the same travel limit on smooth and delayed frames. Very large movements are still capped.
+The first inventory preview now prepares during loading.
+Allow time for the first load. Large fights and tower traversal can still stall. Sustained 60 FPS is unverified.
+Record playback requires the private local music service.
+
+2026-12-12   v3.2.139-s96.4-B25.1   Saturday Convergence
+Explore the Foundry Tap in District, Meridian Mall, Icy Brook, High-Rise Last Stand and the Prison.
+Watch the objective tracker for radio access and extraction. In Icy Brook, recover the fuse and fuel first.
+Try a different survivor or change outfits. Equipment now uses fitted clothing and new item art.
+Melee reach follows the swing. Infected react to regional damage and can lose abilities.
+Adjust the entire interface from Display. The title ambience is optional. Use a jukebox to play available records.
+Experimental build. The original recordings require the private music service.
+Long runs, dense encounters, climb animations and some vehicle clearances still need review.
+
+2026-12-12   v3.2.139-s96.4   Combat physics and world integrity
+Added pose-based hit regions, per-pellet identities, melee timing and physical falls.
+The freeze retained open playtest issues with contact, recovery and performance.
+
+2026-12-12   v3.2.138-s95.5-ASTRA-UI21   A new view of the outbreak
+Choose a title scene from five locations.
+Each map has a separate loading photograph. Turn on Slow title camera in Display for a gentle drift.
+The two original survivors return as Cal Mercer and Ben Ward. Existing character choices carry over.
+Set the interface scale from Settings or the inventory. Panels, prompts and item details resize together.
+Use a high-contrast HUD in bright areas. Enable it under Gameplay.
+These photographs feature newer map studies. Matches use the Convergence R1 maps.
+
+2026-12-12   v3.2.138-s95.5-ASTRA-R1   Five places to make a stand
+More lived-in interiors across all five maps.
+Look for the homes on Willow, the shops in East Gallery and the rooms at Hemlock Lodge.
+The High-Rise boardroom and the Prison intake area also received new dressing.
+A tracker shows the steps remaining before evacuation. It follows the run’s existing objectives.
+Wardrobe and sound experiments remained separate previews.
+
+2026-12-11   v3.2.138-s95.5   An inventory built for the field
+Stamped headings, material textures and category colours make gear easier to scan.
+Choose full names or compact icons. Hover over an item for its details.
+The inspect panel groups attachments with the selected item.
+Individual weapon copies can move between storage and your loadout.
+Corrected spare magazine counts and resets between runs.
+Updated loading tips for Icy Brook.
+
+2026-12-11   v3.2.137-s94.7   Pack, inspect and treat wounds
+A new inventory brings clothing slots, item filters and two-way container transfers together.
+Tap Q to cycle medical supplies and hold to use one.
+Release early to cancel treatment.
+Medicine cabinets and pantries retain their intended stock. Interact takes the item named in the prompt.
+
+2026-12-10   v3.2.136-s93.12   Four maps in one build
+Brought four separate map revisions together.
+District and Meridian Mall received new passes alongside Icy Brook and High-Rise.
+This map pass covered four of the five locations.
+
+2026-12-08   v3.2.136-s93.11   The aftermath of a fight
+Freshly fallen infected can react to further impacts. More distant bodies use a smaller simulation budget.
+Separate switches control blood on the screen and on held weapons.
+Refined first-person hands and lens effects.
+
+2026-12-06   v3.2.135-s92.7   Through the tower doors
+Reworked High-Rise door surfaces and Icy Brook interiors.
+Corrected the Hunter’s claws and a bug that collapsed container loot.
+
+2026-12-06   v3.2.134-s91.12   A bigger Icy Brook
+Expanded the snowbound town’s accessible interiors.
+Explore Main Street’s shops and civic buildings or check the homes on Pine Lane.
+Repeated map visits release earlier weather effects and reuse visibility buffers.
+
+2026-12-04   v3.2.133-s90q.2   Rain over Meridian
+New ambience layers alternate with rain. Reverb remained optional.
+Revised Mall lighting, the gym desk and the counter area.
+
+2026-12-03   v3.2.132-s89qr.10   Distant voices
+Distant infected calls now break the silence in Icy Brook and High-Rise.
+Rearranging shop loot no longer places a second firearm in the same Mall store.
+
+2026-12-02   v3.2.131-s90.2   Refuge supplies
+Combined Icy Brook and High-Rise revisions with the infected update.
+Preserved the intended wearable item in High-Rise refuge supplies.
+An experimental Icy Brook radio change was withdrawn. The previous extraction call stayed in place.
+
+2026-12-02   v3.2.130-s89.10   Choose your survivor
+A separate title and map selection screen lets you prepare a match before loading the world.
+Expanded the roster with additional survivors.
+The survival clock waits for the loading screen to clear.
+The carrier vest stands out better against green clothing. Mall sounds stay in the Mall.
+
+2026-12-01   v3.2.129-s88.14   The last stalls at East Market
+Picked-over racks, produce tables and a tipped trolley tell the story of the farmers’ market.
+Search Court Line, Amp & Screen and Pixel Palace for supplies that fit each shop.
+Cleared the rear service doorway at East Market.
+
+2026-11-27   v3.2.124-s87.12   Back to the gift shop
+The Gift & Card shop and its fixtures return on repeat Mall visits.
+Fixed an error when local ambience stopped playing.
+
+2026-11-25   v3.2.123-s86.5   Through the trees
+Tree trunks use round contact boundaries.
+Shots can pass the empty corners beside a trunk. Melee impacts keep their contact point when the hit location is unclear.
+
+2026-11-24   v3.2.122-s85r.3   Over the shoulder
+Corrected the aim point in follow and shoulder views so nearby obstacles behind the survivor don’t draw the aim back.
+A change to infected pursuit was reverted after a sight recovery problem.
+
+2026-11-23   v3.2.121-s84.11   Faces in the crowd
+Prepared common head shapes, hairstyles and face textures during loading.
+Updated the artwork on searchable loot tiles.
+
+2026-11-21   v3.2.120-s83.18   Signs after dark
+New lettering on the diner’s projecting sign.
+Adjusted the sight picture when aiming the Nailgun.
+
+2026-11-18   v3.2.118-s82.16   Attachments at a glance
+Moved the attachment list above item descriptions.
+Adjusted how fallen infected settle after hitting the ground.
+
+2026-11-17   v3.2.117-mh.11   Different swings
+The baseball bat and fire axe gained different two-handed poses and swing animations.
+Updated the axe animation so its glove and contact frame read more clearly.
+
+2026-11-17   v3.2.116-s81.11   The diner and the pharmacy
+Rebuilt the interiors of Nite Owl Diner and Rx Pharmacy.
+Moved the dispensary counter to clear the pharmacy’s rear door.
+Added landing slabs and a climbable ladder to the red-brick apartment fire escape.
+
+2026-11-16   v3.2.115-s80.4   Reactions to impact
+Hits of different strengths produced more distinct reactions.
+Adjusted forearms to keep them from crossing during these poses.
+
+2026-11-15   v3.2.114-s79.14   Tools of survival
+Added more choices for close encounters.
+New finds included the pipe, tire iron, machete and hatchet.
+The spiked plank gained a more distinctive silhouette.
+
+2026-11-15   v3.2.113-s78.10   A fair start
+Infected movement and player damage wait until the loading overlay clears.
+Reframed the rifle in first person.
+
+2026-11-13   v3.2.112-s77.10   Over the sill
+Smoothed the Lurker’s crawl into a vault.
+Released old window-bar geometry when rebuilding the map.
+
+2026-11-12   v3.2.111-s76.11   Room on the stairs
+Opened up the west gallery stairwell to give larger infected more headroom.
+Removed a stranded navigation point near the Warden’s office bookcase.
+
+2026-11-10   v3.2.110-s75.8   A clear path at 22 Oak
+Removed a duplicate dining set that interfered with movement through the house and the window landing.
+
+2026-11-07   v3.2.109-s74.5   At the bar door
+The interaction prompt at the bar names the door that will respond.
+Restarting clears the previous run’s last known sewer position.
+
+2026-11-03   v3.2.108-s73.4   Search where they fell
+Search prompts followed the final resting place of a fallen infected.
+Limited how far the body could slide before settling.
+Reduced the number of objects drawn at the Mall spawn. A frame-rate improvement was not measured.
+
+2026-11-03   v3.2.107-s72.5   Preparing for the finale
+Prepared the finale beacon before it was needed.
+Reduced redundant lighting work in Meridian Mall.
+
+2026-11-02   v3.2.106-s71.9   After the glass breaks
+Residential window sills stayed solid after the glass broke.
+Adjusted long inventory labels to fit the compact layout.
+
+2026-11-02   v3.2.105-s70.7   First aid in third person
+Using medical spray in third person now shows the survivor treating their forearm.
+Bodies settle from their last physics pose, keeping the arms closer to the body.
+
+2026-11-01   v3.2.104-s69.1   At the workbench
+Cooking and workbench recipes appeared together when both stations were in reach.
+Kept the Unarmed icon clear of its label.
+Loose items stopped reappearing after collection during the same run.
+
+2026-11-01   v3.2.103-s68.2   Light in the Mall
+Retuned the flashlight for Meridian Mall.
+Mouse sensitivity, axis inversion and first-person hand visibility now persist between sessions.
+
+2026-10-26   S65   When your back is to the wall
+The third-person camera rises above the shoulder when a wall blocks the view. Under a low ceiling it draws closer instead.
+
+2026-10-23   Prison V5.5   Inside the facility
+Brought the revised facility layout into the survival build.
+This update covered the Prison map only.
+
+2026-10-05   v3.2.44-development.S34-gore.5   Visible impact stages
+Revised how successive blunt impacts change the appearance of infected.
+Adjusted the visual response to firearm hits.
+
+2026-09-28   v3.2.18-hands.S17   A better grip
+Corrected the orientation of the hand holding a grenade. The thumb now sits on the inside, next to the lever.
+
+2026-09-28   v3.2.17-asset-polish.S16   At rest
+Adjusted the resting poses of the sledgehammer and fire axe.
+Corrected a jumping trigger finger in the pistol animation.
+
+2026-09-24   v3.2.8-deeper-mall.S07-smoke.1   Greenery in the concourse
+Added fuller tree crowns to the planting islands and developed the anchor area.
+
+2026-09-15   v3.1.24-SP-smoke   A new Meridian floor plan
+Brought the fourth layout study for the third Mall design into a playable build.
+The architecture was still in development.
+
+2026-09-15   v3.1.22-SP   After the run
+A held input is less likely to carry through to a choice on the results screen.
+
+2026-08-22   v3.0-SLICE1   A steadier survival run
+Corrected a repeated firing error that could interrupt play.
+The wider investigation into interrupted runs remained open.
+
+2026-08-19   v2.15-WN14   Revisiting the survival interface
+Included revisions to the inventory and the in-game status display in a rebuilt candidate.
+
+2026-08-06   v2.12-WN9   Light in the windows
+Added a second apartment and improved lamp lighting.
+Retuned ammo availability and reorganized the trait tree around branches.
+
+2026-08-03   v2.10-WN7   Supplies around the block
+Combined map, infected and loot revisions in one playable build.
+
+2026-07-22   v2.0-EC   Listen for trouble
+Ambience changes from zone to zone. Threat music responds to the action.
+This experimental build recorded individual features. Its full playthrough was disputed.
+
+2026-07-21   v1.5-DSC   Surviving the District
+Threats escalate across several waves.
+Common infected evolve and special infected join on a schedule.
+Added supply calls, barricades and trait choices.
+Review a death summary and start another run.
+
+2026-07-20   v1.5-E   Beyond the centre
+The map expanded in three directions.
+Explore downtown to the east, industry to the south and a suburban cul-de-sac to the west.
+Added carry weight, crafting at a workbench and barricades that infected can breach.
+This candidate was rejected. The planned northern expansion was left out.
+
+2026-07-16   v1.0   A foundation for new maps
+Reorganized the game runtime while preserving the existing play loop.
+
+2026-07-16   v0.8.2   Pressure on the streets
+Revisited playability and the level of threat after the first District survival test.
+
+2026-07-16   v0.8.1   District survival
+Reworked the District survival loop after the first combat build.
+The playtest was put on hold for further changes.
+
+2026-07-16   v0.8   Combat and run flow
+Built a playable foundation for combat and run flow.
+Early testing put this version on hold.
+
+null   v0.7   District Slice
+A new street junction leads to an alley, a pond basin and a rooftop fire escape.
+Local lamps and a flashlight light the way after dark.
+Search containers and navigate using a north-up minimap. Infected can follow routes through the streets.
+
+null   v0.6   Block Siege
+Tested waves, mutation choices, inventory, sound controls and a death summary.
+The arena was rejected as a direction. The build survives as a systems experiment.
+
+null   v0.5   City Block
+An early city-block map, preserved before the District design.
+
+null   v0.4   Quarantine Yard
+An early survival map set in a quarantine yard.
+
+null   v0.3.1   Controls and hit detection
+The build title records adjustments to controls and instant hit detection.
+
+null   v0.2   The second prototype
+Both a stable build and a larger unstable experiment survive. No detailed change list was recorded.
+
+null   v0.1   First playable
+The earliest preserved Zombie Survivors builds include a stable prototype and an experimental first playable.
+The original release date and individual changes are unknown. The archive was committed on July 16, 2026.

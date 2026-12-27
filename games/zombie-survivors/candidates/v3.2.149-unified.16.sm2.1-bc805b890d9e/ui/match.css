@@ -1,0 +1,158 @@
+/* Zoom only roots, never #game, its WebGL canvas or a nested HUD widget. */
+body>:is(.panel,#hud,#prog,#mapOverlay,#lootMenu,#lvl,#s31MenuHint,#s40DropHint,#r1-dispatch,#s74PkgCue,#s70l08Hint,#s53Note,#s71l10Act,#astra-entry,#s91ProgTxt,#loadSpin,#bootLoad,#s94Skills,#fieldTablet,#pkgPick,#craftMenu,#jukeboxMenu){
+ zoom:var(--gui);
+}
+html body #astra-entry{
+ background-color:#101720!important;
+ background-image:linear-gradient(90deg,#070d16f2,#0b111bb0 34%,#10182408 80%),linear-gradient(0deg,#080d14a8,transparent 50%),var(--location,linear-gradient(115deg,#18212c,#304456))!important;
+ background-size:cover!important;background-repeat:no-repeat!important;background-position:center!important;
+ padding:6%;overflow:auto;align-content:safe center;
+}
+html body #astra-entry h1{font-size:clamp(30px,calc(var(--screen-w)*.042),66px);letter-spacing:.095em;max-width:75%}
+#astra-tip{max-width:min(560px,67%)}
+html body #s91Prog i{background:linear-gradient(90deg,#966533,#ffc782)}
+html body #s91ProgTxt{border-radius:2px;color:#efeadf;font-size:14px}
+html body #s91ProgTxt small{color:#d9dfe6;opacity:.9;font-size:12px}
+html[data-development=false] :is(.dev-only,#pauseDevBtn,#pauseDevState,#pause .boot-fold,#settingsTabs [data-settings-pane=developer],#settingsTabs [data-settings-pane=pack]){display:none!important}
+html body :is(#pause,#settingsShell,#dead,#mapOverlay,#lvl,#lootMenu) .card{
+ box-sizing:border-box;max-height:calc(var(--screen-h) - 32px)!important;max-width:calc(var(--screen-w) - 32px)!important;
+ overflow:auto;scrollbar-color:#a67c4d #141c25;
+ border:1px solid #43505a;border-top:2px solid #b78a54;border-radius:3px;
+ background:linear-gradient(165deg,#212d39fa,#10171ffa 60%,#0c1017fa);
+ box-shadow:0 14px 50px #000a,inset 0 0 0 3px #0003;
+ font-family:Bahnschrift,"Segoe UI",sans-serif;color:#e8e3d9;
+}
+html body :is(#pause,#settingsShell,#dead,#mapOverlay) .card button{border-radius:2px;font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:14px;letter-spacing:.03em}
+html body :is(#pause,#settingsShell,#dead,#mapOverlay) .card button.p{
+ background:linear-gradient(#efbd77,#bf8445);color:#19140e;text-transform:uppercase;font-size:16px;letter-spacing:.085em}
+html body :is(#pause,#dead,#mapOverlay) .card h1,html body #settingsShell .card>.tag{
+ color:#eadfc8;font:400 30px/1.12 Stencil,Bahnschrift,sans-serif;letter-spacing:.09em;text-shadow:0 2px #111;text-transform:uppercase;opacity:1}
+html body #pause .card .tag,html body #pause .shell-subhead,html body #settingsShell h1,
+#settingsReturnHint,#setPane-controls>.settings-note:not(#controlsKeybindList),#controlsKeybindList>p{display:none!important}
+html body #pause .card .title-tagline{color:#c7d0d9;font-size:14px}
+html body #settingsShell .card{
+ width:710px!important;display:flex!important;flex-direction:column;gap:0;
+ padding:22px 24px 14px!important;overflow:hidden!important;
+}
+#settingsShell .settings-tabs{flex-shrink:0;margin:14px 0 12px}
+html body #settingsTabs button{background:#222d38;color:#dfe6ed;border:1px solid #3a4956;font-weight:600;padding:8px 14px}
+html body #settingsTabs button.on,html body #settingsShell .opt button.on{border-color:#c59459;color:#f8cb8c;background:#40301f}
+html body #settingsShell .settings-pane.on{min-height:0;overflow:auto;overscroll-behavior:contain;padding:3px 10px 4px 3px}
+html body #settingsShell .card>.rowbtns{position:static!important;flex:none;margin:12px 0 0!important;padding:12px 0 0!important;background:none!important}
+html body #settingsShell .opt{margin:0;padding:0;display:block}
+html body #settingsShell .opt label{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;
+ background:linear-gradient(90deg,#28364399,#0e141b80);border:1px solid #35414d80;
+ border-radius:1px;padding:6px 12px;margin:0 0 5px;color:#e5e5de;font:15px/1.28 Bahnschrift,"Segoe UI",sans-serif}
+html body #settingsShell .opt label small{display:block;font:13px/1.4 "Segoe UI",sans-serif;color:#c7cfd6}
+html body #settingsShell .opt :is(button,select){min-width:95px;min-height:30px;padding:4px 9px;border-radius:2px;border:1px solid #425362;background:#151f28;color:#edf1f2}
+#settingsShell input{accent-color:#e9b46c}
+html body #settingsShell .opt select{min-width:205px;font-size:14px}
+html body #settingsShell .settings-note{font:14px/1.5 "Segoe UI",sans-serif;color:#bfcad2;opacity:1}
+html body #settingsShell .bus-row{border-radius:2px;padding-block:10px}
+html body #settingsShell .card button:hover{border-color:#ecb777;filter:brightness(1.15)}
+html body #settingsShell :focus-visible,html body #pause :focus-visible{outline:2px solid #ebbb7f;outline-offset:1px}
+html body #settingsShell #controlsKeybindList{max-height:none!important}
+#controlsKeybindList table{font-size:14px!important}
+html body #mapOverlay .card{overflow:auto}
+#mapOverlay #distMap{max-height:calc(var(--screen-h) - 175px);object-fit:contain}
+html body #prog #s94inv .s94Menu{max-height:calc(var(--screen-h) - 16px)}
+html body #prog #s94inv .s94Head{flex-wrap:wrap;row-gap:4px}
+html body #prog #s94inv .s94Left,html body #prog #s94inv .s94Inspect{overflow-y:auto;scrollbar-width:thin}
+html body #prog #s94inv .s94Hint{color:#bfc9d3}
+html[data-dense=true] body #prog #s94inv{grid-template-columns:210px minmax(0,1fr) 222px!important;gap:6px;padding-inline:7px}
+html[data-dense=true] body #prog #s94inv .s94Status{order:5;width:100%}
+html[data-dense=true] body #prog #s94inv .s94Bar{flex-wrap:wrap;row-gap:3px}
+html[data-dense=true] body #prog #s94inv .s94Chips{flex-basis:100%;flex-wrap:wrap}
+html[data-short=true] body #prog #s94inv .s94Preview,html[data-short=true] body #prog #s94inv .s94pv{min-height:150px!important}
+html[data-short=true] body #prog #s94inv .s94Hint{max-width:48%}
+html[data-short=true] #hud #obHint{bottom:210px!important}
+html[data-short=true] #settingsShell .card{padding-block:12px!important}
+html[data-short=true] #settingsShell .card>.tag{font-size:24px}
+html[data-short=true] #settingsTabs{margin:8px 0}
+html[data-short=true] #pause .card{padding-block:14px}
+
+html body #pause .card>#pauseControls{max-height:calc(var(--screen-h) - 102px)!important;overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:#a5804c #13191d}
+html body #pause .card h1{font-size:27px}
+html body #pause .card>.title-tagline{font-size:14px}
+html body #pause .card #pauseControls td{color:#d6dce0!important}
+html body #settingsShell .card>.rowbtns:last-child{margin:12px 0 0!important;padding:12px 0 0!important}
+html body #settingsShell .card>.rowbtns:last-child:after{color:#dbd6ca;font-size:12px}
+html body #settingsShell .settings-pane.on{scrollbar-width:thin;scrollbar-color:#b58e5c #141e25}
+html body #settingsShell .card{height:min(766px,calc(var(--screen-h) - 32px))}
+html body #settingsShell .settings-pane.on{flex:1}
+html body #settingsShell .opt label select{font-family:Bahnschrift,"Segoe UI",sans-serif}
+html[data-dense=true] body #prog #s94inv{grid-template-columns:224px minmax(0,1fr) 212px!important}
+html[data-dense=true] body #prog #s94inv .s94pvNote{bottom:auto;top:6px;font-size:10px}
+html[data-dense=true] body #prog #s94inv .s94Slot>span:last-child{font-size:9px;line-height:1.05;white-space:nowrap}
+html[data-dense=true] body #prog #s94inv .s94Slot{padding-inline:0}
+html[data-dense=true] body #prog #s94inv .s94Bar{gap:3px}
+html[data-dense=true] body #prog #s94inv .s94Chips button{padding:2px 4px}
+html[data-dense=true] body #prog #s94inv .s94Pager{order:1}
+html[data-dense=true] body #prog #s94inv .s94Chips{order:2}
+html body #prog #s94inv .s94Inspect{scrollbar-color:#957147 #10151c}
+html body #prog #s94inv .s94Left{scrollbar-color:#957147 #10151c}
+html #prog .s95Tip,html #prog .s94Tip{width:max-content}
+html body #prog #s94inv .s94Panel{scrollbar-width:thin}
+html[data-short=true] body #prog #s94inv .s94Inspect .s94Art:first-child{max-height:68px}
+html body #settingsShell #setPane-controls>.settings-note:not(#controlsKeybindList){display:none!important}
+
+body>:is(#arAudioLoadFailBanner,#arThreatReadout,#s29LiftPrompt,#s89hrPrompt,#u2LevelOverlay,#u2Credits,#s23MedUse,#s41DBanner,#s41DChip,#recordFoundCard,#recordPanel,#s76ClueLine,#s91Ring){zoom:var(--gui)}
+html body #recordPanel .rp-card{max-height:calc(var(--screen-h) - 44px);border-radius:3px}
+html body #settingsShell #match-contrast{width:20px;height:20px;accent-color:#d6a165}
+html body #hud :is(#loc,#flashIcon,#mapLab,#top .pill,#obHint),html body #s31MenuHint{
+  color:#e2e8eb!important;background:rgba(9,15,20,.78)!important;text-shadow:0 1px 2px black
+}
+html body #hud #mapLab{padding:3px 5px;white-space:normal;line-height:1.15}
+html body #s31MenuHint{opacity:.93!important}
+html body #r1-dispatch{background-color:#0a1015ad}
+html[data-contrast=true] body #hud :is(#loc,#flashIcon,#mapLab,#top .pill,#obHint,#wpnHud,#vitals,#lootHint:not(:empty),#hint:not(:empty),#toast:not(:empty)),
+html[data-contrast=true] body :is(#s31MenuHint,#r1-dispatch,#s71l10Act:not(:empty),#s70l08Hint:not(:empty)){
+  background:#080e14f5!important;box-shadow:0 0 0 1px #b2c3d4!important;color:#fff!important
+}
+html[data-contrast=true] #prog #s94inv :is(.s94Name,.s94Sub,.s94Slot,.s94Count,.s94Hint,.s94WepCount){color:#fff!important}
+html[data-contrast=true] body :is(#pause,#settingsShell,#dead,#mapOverlay) :is(td,.settings-note,.tag,.opt label small,.progMeta){color:#fbfbf8!important}
+html body #pause .card #pauseControls td:first-child{color:#ecb978!important}
+html body #dead .tag{color:#c0cbd4!important;text-transform:none;letter-spacing:.07em}
+html body #dead .card .stat{border-radius:2px}
+html body #prog #s94inv .s94Left>.s94Gear .s94Slot>span:last-child{letter-spacing:-.015em;font-family:"Bahnschrift SemiCondensed",Bahnschrift,sans-serif}
+html[data-dense=true] body #prog #s94inv .s94Left>.s94Gear .s94Slot>span:last-child{font-size:10px;letter-spacing:-.025em}
+html[data-short=true] body #prog #s94inv .s94Big{height:75px!important}
+html body #settingsShell .settings-pane.on>div.opt{overflow:visible!important}
+html body #settingsShell .card #settingsBackBtn{margin-left:0}
+
+/* Contextual actions stay usable even with the passive HUD disabled. */
+html[data-hud-mode=hidden] body :is(#r1-dispatch,#s31MenuHint,#obHint,#s74PkgCue,#s76ClueLine,#s41DChip),
+html[data-hud-mode=minimal] body :is(#s31MenuHint,#obHint){visibility:hidden!important}
+
+body>:is(#u2Changelog,#u2NewGamePanel,#s87FinaleObj){zoom:var(--gui)}
+html body #settingsShell .card:has(.settings-pane.on[data-more])>.rowbtns:last-child:after{content:"More below ↓";color:#efc286}
+html body #mapOverlay .card>.tag{display:none}
+html body #mapOverlay .card .mapHint{font:14px/1.4 Bahnschrift,sans-serif;color:#e0e6ec;opacity:1}
+html body #mapOverlay .card>h1{margin-bottom:15px}
+html body #mapOverlay .card #distMap{max-height:calc(var(--screen-h) - 198px);height:auto}
+html body #settingsShell .opt label:has(input[type=range])>input{cursor:pointer}
+
+/* Keep routine notifications at the edge, clear of vitals and below the minimap. */
+html body #s70l08Hint{left:auto!important;right:14px!important;bottom:auto!important;top:184px!important;max-width:255px!important;line-height:1.4!important;border-radius:2px!important}
+
+
+/* F40 · logical HUD coordinates. Allow two lines before the next action. */
+html body #hud #lootHint{top:68%!important;bottom:auto!important;max-width:min(410px,45%)!important;line-height:1.25}
+html body #s71l10Act{top:61%!important;max-width:min(380px,42%)!important;white-space:normal!important;text-align:center}
+html body #hud #jukeboxPrompt{top:78%!important}
+html body #prog #s94inv .s94Container>.s94Bar{flex-wrap:wrap;row-gap:2px}
+html body #prog #s94inv .s94Container .s94Hint{white-space:normal;max-width:100%;flex:1 0 auto;line-height:1.2}
+html body #prog #s94inv .s94Container .s94ContName{white-space:normal;overflow-wrap:anywhere}
+html body #prog #s94inv .f40Bench{padding:7px 9px;font:12px/1.4 'Segoe UI',sans-serif;background:#19232b;border-left:2px solid #d9b778;margin:2px 0 8px}
+html body #prog #s94inv .f40Bench :is(summary,b){color:#edc682;font-weight:650}
+html body #prog #s94inv .f40Bench summary{cursor:pointer;padding:4px 0}
+html body #prog #s94inv .s94Craft #craftPane{max-height:none!important;overflow:visible!important;display:grid!important;grid-template-columns:minmax(0,1fr)}
+html body #prog #s94inv .s94Craft .craftRow{width:100%!important;max-width:none!important;display:flex!important;justify-content:space-between!important;gap:6px;box-sizing:border-box}
+html body #prog #s94inv .s94Craft .craftRow>div{min-width:0}
+html body #prog #s94inv .s94Craft .craftRow .slotMeta{white-space:normal!important;font-size:11px!important;line-height:1.32}
+html body #prog #s94inv .s94Craft .craftRow.blocked{opacity:.82}
+
+#prog #s94inv .f40Fit{font-size:12px;flex:none;white-space:nowrap;color:#a4ddcd}
+
+html body #hud #lootHint.f40Corpse{top:82%!important}

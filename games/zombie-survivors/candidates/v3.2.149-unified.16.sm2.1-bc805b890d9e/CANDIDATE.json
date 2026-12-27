@@ -1,0 +1,32 @@
+{
+ "schema": "arcade.candidate_snapshot.v1",
+ "game": "Zombie Survivors",
+ "candidate_version": "v3.2.149-unified.16.sm2.1",
+ "lineage": "unified (Astra labs)",
+ "predecessor_candidate": "v3.2.149-unified.16.ah.9-74b8a18c5211",
+ "channel": "Candidate",
+ "identity_line": "v3.2.149-unified.16.sm2.1 · unified-bc805b890d9e",
+ "source": {
+  "commit": "23f5992367a0dcf4b002dba385c3625bfc9f0455",
+  "build_id": "unified-bc805b890d9e"
+ },
+ "file_hashes": "FILES.json",
+ "artifact": "166 own files, 31 MB; 1756 equal files are read from v3.2.149-unified.16.ah.9-74b8a18c5211",
+ "receiver": "none: nothing is sent",
+ "not_included": [
+  "Records that were not released",
+  "Co-op relay and shared run archive (need the game's own server)"
+ ],
+ "third_party_audio": "Some sound files are third-party placeholders from Valve games (Half-Life 2, Left 4 Dead, Left 4 Dead 2), used in a noncommercial experiment. Not CC0. No permission from or affiliation with Valve is claimed.",
+ "status": "CANDIDATE / NOT OWNER ACCEPTED",
+ "owner_accepted": false,
+ "immutability": "Never overwrite; a later candidate gets its own folder. The folder v3.2.149-unified.16.ah.9-74b8a18c5211 must stay too: this version reads from it.",
+ "what_is_new": [
+  "Pantry weapons rest on the shelf inside the house. The same weapons and pickup rules still apply.",
+  "Inventory icons wait for their shaders to finish. A failed optional preview can no longer block a ready survivor portrait."
+ ],
+ "known_residuals_disclosed": [
+  "This is an experimental build. Mall frame pacing and late-wave performance are still under investigation.",
+  "An alternate Banshee camera is available for isolated testing only. The standard camera remains active."
+ ]
+}
