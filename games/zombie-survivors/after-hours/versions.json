@@ -3,6 +3,29 @@
  "latest": "16.ds.2",
  "versions": [
   {
+   "version": "16.gc.1",
+   "name": "v3.2.149-unified.16.gc.1",
+   "build": "unified-62dd0d750f63",
+   "source": "c13b6e9ba17773de060483aa80aaa30cb4369cea",
+   "date": "2026-12-27",
+   "status": "preview, not accepted yet",
+   "sizeMB": 13,
+   "folder": "./zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/",
+   "files_sha256": "440ea532cbe009ca7be3aa7f86f5aec9c50ed09bcd791687120458c2ab61be9a",
+   "candidate_sha256": "e053f2076393a0689e21c7e3c4cfa88f277442644ab84eff575ae337b2d51545",
+   "new": [
+    "Try Find a survivor under Companion (Experimental) in New Game. Listen for a landmark, get close and press E to help. N cycles orders. Use J to give ammunition or K to ask for some.",
+    "Share a bandage with I, lend a spare backpack with Shift+J, take it back with Shift+K or lend and reclaim a spare vest with =. Hold E to revive a downed partner. Helping each other over time unlocks a role title for this run.",
+    "Pause and open Settings, then Gameplay to adjust the gold skill-point flash, pistol arms and standing guard, wider Banshee shot, extended overrun, lingering throws and Molotov trail.",
+    "Updates to collision queries and scene visibility, with graphics recovery during ordinary play and inventory screens."
+   ],
+   "known": [
+    "Experimental. Survivor access depends on safe floor space. If the opening is cramped, walk out first. Companion balance and pathfinding around stairs and tight doors still need playtesting.",
+    "Heavy waves can still slow down, especially in the Mall. Initial shader preparation can take time. No frame rate gain is guaranteed.",
+    "The static edition needs a modern browser with gzip decompression. Companions are solo only. Co-op and server-side run archives are unavailable."
+   ]
+  },
+  {
    "version": "16.sm2.1",
    "name": "v3.2.149-unified.16.sm2.1",
    "build": "unified-bc805b890d9e",
