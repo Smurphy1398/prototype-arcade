@@ -1,0 +1,35 @@
+// Tenant schedule. Ink, lettering and a secondary trim are specified independently.
+export const tenants={
+ meridian:['MERIDIAN','G A L L E R I A','142e33','f6e8c5','d7a463','arch','roman'],
+ aid:['FIRST AID','PHARMACY   •   DISPENSARY','e5efdc','124c49','27867d','cross','bold'],
+ tools:['SWITCHBACK','TOOLS   /   HARDWARE','e2a335','201f1c','a63a1a','bolt','heavy'],
+ daily:['Daily Mart','FRESH GROCERIES  •  EVERY DAY','254b36','ffedbb','ef9c39','pear','italic'],
+ cotton:['Cotton & Co.','FINE CLOTHIERS','562e3a','fce4cb','e0a491','flower','roman'],
+ sound:['SOUND & VISION','HOME ELECTRONICS','132738','d5f8ea','36b6c9','wave','bold'],
+ track:['FIELD & TRACK','TRAIL  /  CAMP  /  OUTFITTER','892f20','fff3d3','f3ac42','run','speed'],
+ side:['SIDE B','RECORDS    &    TAPES','211d29','f5ca81','e56243','disc','heavy'],
+ home:['Homestead','HOME   &   LIGHTING','ded0ad','463125','92583c','lamp','roman'],
+ palm:['Palm Room','STEAK   •   SEAFOOD','16342e','f1cd8e','9baa69','palm','italic'],
+ house:['HOUSE WORKS','TOOLS  +  MATERIALS','173853','e6e6ce','ed893d','house','heavy'],
+ pixel:['PIXEL PALACE','GAMES  /  REDEMPTION','241535','fcc86a','ee4998','star','heavy'],
+ reading:['READING ROOM','MERIDIAN GALLERIA LIBRARY','3a261e','ffe6b2','dfa867','book','roman'],
+ forever:['FOREVER 21','SECOND FLOOR','17151b','fff3df','e4c68c','flower','bold'],
+ cinema:['MARQUEE','CINEMA    •    BAR','401926','ffe3a5','e17b43','cine','roman'],
+ amber:['Amber Room','LOUNGE','532717','f6c97d','d67f39','sun','italic'],
+ junior:['Juniper','COFFEE   &   PASTRY','1a4035','f9e3bc','cd9459','leaf','italic'],
+ facet:['F A C E T','FINE JEWELRY','202737','f5dba6','9fabb4','gem','roman'],
+ field:['GUN & FIELD','ARMS    &    OUTFITTER','342a23','f7dfb4','cc8348','peak','roman'],
+ court:['COURT LINE','SHOES  /  ATHLETICS','19282d','f8efdc','ed4b23','run','speed'],
+ black:['BLACK LABEL','MUSIC   &   CULTURE','1b1922','f0daca','e23a5c','disc','bold'],
+ amp:['AMP & SCREEN','MUSIC   •   ELECTRONICS','162a36','d5ecec','e6a349','wave','heavy'],
+ summit:['SUMMIT & FAIRWAY','O U T F I T T E R S','173428','f3e5c2','e7a450','peak','roman'],
+ club:['MERIDIAN ATHLETIC CLUB','TRAINING   /   FITNESS','152935','eef5e0','8ec852','run','speed'],
+ fork:['NORTH FORK','FOOD HALL     /     LEVEL 2','663026','fff1cc','e3a552','sun','roman'],
+ fairway:['SUMMIT & FAIRWAY','SPORTING GOODS','254338','f2e6c5','db9543','peak','bold'],
+ shoe:['SHOE GALLERY','FOOTWEAR','522d28','eedcbd','b48065','run','roman'],
+ grill:['GRILL HOUSE','CHARBROILED','52241d','ffe7a2','ee8240','sun','heavy'],
+ slice:['BY THE SLICE','HOT PIZZA','a43521','fff4d8','efbc71','star','speed'],
+ noodle:['WOK KITCHEN','NOODLES  &  RICE','165554','fff2cd','fcaa45','wave','bold']
+}
+export const ink=key=>tenants[key].slice(2,5).map(h=>parseInt(h,16))
+

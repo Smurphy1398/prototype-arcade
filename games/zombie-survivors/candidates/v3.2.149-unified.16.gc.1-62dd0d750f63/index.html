@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="data:,"><script>window.ZSS_RUN_RECEIVER=""</script><meta name="build" content="unified-62dd0d750f63"><script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/ui/scale.js"></script><script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/ui/settings.js"></script><script src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/ui/graphics.js"></script><meta name="astra-engine" content="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/engine-e2693edd5232f33683151df86e4d187c87ce8aff52aa9a26ca18fecc9ed486e0.js.gz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="zss-maps" content="district,mall,prison,icy-brook,highrise"><meta name="zss-build-mode" content="development"><title>Zombie Survivors · v3.2.149-unified.16.gc.1</title><style>:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  color: #edf0ef;
+  background: #10161c;
+  --gutter: clamp(16px, 5vw, 76px);
+  --surface: #202a33;
+  --line: #465561;
+  --muted: #bdc7ce;
+  --amber: #edbb7d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:none;
+  background-color: #10161c;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: clamp(18px, 4vh, 36px) var(--gutter);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(19px, 2.25vw, 30px);
+  line-height: 1;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-shadow: 0 3px 22px #000;
+}
+
+.masthead small {
+  color: #e5eaed;
+  font: 12px/1.5 Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.masthead small span { color: var(--muted); }
+
+body[data-page="title"] .masthead {
+  padding-top: clamp(26px, 7vh, 83px);
+  padding-bottom: clamp(20px, 4vh, 42px);
+}
+
+body[data-page="title"] .masthead h1 {
+  font-size: clamp(36px, 7vw, 104px);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: .045em;
+}
+
+body[data-page="title"] .masthead h1 span { display: block; }
+
+body[data-page="title"] .masthead h1::after {
+  content: "";
+  display: block;
+  width: clamp(44px, 7vw, 92px);
+  height: 3px;
+  margin-top: clamp(13px, 2vh, 22px);
+  background: var(--amber);
+}
+
+main { margin-inline: var(--gutter); padding-bottom: 2rem; }
+
+nav {
+  display: grid;
+  gap: 6px;
+  width: min(330px, 100%);
+}
+
+button, select { font: inherit; color: inherit; }
+
+button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+}
+
+button:not(:disabled):hover, select:hover {
+  background: #2c3944;
+  border-color: #8b9ca8;
+}
+
+button:not(:disabled):active { filter: brightness(.88); }
+button:focus-visible, select:focus-visible, input:focus-visible,
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  color: #a5b0b8;
+  background: #1b232a;
+  border-color: #3a4650;
+  cursor: default;
+}
+
+button[aria-pressed="true"] {
+  color: #ffe2ba;
+  border-color: #a87f52;
+  background: #393029;
+  box-shadow: inset 3px 0 var(--amber);
+}
+
+button[aria-pressed="true"]:not(:disabled):hover {
+  background: #493b2f;
+  border-color: var(--amber);
+}
+
+.primary {
+  color: #181715;
+  background: var(--amber);
+  border-color: var(--amber);
+  font-weight: 700;
+}
+
+.primary:not(:disabled):hover {
+  background: #ffd39f;
+  border-color: #ffe0b9;
+}
+
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding-inline: 15px;
+  background: rgba(30, 40, 49, .93);
+  font-weight: 600;
+}
+
+nav button[data-open]::after, #setup-look::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+nav .primary { min-height: 52px; margin-bottom: 4px; font-size: 19px; }
+nav small { color: var(--muted); font-size: 12px; font-weight: 400; }
+
+.panel {
+  width: min(810px, 100%);
+  padding: clamp(16px, 3vw, 29px);
+  border: 1px solid var(--line);
+  border-top: 2px solid #ad855d;
+  border-radius: 4px;
+  background: rgba(21, 29, 36, .97);
+  box-shadow: 0 16px 50px #05090dbb;
+}
+
+h2 { margin: 0 0 18px; font-size: clamp(25px, 3.4vw, 36px); line-height: 1.08; }
+
+h3, .field-label {
+  color: var(--muted);
+  font: 600 12px/1.3 Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+h3 { margin: 12px 0 8px; }
+.setup-grid h3 { margin-top: 0; }
+.setup-grid { display: grid; grid-template-columns: minmax(170px, .85fr) minmax(0, 1.55fr); gap: 18px; }
+#maps { display: grid; gap: 5px; }
+#maps button { padding: 8px 12px; }
+
+figure {
+  min-width: 0;
+  margin: 0;
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #111920;
+}
+
+figure img { display: block; width: 100%; aspect-ratio: 2.35; object-fit: cover; }
+#plate[src$="district.webp"] { filter: brightness(.65) contrast(1.08) saturate(.8); }
+figcaption { padding: 10px 12px; }
+figcaption strong { font-size: 17px; }
+#s62MallTime:not([hidden]){display:flex;align-items:center;gap:7px;margin-top:8px;font-size:14px;color:inherit;cursor:pointer} #s62MallLong{accent-color:#ecbf79;margin:0}
+p { line-height: 1.45; }
+
+figcaption p, .note, .looks span, .switch small {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.options, footer { display: flex; flex-wrap: wrap; gap: 10px; }
+.options { margin: 18px 0; }
+.setup-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.setup-options label, #setup-look {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.setup-options select {
+  display: block;
+  width: 100%;
+  padding: 4px 0 2px;
+  border: 0;
+  background: transparent;
+}
+
+.setup-options label:hover, #setup-look:hover {
+  border-color: #8b9ca8;
+  background: #2c3944;
+}
+
+#setup-look {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 3px 10px;
+}
+
+#setup-look strong { grid-column: 1; }
+#setup-look::after { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+
+footer {
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+#prepare { min-width: 148px; text-align: center; }
+.panel a { color: var(--amber); }
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  background: var(--surface);
+}
+
+.switch input { width: 22px; height: 22px; accent-color: var(--amber); flex: none; }
+.looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 10px;
+  align-items: stretch;
+  max-height: 56vh;
+  padding: 4px;
+  overflow: auto;
+}
+
+.looks button { min-width: 0; }
+.looks strong { font-size: 19px; }
+.looks img { display: block; width: 100%; height: clamp(75px, 12vh, 110px); margin-bottom: 9px; object-fit: contain; }
+.note { margin-top: 16px; }
+#notice:empty { display: none; }
+.controls { margin: 14px 0; }
+.controls summary { cursor: pointer; font-weight: 600; }
+.controls .switch { margin-top: 6px; }
+.controls input[type=range] { width: min(40%, 180px); }
+#changes { overflow: auto; max-height: 45vh; white-space: pre-wrap; font: 14px/1.5 Consolas, monospace; }
+
+@media (max-width: 570px) {
+  body { background-position: center, center, 62% center; }
+  body[data-page="title"] .masthead { flex-direction: column; gap: 14px; }
+  .setup-grid { grid-template-columns: 1fr; gap: 12px; }
+  #maps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .setup-grid figure { display: flex; align-items: center; }
+  .setup-grid figure img { width: 34%; min-height: 82px; align-self: stretch; }
+  .setup-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #setup-look { grid-column: 1 / -1; }
+}
+
+/* S95 opus-2: title / New Game art layer. Loads AFTER menu.css (append to the composed <style>), styling only:
+ * no layout, no markup, no logic. Keeps the existing title and map art, adds the inventory's case-and-plate language. */
+:root {
+  --s95-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .78 0 0 0 0 .8 0 0 0 0 .82 0 0 0 .11 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  --s95-display: Stencil, 'Stencil Std', 'Bahnschrift Condensed', Bahnschrift, Impact, sans-serif;
+  --s95-header: 'Bahnschrift SemiCondensed', Bahnschrift, 'Segoe UI Semibold', 'Arial Narrow', sans-serif;
+  --s95-bone: #e6dcc6;
+}
+/* film grain and a soot vignette over the title art; pointer-events none, static */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--s95-grain), radial-gradient(130% 110% at 62% 42%, transparent 45%, rgba(0, 0, 0, .62) 100%);
+}
+.masthead h1 { font-family: var(--s95-display); font-weight: 400; color: var(--s95-bone); letter-spacing: .12em; }
+body[data-page="title"] .masthead h1 { font-weight: 400; text-shadow: 0 3px 0 #000, 0 0 30px rgba(0, 0, 0, .9); }
+body[data-page="title"] .masthead h1 span { color: var(--s95-bone); }
+.masthead small { color: #9aa6b2; }
+/* menu buttons: stamped steel plates, amber rule on the primary */
+nav button, .panel button, .panel select, #maps button {
+  font-family: var(--s95-header); letter-spacing: .05em;
+  border-radius: 2px;
+  border-color: #3e4b59 #2b3540 #151b22 #2d3743;
+  background: var(--s95-grain), linear-gradient(180deg, rgba(38, 48, 60, .94), rgba(22, 29, 37, .94));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -1px 0 rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .45);
+}
+nav button:not(:disabled):hover, #maps button:not(:disabled):hover { border-color: #71839a #56667a #333f4d #56667a; }
+nav button { text-transform: uppercase; letter-spacing: .1em; }
+nav button small { text-transform: none; letter-spacing: .02em; }
+.primary, nav .primary, #prepare {
+  font-family: var(--s95-header); text-transform: uppercase; letter-spacing: .12em;
+  color: #1a1207; border-color: #a87a3e;
+  background: linear-gradient(180deg, #e1ad69, #c08a45);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, .5), inset 0 -2px 0 rgba(90, 55, 20, .45), 0 4px 12px rgba(0, 0, 0, .5);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.primary:not(:disabled):hover, #prepare:not(:disabled):hover { color: #000; background: linear-gradient(180deg, #ecbb78, #cc954f); }
+button[aria-pressed="true"], #maps button[aria-pressed="true"] {
+  border-color: #b8853f; color: #ffd596;
+  background: var(--s95-grain), linear-gradient(180deg, #3d3020, #272015);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 160, .12), inset 0 -2px 0 rgba(240, 180, 41, .6);
+}
+/* New Game panel: worn steel case with an inner lip */
+.panel {
+  border-radius: 3px;
+  border-color: #36434f #232c37 #12181f #262f3a;
+  background: var(--s95-grain), linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 60px), linear-gradient(172deg, rgba(25, 33, 43, .96), rgba(14, 19, 26, .97));
+  box-shadow: 0 0 0 1px #030507, inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 0 0 3px rgba(5, 8, 11, .35), inset 0 0 40px rgba(0, 0, 0, .45), 0 18px 40px rgba(0, 0, 0, .6);
+}
+h2 { font-family: var(--s95-display); font-weight: 400; letter-spacing: .14em; color: var(--s95-bone); }
+h3, .field-label { font-family: var(--s95-header); letter-spacing: .18em; color: #cfae7a; }
+/* map plate: photo pinned in a recessed frame, lamp falloff */
+figure img {
+  border: 1px solid #070a0d; border-radius: 2px;
+  box-shadow: 0 0 0 1px #3a4756, 0 10px 24px rgba(0, 0, 0, .6);
+  filter: contrast(1.04) saturate(.92);
+}
+figcaption strong { font-family: var(--s95-display); font-weight: 400; letter-spacing: .1em; color: var(--s95-bone); }
+.setup-options label, #setup-look {
+  border-radius: 2px; border-color: #2e3946;
+  background: var(--s95-grain), linear-gradient(180deg, rgba(12, 17, 23, .9), rgba(16, 22, 29, .9));
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55);
+}
+
+#s58LabHistory {min-height:0}
+#a1ask { position:fixed; right:var(--gutter); top:clamp(120px,21vh,210px); width:min(330px,90%); padding:12px 14px; border-left:2px solid #c98f45; background:#0d151ed9; }
+#a1ask p { margin:0 0 8px; font-size:14px; line-height:1.35; }
+#a1ask div { display:grid; gap:6px; }
+#a1ask button { font-size:15px; padding:7px 10px; text-align:center; }
+@media(max-width:800px) { #a1ask { position:static; margin-top:14px; } }
+#s58LabRows {display:grid; gap:6px; overflow:auto; min-height:0; max-height:52vh}
+#s58LabRows button {text-align:left; padding:8px 14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; text-transform:none; font-size:15px; letter-spacing:0}
+#s58LabRows small {color:#d8bc8f; font-size:13px}
+#s58LabRows button:is(:focus,:hover) small {color:inherit}
+
+/* Setup and survivor selection, above the shared shell's lower-specificity rules. */
+#setup .setup-options { margin:12px 0 7px; }
+#setup .setup-options label { display:grid; align-content:center; gap:2px; }
+#setup .setup-options select { min-width:0; }
+#setup #setup-look { grid-template-columns:54px minmax(0,1fr) auto; gap:3px 10px; padding:5px 9px; }
+#setup #setup-look strong { grid-column:2; }
+#setup #setup-look::after { grid-column:3; }
+#setup-portrait { grid-row:1/3; width:54px; height:54px; object-fit:cover; object-position:50% 30%; border:1px solid #536174; }
+#setup-pressure { margin:0; padding:6px 10px; background:#0d151ebd; border-left:2px solid #c98f45; color:#d4dde7; font:14px/1.3 var(--s95-header); }
+#setup footer { margin-top:8px; }
+#setup figcaption p { line-height:1.25; }
+#character .looks button strong { overflow-wrap:anywhere; }
+#character .looks button[aria-pressed=true] { outline:2px solid #e0ac60; outline-offset:1px; }
+#character .looks button:focus-visible { outline:2px solid #e9eef7; outline-offset:1px; }
+html[data-short=true] #setup .setup-options { margin-top:6px; }
+html[data-short=true] #setup #plate { height:106px; }
+html[data-short=true] #setup footer { margin-top:6px; padding-block:6px; }
+html[data-short=true] #setup figcaption { padding-block:6px; }
+html[data-short=true] #setup h2 { margin-bottom:6px; }
+/* The menu can reflow without the minimum width used by the match HUD. */
+#f40Guide { overflow:auto; }
+@media(max-width:800px) {
+  body[data-page] { zoom:1; --screen-h:100dvh; --screen-w:100vw; --gutter:12px; }
+  body[data-page]:not([data-page=title]) .masthead { padding-block:10px; gap:4px; }
+  body[data-page] .panel { max-height:calc(100dvh - 76px); padding:12px; }
+  #setup { scroll-padding-block:8px 70px; }
+  #setup #maps button { min-height:32px; padding:5px 8px; }
+  #setup #plate { height:105px; }
+  #setup h2 { font-size:24px; margin-bottom:6px; }
+  #setup figcaption { padding-block:5px; }
+  #setup .setup-options { margin-block:6px; }
+  #setup .setup-options label { padding-block:4px; }
+  #character .looks { grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); gap:8px; scrollbar-gutter:auto; }
+  #character .looks img { aspect-ratio:1.5; object-position:50% 30%; }
+  #character h2 { font-size:23px; }
+  #setup .setup-grid { gap:8px; }
+  #setup #plate { max-height:140px; }
+  #setup #setup-look { grid-template-columns:40px minmax(0,1fr) auto; gap:3px 6px; }
+  #setup #setup-portrait { width:40px; height:44px; }
+  html body[data-page] #setup footer { bottom:-12px; gap:6px; padding-block:4px; margin-top:4px; }
+  body #setup footer button { min-height:34px; padding-block:5px; }
+  body #setup { max-height:calc(100dvh - 52px); }
+  #settings-page [data-scale-info]::before { content:"Match · "; }
+  #setup footer button { padding-inline:8px; font-size:14px; }
+  #setup .setup-options label { min-width:0; padding-inline:6px; }
+}
+@media(max-width:570px) {
+  body #title nav { width:min(100%,300px); }
+  body #locations { position:static; margin-top:16px; max-width:none; }
+  body #locations strong { font-size:19px; }
+  body[data-page=title] header.masthead { padding-block:20px 14px; }
+  body[data-page=title] header.masthead h1 { font-size:clamp(34px,9vw,54px); }
+  #locations small { white-space:normal; }
+  #settings-page .pref-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #settings-page .switch:not(:has(input[type=checkbox])) { flex-direction:column; align-items:stretch; gap:5px; }
+  #settings-page #menu-scroll :is(select,input[type=range]) { width:100%; }
+  #setup .setup-options { gap:5px; }
+  #setup #plate { height:auto; max-height:none; }
+  #setup #maps button,#setup select,#setup #setup-look strong { font-size:14px; letter-spacing:0; }
+  #setup #maps button { padding:5px; }
+  #setup #prepare { min-width:0; }
+  body #setup { max-height:calc(100dvh - 76px); }
+  #setup .setup-options .field-label { font-size:11px; }
+  #setup figcaption { padding-inline:6px; }
+  #setup footer { flex-wrap:wrap; }
+  #setup { scroll-padding-bottom:105px; }
+  #setup footer button { flex:1 1 auto; text-align:center; }
+  #character h2 { flex-wrap:wrap; }
+  #character #chosen { font-size:13px; }
+  #character .looks { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #character .looks button strong { font-size:14px; }
+}
+</style><script type="module">function s58LabArchive(){
+  const prefix='zss.dev.history.58.v1.', count=6, cap=246000
+  const read=i=>{
+    const raw=localStorage.getItem(prefix+i)
+    if(!raw || raw.length>cap)return null
+    try{
+      const report=JSON.parse(raw), life=report.matches?.[0]
+      if(report.schema!==1 || !life || report.build!==life.build ||
+         !/^[a-z0-9.-]{1,64}$/i.test(report.build) || report.matches.length!==1 ||
+         !Number.isFinite(report.local?.saved) || typeof report.local.id!=='string')return null
+      return {i,report,life}
+    }catch(_){return null}
+  }
+  const list=()=>Array.from({length:count},(_,i)=>read(i)).filter(Boolean)
+    .sort((a,b)=>b.report.local.saved-a.report.local.saved)
+  // Keep exactly one in-memory slot hint. Validate its owner on every write
+  // so a different tab can recycle it. Parse other lives only when relocating.
+  let lastId='',slot=-1,owner=''
+  function write(report,life){
+    if(!life)return
+    const id=[report.build,life.pageOrigin,life.startedMs,life.number].join('/')
+    let i=slot
+    if(id!==lastId || i<0 || !localStorage.getItem(prefix+i)?.startsWith(owner)){
+      const rows=list()
+      i=rows.find(row=>row.report.local.id===id)?.i
+      if(i==null){
+        for(i=0;i<count && rows.some(row=>row.i===i);i++){}
+        if(i===count)i=rows.at(-1).i
+      }
+    }
+    const local={id,saved:Date.now(),trimmed:false}
+    const log={local,...report,storage:'local',matches:[life]}
+    if(report.persistence)log.persistence={...report.persistence,lastSaved:local.saved,failed:false}
+    let raw=JSON.stringify(log)
+    if(raw.length>cap){
+      local.trimmed=true
+      log.matches=[{...life,recent:life.recent.slice(-24),windows:life.windows.slice(-36)}]
+      raw=JSON.stringify(log)
+    }
+    if(raw.length>cap){
+      log.matches=[{...log.matches[0],recent:life.recent.slice(-6),windows:life.windows.slice(-12),
+        actions:life.actions.slice(-24),largestPlay:life.largestPlay.slice(0,6),largestOther:life.largestOther.slice(0,3)}]
+      raw=JSON.stringify(log)
+    }
+    if(raw.length>cap)throw Error('size')
+    localStorage.setItem(prefix+i,raw)
+    lastId=id
+    slot=i
+    owner=JSON.stringify({local:{id}}).slice(0,-2)+','
+    return local.saved
+  }
+  return {list,write}
+}
+function s58LabTitle(){
+  const panel=document.getElementById('s58LabRows')
+  const label=document.getElementById('s58LabStatus')
+  panel.replaceChildren()
+  try{
+    const rows=s58LabArchive().list()
+    label.textContent=rows.length?'Up to six lives on this browser and address. Select a life to download its JSON.':'No saved lives on this browser and address yet.'
+    for(const {report,life} of rows){
+      const b=document.createElement('button')
+      b.className='s58LabExport'
+      b.textContent=new Date(report.local.saved).toLocaleString()+' · '+String(life.map).slice(0,48)+' · Wave '+(life.lastWave??'?')
+      const detail=document.createElement('small')
+      detail.textContent=report.build+' · '+life.spikes+' spikes · '+(report.local.trimmed?'Shortened · ':'')+'Save JSON ↓'
+      b.appendChild(detail)
+      b.onclick=()=>{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+        const link=document.createElement('a')
+        link.href=url
+        link.download='ZSS-performance-'+report.build+'-'+report.local.saved+'.json'
+        try{link.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),30000)}
+      }
+      panel.append(b)
+    }
+  }catch(_){label.textContent='Local storage unavailable. Use Shift+F9 during the match.'}
+}
+if(document.querySelector('meta[name="zss-build-mode"]')?.content==='development')
+  document.getElementById('s58LabLogs').hidden=false;
+/* DS-A1: far is null unless this page has a receiver. Nothing is sent before a yes; playing never waits for the answer. */
+function a1reports(far,go){
+  if(!far)return false
+  const at=id=>document.getElementById(id),show=()=>{const a=far.answer();at('a1ask').hidden=!!a;at('a1send').checked=a==='yes';at('a1row').hidden=far.blocked()}
+  at('a1yes').onclick=()=>{far.set(true);at('new-game').focus()};at('a1no').onclick=()=>{far.set(false);at('new-game').focus()}
+  at('a1send').onchange=()=>far.set(at('a1send').checked)
+  far.on(show);show();setTimeout(go,4000);return true
+}
+/* run-intelligence title >>> */
+/* Run Intelligence: open the review page, and archive any run or performance log this address still holds. */
+{const open=document.getElementById('runIntelOpen')
+ if(document.querySelector('meta[name="zss-build-mode"]')?.content==='development'){
+  open.hidden=false;open.onclick=()=>location.assign('/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/runs/')
+  setTimeout(()=>{const s=document.createElement('script');s.src='/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/runs/recorder.js';s.onload=()=>{const store=window.ZSSRunRecorder.browserStore(window),go=()=>store.sync(null).then(()=>store.syncPerformance());a1reports(window.ZSSRunRecorder.remote(window),go)||go()};document.head.append(s)},window.ZSS_RUN_RECEIVER?0:4000)
+ }}
+/* <<< run-intelligence title */
+import {archive,showcase} from "/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/ui/menu.js";
+// A registration can be previewed before a compatible match launcher exists.
+const maps = new Map();
+function registerMap({id, name, description, preview, runtimeId = id, launch = null}) {
+  if (!/^[a-z0-9-]+$/.test(id) || maps.has(id) || !name || (launch !== null && typeof launch !== 'function')) {
+    throw new Error('Invalid map registration: ' + id);
+  }
+  maps.set(id,Object.freeze({id,name,description,preview:'/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/stills/'+id+'.jpg',runtimeId,launch}));
+}
+const listMaps = () => [...maps.values()];
+const getMap = id => maps.get(id);
+function ad6(id) {
+  return ({difficulty,waveLength,trace}) => {
+    const url=new URL('match.html',location.href);
+    url.searchParams.set('map',id);if(Lab21UI.dev)url.searchParams.set('dev','1');if(new URLSearchParams(location.search).get('drive')==='1')url.searchParams.set('drive','1');
+    url.searchParams.set('difficulty',difficulty);
+    url.searchParams.set('waves',waveLength);
+    if(new URLSearchParams(location.search).get('molotovFx')==='1')url.searchParams.set('molotovFx','1');
+    if(new URLSearchParams(location.search).get('fittedArmor')==='1')url.searchParams.set('fittedArmor','1');
+    if(new URLSearchParams(location.search).get('inesFall')==='1')url.searchParams.set('inesFall','1');
+    for(const flag of ['swarmScene','lastStandFx']) if(new URLSearchParams(location.search).get(flag)==='1')url.searchParams.set(flag,'1');
+    if(trace)url.searchParams.set('trace','1');
+    return url;
+  };
+}
+registerMap({id:'district',name:'District',description:'Foggy town streets, houses and apartments.',preview:'/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/art/district.webp',launch:ad6('district')});
+registerMap({id:'mall',name:'Meridian Mall',description:'Browse vinyl upstairs at Side B. Find the light switches in B1 Maintenance.',preview:'/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/art/mall.webp',launch:ad6('mall')});
+registerMap({id:'prison',name:'Prison',description:'Cell blocks, service passages and the perimeter yard.',preview:'/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/art/prison.webp',launch:ad6('prison')});
+/* S89: the composer writes the map ids the packaged engine actually registers into <meta name=zss-maps>; a map whose builder is absent stays visible as In development. */
+const s89Enabled=(document.querySelector('meta[name=zss-maps]')?.content||'district,mall,prison').split(',');
+const s89Launch=id=>s89Enabled.includes(id)?ad6(id):null;
+registerMap({id:'icy-brook',runtimeId:'icy-brook',name:'Icy Brook',description:'Snowbound small town: rolling woods, a frozen brook, cabins and decorated homes.',preview:s89Enabled.includes('icy-brook')?'/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/assets/maps/icy-brook/art/hemlock-cover.jpg':undefined,launch:s89Launch('icy-brook')});
+registerMap({id:'high-rise',runtimeId:'highrise',name:'High-Rise Last Stand',description:'Fight floor by floor up a damaged skyscraper to the roof.',preview:s89Enabled.includes('highrise')?'/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/art/high-rise.jpg':undefined,launch:s89Launch('highrise')});
+
+
+// AD6 reads these controls at initialization. Each edit preserves sibling preferences.
+const key='zss_s68_input_v1';
+function storedInput(storage){
+  try{const value=JSON.parse(storage.get(key,'{}'));return value && typeof value==='object' && !Array.isArray(value)?value:{};}catch{return {};}
+}
+function installInputSettings(storage){
+  const sensitivity=document.getElementById('look-speed'), output=document.getElementById('look-readout');
+  const invert=document.getElementById('invert-y');
+  function refresh(){
+    const data=storedInput(storage);
+    sensitivity.value=String(Math.round(20*(typeof data.sens==='number'?data.sens:1)));
+    output.textContent=(Number(sensitivity.value)/20).toFixed(2)+'×';
+    invert.checked=data.invY===true;
+  }
+  function save(patch){storage.set(key,JSON.stringify({...storedInput(storage),...patch}));refresh();}
+  sensitivity.addEventListener('input',()=>save({sens:Number(sensitivity.value)/20}));
+  invert.addEventListener('change',()=>save({invY:invert.checked}));
+  return refresh;
+}
+
+
+// AD6's original rendered title loop. A trusted menu action starts one streaming element.
+// R1 shell API plus read() for Lab 21's six bus settings.
+function installMenuAudio(storage){
+  const busKey='zss_audio_buses',key='zss.title.theme.v1'
+  const id=x=>document.getElementById(x)
+  const enabled=id('music-enabled'),theme=id('title-theme'),level=id('title-level')
+  const music=id('menu-Music'),message=id('title-audio-note')
+  const limit=(x,d)=>Number.isFinite(x)?Math.max(0,Math.min(1,x)):d
+  function data(k){try{return JSON.parse(storage.get(k,'{}'))||{}}catch{return {}}}
+  function read(){
+    const obj=data(busKey)
+    if(!obj.audioBuses||typeof obj.audioBuses!=='object')obj.audioBuses={}
+    for(const [name,gain] of Object.entries({Master:1,Weapons:.88,Zombies:.88,Ambience:.32,UI:.88,Music:.32})){
+      const row=obj.audioBuses[name]||{}
+      obj.audioBuses[name]={...row,gain:limit(row.gain,gain),muted:row.muted===true}
+    }
+    return obj
+  }
+  let track,ctx,trim,leaving=false,activated=false
+  function start(){
+    const AC=window.AudioContext||window.webkitAudioContext
+    if(!AC)throw Error('Audio unavailable')
+    const a=new Audio(),c=new AC()
+    ctx=c;track=a
+    a.preload='none';a.loop=true
+    const source=c.createMediaElementSource(a)
+    trim=c.createGain();trim.gain.value=0
+    source.connect(trim).connect(c.destination)
+    a.src='/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/art/title-air.wav'
+  }
+  function stop(){
+    if(track){track.pause();track.removeAttribute('src');track.load();track=null}
+    if(ctx){ctx.close().catch(()=>{});ctx=null;trim=null}
+  }
+  function sync(){
+    const {Music,Master}=read().audioBuses,pref=data(key),gain=limit(pref.gain,.25)
+    enabled.checked=!Music.muted;theme.checked=pref.on===true
+    if(music){music.value=Math.round(100*Music.gain);id('menu-music-val').value=music.value+'%'}
+    level.value=Math.round(100*gain);id('title-level-val').value=level.value+'%'
+    const blocked=Master.muted||!Master.gain
+    const want=theme.checked&&gain>0&&!blocked&&activated&&!document.hidden&&!leaving
+    message.textContent=!theme.checked?'Off by default. No effect on records.':blocked?'Master is muted or at zero.':!gain?'Title volume is zero.':'Soft air and glass chimes on title and setup screens.'
+    if(!want){stop();return}
+    try{
+      if(!track)start()
+      const current=track
+      trim.gain.setTargetAtTime(gain*Master.gain*5,ctx.currentTime,.055)
+      if(track.paused)Promise.all([ctx.resume(),track.play()]).catch(()=>{
+        if(track===current){stop();message.textContent='Theme unavailable. Toggle to retry.'}
+      })
+    }catch{stop();message.textContent='Theme unavailable in this browser.'}
+  }
+  function writeBus(){
+    const obj=read();obj.audioBuses.Music.muted=!enabled.checked
+    if(music)obj.audioBuses.Music.gain=Number(music.value)/100
+    storage.set(busKey,JSON.stringify(obj));sync()
+  }
+  function writeTheme(){
+    activated=true
+    storage.set(key,JSON.stringify({on:theme.checked,gain:Number(level.value)/100}));sync()
+  }
+  enabled.addEventListener('change',writeBus)
+  if(music)music.addEventListener('input',writeBus)
+  theme.addEventListener('change',writeTheme);level.addEventListener('input',writeTheme)
+  document.addEventListener('click',e=>{
+    if(e.isTrusted&&!activated&&!leaving&&!e.target.closest('#prepare,#quit,#title-theme')){
+      activated=true;sync()
+    }
+  })
+  document.addEventListener('visibilitychange',sync)
+  window.addEventListener('pagehide',stop)
+  window.addEventListener('pageshow',e=>{if(e.persisted){leaving=false;activated=false;sync()}})
+  return {read,refresh:sync,stop(){leaving=true;stop()}}
+}
+
+
+const byId=id=>document.getElementById(id);
+const sections=[...document.querySelectorAll('main section')];
+const stack=[];
+let page='title',selected='district',launching=false;
+const storage={
+  get(k,fallback){try{return localStorage.getItem(k)??fallback;}catch{return fallback;}},
+  set(k,v){try{localStorage.setItem(k,v);return true;}catch{byId('notice').textContent='Browser storage is unavailable. Your preference could not be saved.';return false;}}
+};
+const menuAudio=installMenuAudio(storage);
+const refreshInput=installInputSettings(storage);
+const refreshMenu=Lab21UI.menuSettings(storage,menuAudio);
+showcase(storage);
+const looks={drifter:{outfit:'workshirt-trousers',palette:'slate'},courier:{outfit:'hoodie-cargo',palette:'rust'}};
+Object.assign(looks,{"f-mara-vale":{"outfit":"chore","palette":"f-mara-vale"},"f-june-park":{"outfit":"flight","palette":"f-june-park"},"f-ines-costa":{"outfit":"guide","palette":"f-ines-costa"},"f-nell-price":{"outfit":"mechanic","palette":"f-nell-price"},"f-leah-reed":{"outfit":"guide","palette":"f-leah-reed"},"f-elias-west":{"outfit":"chore","palette":"f-elias-west"},"f-omar-bell":{"outfit":"henley","palette":"f-omar-bell"},"f-pavel-gray":{"outfit":"deck","palette":"f-pavel-gray"},"f-teo-salas":{"outfit":"mechanic","palette":"f-teo-salas"}});
+const survivorNames={"drifter":"Cal Mercer","courier":"Ben Ward","f-mara-vale":"Maria Hayes","f-june-park":"Ashley Park","f-ines-costa":"Nina Costa","f-nell-price":"Beth Price","f-leah-reed":"Leah Reed","f-elias-west":"John West","f-omar-bell":"Omar Bell","f-pavel-gray":"Dave Gray","f-teo-salas":"Carl Salas"};
+let studioView='figure';
+function studioSelect(id){
+  if(page!=='character')return;
+  const card=document.querySelector('#character [data-look][aria-pressed=true]');
+  const stage=document.querySelector('#character .feature');
+  if(!card || (stage.dataset.id===id && stage.dataset.view===studioView))return;
+  stage.dataset.id=id;
+  stage.dataset.view=studioView;
+  stage.style.setProperty('--wash',card.style.getPropertyValue('--wash'));
+  stage.style.setProperty('--place','url("/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/stills/'+card.dataset.place+'.jpg")');
+  byId('studio-photo').src='/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/'+id+'-'+studioView+'.webp';
+  byId('studio-photo').alt=survivorNames[id]+' — '+studioView;
+  byId('studio-name').textContent=survivorNames[id];
+  byId('studio-story').textContent=card.dataset.story;
+  byId('chosen').textContent=card.dataset.job;
+  for(const b of stage.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===studioView));
+}
+for(const b of document.querySelectorAll('#character [data-view]'))b.addEventListener('click',()=>{
+  studioView=b.dataset.view;
+  studioSelect(currentLook());
+});
+function currentLook(){
+  const raw=storage.get('zss.s83.playerLook','drifter');
+  if(Object.hasOwn(looks,raw))return raw;
+  try{const data=JSON.parse(raw);if(data?.version===1&&Object.hasOwn(looks,data.id))return data.id;}catch{}
+  return 'drifter';
+}
+// The engine scales wave budget and the live crowd cap independently. The actual
+// count also depends on map, population settings and wave, so these are targets.
+function describePressure(){
+  const pressure=byId('setup-pressure');
+  const text={
+    easy:'Smaller waves. Expect crowds about 20% smaller than Normal.',
+    normal:'Standard waves. Choose Easy for smaller crowds or Hard for larger ones.',
+    hard:'Larger waves. Expect crowds about 20% larger than Normal.'
+  }[byId('difficulty').value];
+  if(pressure.textContent!==text)pressure.textContent=text;
+}
+byId('difficulty').addEventListener('change',describePressure);
+function refresh(){
+  menuAudio.refresh();refreshInput();refreshMenu();
+  const look=currentLook();
+  for(const b of document.querySelectorAll('[data-look]'))b.setAttribute('aria-pressed',String(b.dataset.look===look));
+  byId('setup-look-name').textContent=survivorNames[look];
+  if(page==='setup'){
+    const face=document.querySelector('#character [data-look][aria-pressed="true"] img');
+    if(face && byId('setup-portrait').src!==face.src)byId('setup-portrait').src=face.src;
+    describePressure();
+  }
+  studioSelect(look);
+  /* S89: an unset preference shows the engine's real default (s85-impact-settings.js: ON in development builds, OFF in public builds). */
+  byId('rag').checked=storage.get('zss.s85.ragdollDeaths',document.querySelector('meta[name=zss-build-mode]')?.content==='public'?'0':'1')==='1';
+  byId('music-menus').checked=storage.get('zss.s87.musicInMenus','1')!=='0';
+}
+function show(id,target){
+  page=id;
+  document.body.dataset.page=id;
+  if(id==='setup'){
+    selectMap(selected);
+    // The selected document fetches its stamped engine once.
+  }
+  if(id==='changelog')archive();
+  if(id==='s58LabHistory')s58LabTitle();
+  if(id==='setup')eDescription();
+  if(id==='f40Guide'){
+    const count={short:7,standard:16,long:30}[byId('waves').value];
+    byId('f40Plan').textContent=getMap(selected).name+' · '+count+' waves';
+    const alt=byId('f40Alternate');
+    alt.textContent=selected==='icy-brook'?'For an early call, search Sawyer Cabin and Brook Service. Hold Signal Ridge for 18 seconds, visit the Hemlock Lodge phone, then call at Orchard Road Refuge.':
+      selected==='high-rise'?'For an early call, take the auxiliary cell on 06 and the channel log on 13. Use the roof transmitter. Early rescue banks only part of your unspent points.':'';
+    alt.hidden=!alt.textContent;
+  }
+  if(!target)window.scrollTo(0,0);
+  for(const s of sections)s.hidden=s.id!==id;
+  refresh();
+  const focus=target||(id==='character' && byId(id).querySelector('[data-look][aria-pressed=true]'))||byId(id).querySelector('h2,button');
+  if(id==='character' && focus)focus.scrollIntoView({block:'nearest'});
+  if(focus){if(focus.tagName==='H2')focus.tabIndex=-1;focus.focus({preventScroll:true});}
+}
+function back(){if(launching)return;const last=stack.pop();if(last)show(last.page,last.trigger);}
+function selectMap(id){
+  const map=getMap(id);if(!map)return;
+  selected=id;
+  byId('s62MallTime').hidden=id!=='mall';
+  for(const b of byId('maps').children)b.setAttribute('aria-pressed',String(b.dataset.map===id));
+  eDescription();byId('map-name').textContent=map.name;byId('map-desc').textContent=map.description;
+  const img=byId('plate');img.hidden=!map.preview;if(map.preview && page==='setup'){if(img.getAttribute('src')!==map.preview)img.src=map.preview;}else img.removeAttribute('src');
+  byId('prepare').disabled=!map.launch;byId('prepare').textContent=map.launch?'Prepare match':'In development';
+}
+for(const map of listMaps()){
+  const button=document.createElement('button');button.dataset.map=map.id;button.textContent=map.name;
+  button.addEventListener('click',()=>selectMap(map.id));byId('maps').append(button);
+}
+for(const b of document.querySelectorAll('[data-open]'))b.addEventListener('click',()=>{stack.push({page,trigger:b});show(b.dataset.open);});
+for(const b of document.querySelectorAll('[data-back]'))b.addEventListener('click',back);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length){e.preventDefault();back();}});
+for(const b of document.querySelectorAll('[data-look]'))b.addEventListener('click',()=>{
+  const id=b.dataset.look;storage.set('zss.s83.playerLook',JSON.stringify({playerId:'local',id,...looks[id],version:1}));refresh();
+});
+for(const [id,key] of [['rag','zss.s85.ragdollDeaths'],['music-menus','zss.s87.musicInMenus']]){
+  byId(id).addEventListener('change',()=>{storage.set(key,byId(id).checked?'1':'0');refresh();});
+}
+// The local server owns the host process. Check availability when the player opens Co-op.
+let coopSession=null;
+const coopName=n=>String(n||'survivor').replace(/^./,c=>c.toUpperCase());
+const coopLink=()=>location.origin+'/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/?coop=1&role=guest';
+async function coopPoll(){
+  let s=null;
+  try{throw 0;const r=await fetch('/coop/status',{cache:'no-store'});if(r.ok)s=await r.json();}catch(e){}
+  coopSession=s;
+  const host=s&&s.seats&&s.seats.find(q=>q.host);
+  byId('coop-join').disabled=!(s&&s.running&&host&&s.phase!=='hostless'&&s.seats.filter(q=>!q.reserved).length<2);
+  byId('coop-host').disabled=!!(host);
+  byId('coop-status').textContent=!s?'Co-op link is not running. Start the game with its own launcher.':
+    !s.running?'Nobody is hosting yet.':
+    (s.phase==='hostless'?'The host left.':'Host is setting up or playing on '+s.map+'.')+' '+s.seats.map(q=>coopName(q.name)+' ('+q.role+(q.reserved?', reconnecting':'')+', '+(q.seat%2?'orange':'teal')+')').join(' · ');
+}
+try{
+  const coopQ=new URLSearchParams(location.search);
+  if(coopQ.get('coop')==='1'){
+    sessionStorage.setItem('s103.coop','1');
+    // Lobby links name the seat and a non-default relay port. Keep them for the match page.
+    const role=coopQ.get('role'), port=coopQ.get('relay');
+    if(role==='host'||role==='guest') sessionStorage.setItem('s103.coop.role',role);
+    if(port&&/^\d{4,5}$/.test(port)) sessionStorage.setItem('s103.coop.url','ws://127.0.0.1:'+port+'/coop');
+  }
+  else { sessionStorage.removeItem('s103.coop'); sessionStorage.removeItem('s103.coop.role'); sessionStorage.removeItem('s103.coop.url'); }
+}catch(e){}
+byId('coop-link').value=coopLink();
+/* Co-op is chosen for one launch: Host, or a lobby link naming a seat, until the title screen comes back. Every other launch is plain solo. */
+let coopRole=null;
+{const q=new URLSearchParams(location.search);if(q.get('coop')==='1'&&['host','guest'].includes(q.get('role')))coopRole=q.get('role');}
+function soloSlate(){
+  for(const k of ['s103.coop','s103.coop.role','s103.coop.url'])sessionStorage.removeItem(k);
+  const seed=sessionStorage.getItem('s103.coop.seed');if(!seed)return;
+  if(byId('eSeed').value.trim()===seed)byId('eSeed').value='';
+  try{const s=JSON.parse(sessionStorage.getItem('astraH.setup'));if(s&&s.seed===seed){s.seed='';sessionStorage.setItem('astraH.setup',JSON.stringify(s));}}catch(e){}
+  sessionStorage.removeItem('s103.coop.seed');
+}
+new MutationObserver(()=>{if(document.body.dataset.page==='title'){coopRole=null;soloSlate();}}).observe(document.body,{attributes:true,attributeFilter:['data-page']});
+if(!coopRole)setTimeout(soloSlate,0);   /* after the saved setup is put back */
+byId('prepare').addEventListener('click',()=>{
+  if(coopRole){sessionStorage.setItem('s103.coop','1');sessionStorage.setItem('s103.coop.role',coopRole);}else soloSlate();
+},true);
+byId('coop-host').addEventListener('click',()=>{
+  byId('new-game').click();
+  coopRole='host';
+  if(!new URLSearchParams(location.search).get('relay'))sessionStorage.removeItem('s103.coop.url');
+  if(!byId('eSeed').value.trim()){byId('eSeed').value=String(1+Math.floor(Math.random()*4000000000));sessionStorage.setItem('s103.coop.seed',byId('eSeed').value);}
+});
+byId('coop-copy').addEventListener('click',()=>{const f=byId('coop-link');f.select();navigator.clipboard?.writeText(f.value).catch(()=>{});byId('coop-status').textContent='Join link copied. Open it in a second window.';});
+byId('coop-join').addEventListener('click',()=>{
+  if(!coopSession?.join)return;
+  sessionStorage.setItem('s103.coop','1');sessionStorage.setItem('s103.coop.role','guest');
+  if(!new URLSearchParams(location.search).get('relay'))sessionStorage.removeItem('s103.coop.url');
+  location.assign('match.html?'+coopSession.join+'&coop=1&role=guest');
+});
+setInterval(()=>{if(document.body.dataset.page==='coop')coopPoll();},1000);
+byId('coop-open').addEventListener('click',coopPoll);
+{const small=byId('coop-open').querySelector('small');if(small)small.textContent='Experimental';}
+if(new URLSearchParams(location.search).get('role')==='guest')setTimeout(()=>byId('coop-open').click(),0);
+byId('quit').addEventListener('click',()=>{window.close();if(!window.closed)byId('notice').textContent='Close this browser tab to quit.';});
+function eDescription(){
+  if(selected==='district'){
+    byId('eNote').textContent=byId('eOpening').value==='classic'?'Bus 07 · Search the luggage on Main St':'New start · Look for Channel 8 radios';
+    return;
+  }
+  byId('eNote').textContent=byId('eOpening').value==='classic'?'Original starting point and kit':
+    selected==='prison'?'Prison kit · New leads':'New kit · Original starting point';
+}
+byId('eOpening').addEventListener('change',eDescription);
+{const v=new URLSearchParams(location.search).get('companion'),m={1:'one',2:'two',one:'one',two:'two',rescue:'rescue'}[v];if(m)byId('sweE2companion').value=m;}
+function rememberSetup() {
+  try{sessionStorage.setItem('astraH.setup',JSON.stringify({selected,opening:byId('eOpening').value,seed:byId('eSeed').value,difficulty:byId('difficulty').value,waves:byId('waves').value}));}catch{}
+}
+try{
+  const s=JSON.parse(sessionStorage.getItem('astraH.setup'));
+  if(s&&getMap(s.selected)){selected=s.selected;if(s.opening==='classic')byId('eOpening').value='classic';byId('eSeed').value=s.seed||'';for(const id of ['difficulty','waves'])if([...byId(id).options].some(o=>o.value===s[id]))byId(id).value=s[id];}
+}catch{}
+byId('prepare').addEventListener('click',()=>{
+  const prepare55=performance.timeOrigin+performance.now();
+  const map=getMap(selected);if(launching||!map.launch)return;
+  const url=map.launch({difficulty:byId('difficulty').value,waveLength:byId('waves').value,trace:new URLSearchParams(location.search).get('trace')==='1'});
+  if(url.origin!==location.origin)throw new Error('Match must share the menu origin');
+  if(byId('sweE2companion').value!=='off')url.searchParams.set('companion',byId('sweE2companion').value);else url.searchParams.delete('companion');
+  if(selected==='mall'&&byId('s62MallLong').checked)url.searchParams.set('mallCycle','30');
+  const input=byId('eSeed'),seed=input.value.trim();
+  if(seed&&(!/^\d{1,10}$/.test(seed)||Number(seed)>4294967295)){
+    input.focus();byId('eNote').textContent='Enter 0–4294967295 or leave blank';return;
+  }
+  byId('eSeed').value=seed;
+  if(seed)url.searchParams.set('seed',seed);
+  if(byId('eOpening').value==='varied')url.searchParams.set('opening','varied');
+  launching=true;menuAudio.stop();rememberSetup();byId('handoff-name').textContent=map.name;show('handoff');
+  try{sessionStorage.setItem("zss.prepare55",JSON.stringify({
+    at:prepare55,map:url.searchParams.get("map"),build:document.querySelector("meta[name=build]").content
+  }))}catch{}
+  if(new URLSearchParams(location.search).get('quick')==='1'){const u=new URL(url,location.href);u.searchParams.set('quick','1');location.assign(u.href);return}
+  location.assign(url);
+});
+addEventListener('pageshow',e=>{if(e.persisted){launching=false;stack.length=0;show('title');}refresh();});
+selectMap(selected);refresh();performance.mark('astra-h-menu-interactive');
+
+</script><link rel="stylesheet" href="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/ui/shell.css"><link rel="stylesheet" href="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.gc.1-62dd0d750f63/ui/survivors.css"><style>
+#setup .e-setup{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;border-top:1px solid #94826b55;padding:8px 0 3px}
+.e-setup label{color:#d7b685;letter-spacing:.11em;text-transform:uppercase;font:700 12px/1.2 "Arial Narrow",sans-serif}
+#setup .e-setup :is(input,select){box-sizing:border-box;color:#f1eddf;background:#212831;border:1px solid #525762;border-radius:3px;padding:4px 7px;width:auto;min-width:0;font:600 14px/1.2 sans-serif}
+#setup #eSeed{width:110px}#setup #eSeed::placeholder{color:#b9c1ca}#eNote{font-size:14px;color:#c9d1d7}
+#f40Guide .story{border-left:2px solid #d1a875;padding-left:12px;color:#ecd9b9}
+#f40Guide p,#f40Guide li{line-height:1.32;margin-block:6px}
+</style></head>
+<body data-page="title"><div id="reel" aria-hidden="true"><img alt="" id="scene"></div><header class="masthead"><h1>Zombie <span>Survivors</span></h1><small>v3.2.149-unified.16.gc.1 <span>/ unified-62dd0d750f63</span></small></header>
+<main>
+<section id="title" aria-label="Title menu"><nav aria-label="Main menu">
+<button id="new-game" class="primary" data-open="setup">New Game</button>
+<button data-open="character">Character</button><button data-open="coop" id="coop-open">Co-op <small>Offline</small></button>
+<button id="settings" data-open="settings-page">Settings</button><button data-open="changelog">Changelog</button><button data-open="credits">Credits</button><button id="quit">Quit</button>
+</nav><div id="a1ask" role="group" aria-labelledby="a1askText" hidden><p id="a1askText">Send run reports to the developer? Play, speed, errors, browser and graphics card. No name.</p><div><button id="a1yes">Send run reports</button><button id="a1no">Keep them on this PC</button></div></div><aside id="locations" aria-label="Title backdrop"><span aria-live="polite"><small id="scene-map"></small><strong id="scene-place"></strong></span><div id="frames"></div></aside></section>
+<section id="setup" class="panel" aria-labelledby="setup-title" hidden>
+<h2 id="setup-title">New Game</h2>
+<div class="setup-grid">
+<div><h3 id="map-heading">Map</h3><div id="maps" role="group" aria-labelledby="map-heading"></div></div>
+<figure><img id="plate" alt=""><figcaption><strong id="map-name"></strong><p id="map-desc"></p>
+<label id="s62MallTime" hidden><input type="checkbox" id="s62MallLong"> 15 min day / 15 min night · Start at dawn</label></figcaption></figure>
+</div>
+<div class="options setup-options">
+<label><span class="field-label">Difficulty</span><select id="difficulty" aria-describedby="setup-pressure"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label>
+<label><span class="field-label">Waves</span><select id="waves"><option value="short">Short · 7</option><option value="standard" selected>Standard · 16</option><option value="long">Long · 30</option></select></label>
+<label><span class="field-label">Companion (experimental)</span><select id="sweE2companion"><option value="off" selected>Off</option><option value="one">One survivor</option><option value="two">Two survivors</option><option value="rescue">Find a survivor</option></select></label>
+<button data-open="character" id="setup-look"><span class="field-label">Character</span>
+<img id="setup-portrait" alt="" decoding="async"><strong id="setup-look-name">Cal Mercer</strong></button>
+</div>
+<div class="e-setup">
+<label for="eOpening">Opening</label>
+<select id="eOpening"><option value="varied">Surprise me</option><option value="classic">Classic</option></select>
+<label for="eSeed">Seed</label><input id="eSeed" inputmode="numeric" maxlength="10" placeholder="Random" aria-label="Optional run seed">
+<span id="eNote"></span>
+</div>
+<p id="setup-pressure"></p>
+<footer><button data-back>Back</button><button data-open="f40Guide">How to play</button><button class="primary" id="prepare">Prepare match</button></footer>
+</section>
+<section id="f40Guide" class="panel" aria-labelledby="f40Heading" hidden>
+<h2 id="f40Heading">Survive the night</h2>
+<p class="story">The lights are still on in some windows. Someone left in a hurry. What they left behind might keep you alive.</p>
+<p>Slip through a back door or fight in the street. A boarded window buys time to reload. Leave yourself another way out. Between waves, patch up, follow a lead or risk a noisy search for better gear.</p>
+<h3 id="f40Plan"></h3>
+<p id="f40Alternate"></p>
+<p>For scheduled rescue, clear the final wave and defeat the Breacher Alpha. Find the dispatch radio and press <b>E</b> on the same floor.</p>
+<p>Reach the marked landing zone in 75 seconds. Stay in the ring while the helicopter hovers. A flare in the ring can save 10 seconds of boarding, but the infected will see it too. The Brute is optional.</p>
+<h3>Field controls</h3>
+<ul>
+<li><b>Hold E</b> to search. Choose what to take from containers. Bodies give small supplies immediately. Press E again for gear. <b>Tab → Craft → Places to search</b> pins a bearing or a return trip.</li>
+<li><b>1 / 2</b> switch melee and sidearm. <b>R</b> reloads. <b>B</b> calls a package when earned. Free dispatch caches expire.</li>
+<li><b>Q</b> cycles supplies. Hold to use. <b>G</b> cycles throws and kits. Hold to aim and release.</li>
+<li><b>C</b> readies the hammer. Hold right click at a marked opening to board or pry.</li>
+<li><b>M</b> opens the map. Fight and participate to earn points on wave clears. Press <b>L</b> to inspect a skill, then choose <b>Learn</b> beside it to spend 1 SP.</li>
+</ul>
+<footer><button data-back>Back to setup</button></footer>
+</section>
+<section id="character" class="panel" aria-labelledby="char-title" hidden><h2 id="char-title">Survivors</h2><div class="casting">
+<article class="feature" aria-labelledby="studio-name">
+<div class="plate"><img id="studio-photo" alt=""></div>
+<div class="views" role="group" aria-label="Survivor view">
+<button data-view="figure" aria-pressed="true">Front</button>
+<button data-view="reverse" aria-pressed="false">Back</button>
+<button data-view="portrait" aria-pressed="false">Face</button>
+</div>
+<div class="bio" aria-live="polite" aria-atomic="true">
+<span id="chosen"></span><h3 id="studio-name"></h3><p id="studio-story"></p>
+</div>
+</article>
+<div class="looks" role="group" aria-label="Choose a survivor">
+<button data-look="drifter" data-job="Road mechanic" data-story="Cal got the last bus out of Broadway running with a borrowed belt. He stayed to fix the next one." data-place="district" style="--wash:#a07450"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/drifter-portrait.webp" alt="" decoding="async"><strong>Cal Mercer</strong></button>
+<button data-look="courier" data-job="Bicycle courier" data-story="Ben still carries a bundle of letters from the first night. He knows which doors are worth knocking on." data-place="high-rise" style="--wash:#68544e"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/courier-portrait.webp" alt="" decoding="async"><strong>Ben Ward</strong></button>
+<button data-look="f-mara-vale" data-job="Railway engineer" data-story="Maria cut power to the tracks so the crowd could cross. Every night she listens for the train she left behind." data-place="district-entry" style="--wash:#577588"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-mara-vale-portrait.webp" alt="" decoding="async"><strong>Maria Hayes</strong></button>
+<button data-look="f-june-park" data-job="Pilot" data-story="Ashley flew supply runs until the runway lights went dark. From the roof she can still see her landing strip." data-place="high-rise-entry" style="--wash:#5f827c"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-june-park-portrait.webp" alt="" decoding="async"><strong>Ashley Park</strong></button>
+<button data-look="f-ines-costa" data-job="Hiking guide" data-story="Nina marked a safe trail out of Icy Brook. Someone has started turning her arrows around." data-place="icy-brook" style="--wash:#b77e48"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-ines-costa-portrait.webp" alt="" decoding="async"><strong>Nina Costa</strong></button>
+<button data-look="f-nell-price" data-job="Ferry mechanic" data-story="Beth kept the ferry running for three days without a crew. She remembers every face on the final crossing." data-place="mall-entry" style="--wash:#935f4d"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-nell-price-portrait.webp" alt="" decoding="async"><strong>Beth Price</strong></button>
+<button data-look="f-leah-reed" data-job="Surveyor" data-story="Leah mapped the flood tunnels beneath the district. The pencil marks are hers. The fresh footprints aren’t." data-place="prison-entry" style="--wash:#477573"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-leah-reed-portrait.webp" alt="" decoding="async"><strong>Leah Reed</strong></button>
+<button data-look="f-elias-west" data-job="Signalman" data-story="John has been flashing the same all-clear code from his window for weeks. Last night somebody answered." data-place="district" style="--wash:#778575"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-elias-west-portrait.webp" alt="" decoding="async"><strong>John West</strong></button>
+<button data-look="f-omar-bell" data-job="Dock worker" data-story="Omar welded the north gate shut to buy his shift time. Now he needs a way back through it." data-place="prison" style="--wash:#9b6542"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-omar-bell-portrait.webp" alt="" decoding="async"><strong>Omar Bell</strong></button>
+<button data-look="f-pavel-gray" data-job="Night dispatcher" data-story="Dave writes down every call sign that breaks the silence. He still reads the whole list at roll call." data-place="icy-brook-entry" style="--wash:#577186"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-pavel-gray-portrait.webp" alt="" decoding="async"><strong>Dave Gray</strong></button>
+<button data-look="f-teo-salas" data-job="Technician" data-story="Carl wired the mall speakers to a car battery. His sister used to leave him messages at the service desk." data-place="mall" style="--wash:#937253"><img src="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/ui/survivors/f-teo-salas-portrait.webp" alt="" decoding="async"><strong>Carl Salas</strong></button>
+<button class="return" data-back><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12l6 6 12-12" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Done</button>
+</div></div></section>
+<section id="settings-page" class="panel" aria-labelledby="settings-title" hidden><h2 id="settings-title">Settings</h2><div class="pref-tabs"><button data-pref="menu-display" aria-pressed="true">Display</button><button data-pref="menu-graphics">Graphics</button><button data-pref="menu-audio">Audio</button><button data-pref="menu-controls">Controls</button><button data-pref="menu-gameplay">Gameplay</button></div>
+<div id="menu-scroll"><div id="menu-display"></div><div id="menu-graphics" hidden></div><div id="menu-gameplay" hidden>
+<label class="switch"><span><strong>Ragdoll deaths</strong><small>Physics-assisted deaths for supported infected. Off uses animated deaths.</small></span><input id="rag" type="checkbox"></label>
+<label class="switch" id="a1row" hidden><span><strong>Send run reports</strong><small>Play, speed, errors, browser version and graphics card. No name. Covers runs you start after turning it on. Earlier ones stay here.</small></span><input id="a1send" type="checkbox"></label>
+</div><div id="menu-audio" hidden>
+<label class="switch"><span><strong>Game music</strong><small>Records and in-game score</small></span><input id="music-enabled" type="checkbox"></label>
+<label class="switch"><span><strong>Music volume</strong> <output id="menu-music-val" for="menu-Music"></output></span><input type="range" min="0" max="100" id="menu-Music" aria-label="Music volume"></label>
+<label class="switch"><span><strong>Continue music in gameplay menus</strong><small>Inventory, loot, crafting, storage and map. Esc pauses playback.</small></span><input id="music-menus" type="checkbox"></label>
+<label class="switch"><span><strong>Title ambience</strong><small id="title-audio-note"></small></span><input id="title-theme" type="checkbox"></label>
+<label class="switch"><span><strong>Title volume</strong> <output id="title-level-val" for="title-level"></output></span><input type="range" min="0" max="100" id="title-level" aria-label="Title volume"></label>
+
+
+</div><div id="menu-controls" class="controls" hidden><label class="switch"><span>Look sensitivity <output id="look-readout" for="look-speed"></output></span><input type="range" id="look-speed" min="5" max="40" step="1"></label><label class="switch"><span>Invert vertical look</span><input type="checkbox" id="invert-y"></label></div></div><p class="note">More camera, help and key options are available from Pause.</p><footer><button data-back>Back</button>
+<button id="s58LabLogs" hidden data-open="s58LabHistory">Performance logs</button><button id="runIntelOpen" hidden>Run Intelligence</button></footer></section>
+<section id="s58LabHistory" class="panel" aria-labelledby="s58LabTitle" hidden>
+<h2 id="s58LabTitle">Performance logs</h2>
+<p class="note" id="s58LabStatus"></p><div id="s58LabRows"></div>
+<footer><button data-back>Back</button></footer></section>
+<section id="changelog" class="panel" aria-labelledby="changes-heading" hidden><h2 id="changes-heading">Changelog</h2><p class="note">Selected development builds · dates mark recorded builds, not public launches.</p><div id="changes" tabindex="0"></div><footer><button data-back>Back</button></footer></section>
+<section id="credits" class="panel" aria-labelledby="credits-heading" hidden><h2 id="credits-heading">Credits</h2><h3>Zombie Survivors</h3><p>v3.2.149-unified.16.gc.1 · unified-62dd0d750f63</p><p>Menu photography from District, Meridian Mall, Icy Brook, High-Rise and Prison development builds. This preview combines all five environments.</p><h3>Private studies</h3><p><a href="/studies/">Wardrobe, environments, extraction and audio</a>. Experiments use separate controls and saves.</p><h3>Sound</h3><p>Weapon, infected and environment audio includes third-party recordings under their recorded licences (including CC BY 3.0 works by Mike Koenig, modified). <a href="/prototype-arcade/games/zombie-survivors/candidates/v3.2.149-unified.16.ah.9-74b8a18c5211/assets/sfx/astra-e/CREDITS.txt" target="_blank" rel="noopener">Full sound credits and attribution</a>.</p><footer><button data-back>Back</button></footer></section>
+<section id="coop" class="panel" aria-labelledby="coop-title" hidden><h2 id="coop-title">Co-op · Experimental</h2><p><strong>Experimental.</strong> Two players on this computer, in two windows. Nothing goes on a network. You share the infected, bosses, doors, boards and searched containers. Health, bag and supply drops are your own. At zero health you go down: your partner holds E to get you up.</p>
+<p>1. Host: press <em>Host game</em>, pick a map and wait on the ENTER screen.<br>2. Press <em>Copy join link</em> and open it in a second window, then press <em>Join game</em> there.<br>3. When both say ready, both press ENTER.</p>
+<p id="coop-status" role="status">Checking the link…</p>
+<div class="options"><button class="primary" id="coop-host">Host game</button><button id="coop-copy">Copy join link</button><button id="coop-join" disabled>Join game</button></div>
+<p><input id="coop-link" readonly aria-label="Join link" style="width:min(520px,90%)"></p>
+<footer><button data-back>Back</button></footer></section>
+<section id="handoff" class="panel" aria-live="polite" hidden><h2 id="handoff-name"></h2><p>Opening the match…</p></section>
+<p role="status" id="notice"></p></main>
+</body></html>
+

@@ -1,0 +1,46 @@
+{
+ "schema": "arcade.candidate_snapshot.v1",
+ "game": "Zombie Survivors",
+ "candidate_version": "v3.2.149-unified.16.gc.1",
+ "lineage": "unified (Astra labs)",
+ "predecessor_candidate": "v3.2.149-unified.16.ah.9-74b8a18c5211",
+ "channel": "Candidate",
+ "identity_line": "v3.2.149-unified.16.gc.1 · unified-62dd0d750f63",
+ "source": {
+  "commit": "c13b6e9ba17773de060483aa80aaa30cb4369cea",
+  "build_id": "unified-62dd0d750f63"
+ },
+ "file_hashes": "FILES.json",
+ "artifact": "166 own files, 12.65 MB including lossless gzip of this build. 1756 unchanged files from v3.2.149-unified.16.ah.9-74b8a18c5211.",
+ "receiver": "none: nothing is sent",
+ "not_included": [
+  "Records that were not released",
+  "Co-op relay and shared run archive (need the game's own server)"
+ ],
+ "third_party_audio": "Some sound files are third-party placeholders from Valve games (Half-Life 2, Left 4 Dead, Left 4 Dead 2), used in a noncommercial experiment. Not CC0. No permission from or affiliation with Valve is claimed.",
+ "status": "CANDIDATE / NOT OWNER ACCEPTED",
+ "owner_accepted": false,
+ "immutability": "Never overwrite; a later candidate gets its own folder. The folder v3.2.149-unified.16.ah.9-74b8a18c5211 must stay too: this version reads from it.",
+ "what_is_new": [
+  "Try Find a survivor under Companion (Experimental) in New Game. Listen for a landmark, get close and press E to help. N cycles orders. Use J to give ammunition or K to ask for some.",
+  "Share a bandage with I, lend a spare backpack with Shift+J, take it back with Shift+K or lend and reclaim a spare vest with =. Hold E to revive a downed partner. Helping each other over time unlocks a role title for this run.",
+  "Pause and open Settings, then Gameplay to adjust the gold skill-point flash, pistol arms and standing guard, wider Banshee shot, extended overrun, lingering throws and Molotov trail.",
+  "Updates to collision queries and scene visibility, with graphics recovery during ordinary play and inventory screens."
+ ],
+ "known_residuals_disclosed": [
+  "Experimental. Survivor access depends on safe floor space. If the opening is cramped, walk out first. Companion balance and pathfinding around stairs and tight doors still need playtesting.",
+  "Heavy waves can still slow down, especially in the Mall. Initial shader preparation can take time. No frame rate gain is guaranteed.",
+  "The static edition needs a modern browser with gzip decompression. Companions are solo only. Co-op and server-side run archives are unavailable."
+ ],
+ "transport": {
+  "format": "gzip",
+  "file": "engine-e2693edd5232f33683151df86e4d187c87ce8aff52aa9a26ca18fecc9ed486e0.js.gz",
+  "bytes": 9831444,
+  "sha256": "d327b34fbb082f2ccce9916da40af6160e0fe9e00145780d2a221b2ed0c05578",
+  "decodedBytes": 28696826,
+  "decodedSha256": "914a86e69af5ad8a67f3bb43e79c739a69fd9ce7e569d3d3ec6fb6bfd7bac8d1",
+  "originalFile": "engine-e2693edd5232f33683151df86e4d187c87ce8aff52aa9a26ca18fecc9ed486e0.js",
+  "stockFilesSha256": "4e3ce02060cf9dfd149e982c35c899f6b17d93e9e6e2b1e97fa13670ce6707f1",
+  "stockCandidateSha256": "9adeed0034842e7009882a001a878a774470271d855a71ecdc3105b89b678e3f"
+ }
+}
