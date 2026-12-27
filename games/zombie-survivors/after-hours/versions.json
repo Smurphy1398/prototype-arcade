@@ -3,6 +3,26 @@
  "latest": "16.ds.2",
  "versions": [
   {
+   "version": "16.sm2.1",
+   "name": "v3.2.149-unified.16.sm2.1",
+   "build": "unified-bc805b890d9e",
+   "source": "23f5992367a0dcf4b002dba385c3625bfc9f0455",
+   "date": "2026-12-27",
+   "status": "preview, not accepted yet",
+   "sizeMB": 32,
+   "folder": "./zombie-survivors/candidates/v3.2.149-unified.16.sm2.1-bc805b890d9e/",
+   "files_sha256": "cec047936853ad8e0a23b2a48b8d0d310fb0e7923b4dd0af8477c1b553f5e1a6",
+   "candidate_sha256": "3184bd4213c2f671a4079dd3afac1b7c91d053fa7b22fb5b234e2e41ab176d6b",
+   "new": [
+    "Pantry weapons rest on the shelf inside the house. The same weapons and pickup rules still apply.",
+    "Inventory icons wait for their shaders to finish. A failed optional preview can no longer block a ready survivor portrait."
+   ],
+   "known": [
+    "This is an experimental build. Mall frame pacing and late-wave performance are still under investigation.",
+    "An alternate Banshee camera is available for isolated testing only. The standard camera remains active."
+   ]
+  },
+  {
    "version": "16.mat.7",
    "name": "v3.2.149-unified.16.mat.7",
    "build": "unified-92d93f818881",
